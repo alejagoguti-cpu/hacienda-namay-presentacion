@@ -23,7 +23,7 @@ export function guion(C) {
   const add = (cap, o) => B.push({ cap, ...o });
 
   // ───────── PORTADA
-  add(0, { t: 'Portada', fondo: 'mundo', cam: { az: 205, el: 26, d: 1300, giro: 2.2 }, capas: { marca: 1 }, html: () => `
+  add(0, { t: 'Portada', fondo: 'mundo', cam: { az: 340, el: 28, d: 260, tx: -60, tz: 14, giro: 0 }, capas: { marca: 1, modelo: 1 }, html: () => `
     <div class="esc izq"><div class="col">
       <div class="k" data-a="up">Presentación introductoria · Proyecto de remodelación</div>
       <h1 data-a="words">Hacienda <em>Namay</em></h1>
@@ -31,7 +31,7 @@ export function guion(C) {
       <p class="lead" data-a="up">Finca de descanso en la vereda Chimbe, Albán (Cundinamarca). Lo que es hoy, lo que dice su clima y su gente, y hacia dónde la llevamos.</p>
       <div class="tags" data-a="stagger"><span class="tag"><i></i>4,932 7° N · 74,446 5° O</span><span class="tag"><i></i>${f0(D.elevation)} m s. n. m.</span><span class="tag"><i></i>Paisaje real · fotogrametría Google</span></div>
     </div></div>` });
-  add(0, { t: 'Lo que ya funciona', fondo: 'medio', cam: { az: 150, el: 34, d: 900, giro: 1.5 }, capas: { marca: 1 }, html: () => `
+  add(0, { t: 'Lo que ya funciona', fondo: 'medio', cam: { az: 20, el: 26, d: 200, tx: -65, tz: -10, giro: 0 }, capas: { marca: 1, modelo: 1 }, html: () => `
     <div class="esc izq"><div class="col ancha">
       <div class="k" data-a="up">Punto de partida</div>
       <h2 data-a="words">Una finca que <em>ya enamora</em>. Ahora, que se sienta propia.</h2>
@@ -45,7 +45,7 @@ export function guion(C) {
     </div></div>` });
 
   // ───────── 01 ESTADO ACTUAL
-  add(1, { t: 'Localización', fondo: 'mundo', cam: { az: 200, el: 58, d: 26000 }, capas: { marca: 1 }, html: () => `
+  add(1, { t: 'Localización', fondo: 'mundo', cam: { az: 200, el: 58, d: 26000 }, capas: { marca: 1, modelo: 1 }, html: () => `
     <div class="esc izq"><div class="col">
       <div class="k" data-a="up">01 · Estado actual — Localización</div>
       <h2 data-a="words">En la ladera del <em>Gualivá</em></h2>
@@ -56,7 +56,7 @@ export function guion(C) {
       </div>
       <div class="fuente">Open-Meteo (elevación) · Nominatim/OpenStreetMap · fotogrametría Google 3D Tiles</div>
     </div></div>` });
-  add(1, { t: 'Accesibilidad', fondo: 'medio', cam: { az: 230, el: 62, d: 70000 }, capas: { marca: 1 }, html: () => `
+  add(1, { t: 'Accesibilidad', fondo: 'medio', cam: { az: 230, el: 62, d: 70000 }, capas: { marca: 1, modelo: 1 }, html: () => `
     <div class="esc izq"><div class="col">
       <div class="k" data-a="up">01 · Estado actual — Cómo se llega</div>
       <h2 data-a="words">A hora y media de <em>Bogotá</em></h2>
@@ -67,7 +67,7 @@ export function guion(C) {
       <div class="fuente">Rutas calculadas con OSRM sobre OpenStreetMap; tiempos sin tráfico</div>
     </div><div class="graf" data-a="fade">${rutas(E)}</div></div>`,
     enter: (el) => el.querySelectorAll('.ruta').forEach((p, i) => { const L = p.getTotalLength(); gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 2.2, delay: 0.3 + i * 0.25, ease: 'power2.inOut' }); }) });
-  add(1, { t: 'El lote', fondo: 'mundo', cam: { az: 120, el: 30, d: 520, giro: 3 }, capas: { marca: 1 }, html: () => `
+  add(1, { t: 'El lote', fondo: 'mundo', cam: { az: 120, el: 30, d: 520, giro: 3 }, capas: { marca: 1, modelo: 1 }, html: () => `
     <div class="esc izq"><div class="col">
       <div class="k" data-a="up">01 · Estado actual — El terreno</div>
       <h2 data-a="words">Una ladera entre <em>bosque</em> y potrero</h2>
@@ -76,6 +76,13 @@ export function guion(C) {
       <div class="fuente">Google Photorealistic 3D Tiles · medición por rayos sobre la malla</div>
     </div></div>`,
     enter: (el, C) => { const go = () => { const ys = []; for (let i = 0; i < 48; i++) { const a = (i / 48) * 6.283, r = 30 + (i % 4) * 40; const y = C.W.alturaEn(Math.cos(a) * r, Math.sin(a) * r); if (y != null) ys.push(y); } const t = el.querySelector('[data-desnivel]'); if (ys.length > 10 && t) t.textContent = `≈ ${f0(Math.max(...ys) - Math.min(...ys))} m`; else setTimeout(go, 1500); }; setTimeout(go, 1800); } });
+  add(1, { t: 'El conjunto', fondo: 'libre', cam: { az: 345, el: 36, d: 150, tx: -22, tz: 14, giro: 0 }, foco: 130, capas: { modelo: 1 }, etiquetas: 1, html: () => `
+    <div class="esc izq"><div class="col vidrio" style="max-width:380px;padding:28px">
+      <div class="k" data-a="up">01 · Estado actual — El conjunto en su paisaje</div>
+      <h2 data-a="words" style="font-size:50px">Un anillo abierto a las <em>montañas</em></h2>
+      <p data-a="up">El hotel se organiza en abanico alrededor de una plaza circular: habitaciones hacia la ladera, restaurante y cocina en el abanico oriental y la piscina en el extremo. Arrastra para recorrerlo.</p>
+      <div class="fuente">Modelo Revit del proyecto sobre la fotogrametría real del sitio (ubicación aproximada)</div>
+    </div></div>` });
   add(1, { t: 'Hospedaje hoy', fondo: 'denso', html: () => `
     <div class="esc izq"><div class="col" style="max-width:380px">
       <div class="k" data-a="up">01 · Estado actual — Hospedaje</div>
@@ -135,7 +142,7 @@ export function guion(C) {
       let d = null; lz.addEventListener('pointerdown', (e) => (d = { x: e.clientX - tx, y: e.clientY - ty })); addEventListener('pointerup', () => (d = null)); lz.addEventListener('pointermove', (e) => { if (d && s > 1) { tx = e.clientX - d.x; ty = e.clientY - d.y; ap(); } }); } });
 
   // ───────── 02 CLIMA
-  add(2, { t: 'Clima en cifras', fondo: 'mundo', cam: { az: 170, el: 48, d: 1100, giro: 1.2 }, capas: { marca: 1 }, html: () => `
+  add(2, { t: 'Clima en cifras', fondo: 'mundo', cam: { az: 170, el: 48, d: 1100, giro: 1.2 }, capas: { marca: 1, modelo: 1 }, html: () => `
     <div class="esc izq"><div class="col ancha">
       <div class="k" data-a="up">02 · Análisis climático</div>
       <h2 data-a="words">Clima medio, <em>húmedo</em> y lluvioso</h2>
@@ -166,7 +173,7 @@ export function guion(C) {
       <div class="fuente">Open-Meteo ERA5 2023–2025</div>
     </div><div class="graf" data-a="fade">${lluvia(D, R)}</div></div>`,
     enter: (el) => { gsap.from(el.querySelectorAll('.barra'), { scaleY: 0, transformOrigin: 'bottom', duration: 1, stagger: 0.06, ease: 'expo.out' }); const l = el.querySelector('.linea-hr'); if (l) { const L = l.getTotalLength(); gsap.fromTo(l, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.8, delay: 0.6 }); } } });
-  add(2, { t: 'Sol', fondo: 'libre', cam: { az: 200, el: 26, d: 520 }, capas: { marca: 1, solar: 1 }, html: () => `
+  add(2, { t: 'Sol', fondo: 'libre', cam: { az: 200, el: 26, d: 520 }, capas: { marca: 1, modelo: 1, solar: 1 }, html: () => `
     <div class="esc izq"><div class="col vidrio" style="max-width:400px;padding:28px">
       <div class="k" data-a="up">02 · Clima — Trayectoria solar real</div>
       <h2 data-a="words" style="font-size:46px">El sol pasa casi <em>por encima</em></h2>
@@ -213,7 +220,7 @@ export function guion(C) {
     ['Le incomoda', 'Zonas sociales que se ven provisionales y mobiliario disparejo.'], ['La remodelación le da', 'Recepción y zonas comunes con el mismo lenguaje de tierra y fibra.']])}</div>` });
 
   // ───────── 04 MERCADO
-  add(4, { t: 'Competencia', fondo: 'mundo', cam: { az: 200, el: 60, d: 30000 }, capas: { marca: 1, comp: 1 }, html: () => `
+  add(4, { t: 'Competencia', fondo: 'mundo', cam: { az: 200, el: 60, d: 30000 }, capas: { marca: 1, modelo: 1, comp: 1 }, html: () => `
     <div class="esc izq"><div class="col">
       <div class="k" data-a="up">04 · Contexto competitivo</div>
       <h2 data-a="words"><em>${MK.comp.length}</em> alojamientos alrededor</h2>
@@ -312,7 +319,7 @@ export function guion(C) {
       tl.to(q('roof'), { y: -110, duration: 1.6, ease: 'expo.inOut' }, 0).to(q('wallL'), { x: -70, y: -20, duration: 1.6, ease: 'expo.inOut' }, 0.1).to(q('wallR'), { x: 70, y: -20, duration: 1.6, ease: 'expo.inOut' }, 0.1).to(q('base'), { y: 50, duration: 1.6, ease: 'expo.inOut' }, 0.15); } });
 
   // ───────── CIERRE
-  add(10, { t: 'Cierre', fondo: 'mundo', cam: { az: 260, el: 24, d: 1500, giro: 2.5 }, capas: { marca: 1 }, html: () => `
+  add(10, { t: 'Cierre', fondo: 'mundo', cam: { az: 260, el: 24, d: 1500, giro: 2.5 }, capas: { marca: 1, modelo: 1 }, html: () => `
     <div class="esc centro"><div class="col ancha">
       <img src="./img/logo.jpg" alt="Hacienda Namay" data-a="up" style="width:120px;height:120px;border-radius:50%;margin:0 auto 24px;box-shadow:0 0 0 1px rgba(217,185,143,.4)">
       <h1 data-a="words" style="font-size:clamp(56px,8vw,120px)">Gracias</h1>

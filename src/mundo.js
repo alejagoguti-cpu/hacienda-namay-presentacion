@@ -56,7 +56,7 @@ export function crearMundo(canvas) {
     W.cargadas = (W.cargadas || 0) + 1;
     s.traverse((c) => {
       const m = c.isMesh && c.material; if (!m || !m.map) return;
-      m.map.anisotropy = r.capabilities.getMaxAnisotropy();
+      m.map.anisotropy = r.capabilities.getMaxAnisotropy(); m.toneMapped = false;
       if (!m.isMeshBasicMaterial) { m.emissiveMap = m.map; m.emissive.setScalar(1); m.color.setScalar(0); m.roughness = 1; m.metalness = 0; }
       m.onBeforeCompile = (sh) => {
         Object.assign(sh.uniforms, W.U);
@@ -153,6 +153,63 @@ export function crearMundo(canvas) {
   // radios de distancia
   for (const km of [2, 5, 10]) { const m = new THREE.Mesh(new THREE.RingGeometry(km * 1000 - 12, km * 1000 + 12, 160), new THREE.MeshBasicMaterial({ color: '#f3ece2', transparent: true, opacity: 0.35, depthTest: false, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.renderOrder = 18; W.capas.comp.add(m); }
 
+  // ---------- capa: modelo del hotel (Revit) sobre el paisaje real, con revelado por plano de corte
+  const corte = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0); W.corte = corte;
+  r.localClippingEnabled = true;
+  W.capas.modelo = new THREE.Group(); W.capas.modelo.visible = false; scene.add(W.capas.modelo);
+  W.cargarModelo = async (base) => {
+    const [meta, buf] = await Promise.all([fetch(base + '.json').then((x) => x.json()), fetch(base + '.bin').then((x) => x.arrayBuffer())]);
+    const pos = new Float32Array(buf), NT = pos.length / 10;
+    const [mn, mx] = meta.bbox, cx = meta.cx ?? (mn[0] + mx[0]) / 2, cy = meta.cy ?? (mn[1] + mx[1]) / 2;
+    const z0 = meta.z0 ?? mn[2];
+    const cuenta = new Array(meta.mats.length).fill(0);
+    for (let t = 0; t < NT; t++) cuenta[pos[t * 10 + 9]]++;
+    const bufs = cuenta.map((n) => new Float32Array(n * 9)), k = new Array(meta.mats.length).fill(0);
+    for (let t = 0; t < NT; t++) { const s = t * 10, mi = pos[s + 9], a = bufs[mi]; for (let v = 0; v < 3; v++) { const o = k[mi]; a[o] = pos[s + v * 3] - cx; a[o + 1] = pos[s + v * 3 + 2] - z0; a[o + 2] = -(pos[s + v * 3 + 1] - cy); k[mi] += 3; } }
+    meta.grupos = meta.mats.map((m, i) => ({ ...m, arr: bufs[i] })).filter((g) => g.arr.length);
+    const g = new THREE.Group();
+    for (const gr of meta.grupos) {
+      const arr = gr.arr;
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(arr, 3)); geo.computeVertexNormals();
+      const vidrio = gr.alpha < 0.95;
+      const m = new THREE.MeshStandardMaterial({ color: gr.color, roughness: vidrio ? 0.1 : 0.82, metalness: vidrio ? 0.3 : 0, transparent: vidrio, opacity: vidrio ? Math.max(0.25, gr.alpha) : 1, side: THREE.DoubleSide, clippingPlanes: [corte], envMapIntensity: 0.6 });
+      const mesh = new THREE.Mesh(geo, m); mesh.castShadow = !vidrio; mesh.receiveShadow = true; mesh.userData.cat = gr.cat; g.add(mesh);
+    }
+    g.rotation.y = -(meta.norte || 0) * D2R + (meta.giro || 0) * D2R;
+    // piscina y deck según la planta (no están modelados en Revit): 14×7 m de agua, girada como en el plano
+    const pis = new THREE.Group(); pis.position.set(42, 0.15, 29); pis.rotation.y = 0.68;
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(24, 0.3, 12), new THREE.MeshStandardMaterial({ color: '#cbbfae', roughness: 0.9, clippingPlanes: [corte] })); deck.receiveShadow = true; pis.add(deck);
+    const agua = new THREE.Mesh(new THREE.PlaneGeometry(14, 7), new THREE.MeshStandardMaterial({ color: '#2fa3b8', emissive: '#1b7f92', emissiveIntensity: 0.55, roughness: 0.08, metalness: 0.2, clippingPlanes: [corte] }));
+    agua.rotation.x = -Math.PI / 2; agua.position.y = 0.17; pis.add(agua);
+    const jac = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), agua.material); jac.rotation.x = -Math.PI / 2; jac.position.set(9, 0.17, 2.2); pis.add(jac);
+    // la piscina sí está en el modelo de Revit: no se duplica
+    // plaza circular central (adoquín claro)
+    const plaza = new THREE.Mesh(new THREE.CircleGeometry(15.5, 64), new THREE.MeshStandardMaterial({ color: '#b9ad9a', roughness: 0.95, clippingPlanes: [corte] })); plaza.rotation.x = -Math.PI / 2; plaza.position.set(2.8, 0.05, -2.8); plaza.receiveShadow = true; g.add(plaza);
+    const fuente = new THREE.Mesh(new THREE.RingGeometry(2.6, 4.2, 48), new THREE.MeshStandardMaterial({ color: '#e8e1d4', roughness: 0.6, clippingPlanes: [corte] })); fuente.rotation.x = -Math.PI / 2; fuente.position.set(2.8, 0.12, -2.8); g.add(fuente);
+    W.capas.modelo.add(g); W.modeloMeta = meta; W.modeloCentro = [cx, cy, z0];
+    // borde luminoso del corte (anillo de luz que sube con el revelado)
+    const alto = mx[2] - z0;
+    W.modeloAlto = alto; corte.constant = alto + 1;
+    return g;
+  };
+  // etiquetas HTML ancladas a puntos 3D del modelo
+  const capaEt = document.createElement('div'); capaEt.id = 'etiquetas'; document.body.appendChild(capaEt);
+  W.etiquetas = []; W.etiquetasOn = false;
+  W.ponerEtiquetas = (lista) => { // [{t, sub, p:[x,y,z] mundo}]
+    capaEt.innerHTML = ''; W.etiquetas = lista.map((e) => { const d = document.createElement('div'); d.className = 'eti'; d.innerHTML = `<i></i><span><b>${e.t}</b>${e.sub ? `<small>${e.sub}</small>` : ''}</span>`; capaEt.appendChild(d); return { ...e, d, v: new THREE.Vector3(...e.p) }; });
+  };
+  const tmp = new THREE.Vector3();
+  W.actualizarEtiquetas = () => {
+    capaEt.classList.toggle('on', W.etiquetasOn);
+    if (!W.etiquetasOn) return;
+    for (const e of W.etiquetas) { tmp.copy(e.v); W.capas.modelo.children[0]?.localToWorld?.(tmp.copy(e.v)); tmp.project(cam); const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1; e.d.style.opacity = vis ? 1 : 0; e.d.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * innerWidth}px, ${(-tmp.y * 0.5 + 0.5) * innerHeight}px)`; }
+  };
+  W.revelar = (dur = 3.2) => { corte.constant = -1; gsap.to(corte, { constant: (W.modeloAlto || 20) + 2, duration: dur, ease: 'power2.inOut' }); };
+  // sol con sombras para el modelo
+  sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); const sc = sol.shadow.camera; sc.left = sc.bottom = -140; sc.right = sc.top = 140; sc.near = 10; sc.far = 1500; sol.shadow.bias = -0.0005;
+  r.shadowMap.enabled = !MOVIL; r.shadowMap.type = THREE.PCFSoftShadowMap;
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+
   // ---------- cámara: pos/objetivo con interpolación esférica suave
   const Pc = new THREE.Vector3(0, 9000, 14000), Tc = new THREE.Vector3();
   cam.position.copy(Pc); cam.lookAt(Tc);
@@ -182,7 +239,8 @@ export function crearMundo(canvas) {
     cam.updateMatrixWorld();
     tiles.setResolutionFromRenderer(cam, r); tiles.update();
     tCal += dt; if (calib < 3 && tCal > [2.5, 7, 15][calib]) { if (calibrar()) { calib++; W.fotoLista = true; } tCal = 0; }
-    W.marcaAnim(t);
+    W.marcaAnim(t); W.actualizarEtiquetas();
+    if (W.piscina && W.fotoLista && (W._asentar = (W._asentar || 0) - dt) <= 0) { W._asentar = 2; const v = new THREE.Vector3(42, 0, 29).applyMatrix4(W.capas.modelo.children[0].matrixWorld); const y = W.alturaEn(v.x, v.z); if (y != null && Math.abs(y) < 40) W.piscina.position.y = y + 0.3; }
     extra && extra(dt, t);
     r.render(scene, cam);
   };

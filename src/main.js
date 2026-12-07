@@ -13,6 +13,10 @@ const json = (u) => fetch(u).then((r) => r.json());
   const [D, E, MK] = await Promise.all([json('./data/namay-clima.json'), json('./data/entorno.json'), json('./data/mercado.json')]);
   const C = { W, D, E, MK, R: resumen(D) };
   W.ponerCompetencia(MK.comp);
+  W.cargarModelo('./modelo/namay_modelo').then(async () => {
+    const et = [{ t: 'Habitaciones', sub: 'ala occidental', p: [-25, 9, -6] }, { t: 'Restaurante y cocina', sub: 'abanico oriental', p: [12, 9, 16] }, { t: 'Plaza central', sub: 'encuentro', p: [2.8, 2, -2.8] }, { t: 'Piscina', sub: 'y jacuzzi', p: [31, 3, 21] }];
+    W.ponerEtiquetas(et); W.modeloListo = true; aplicarModelo();
+  }).catch((e) => console.warn('modelo', e));
   const B = guion(C);
   window.W = W; window.__B = B;
 
@@ -51,7 +55,7 @@ const json = (u) => fetch(u).then((r) => r.json());
     // mundo
     document.body.dataset.fondo = b.fondo || 'mundo';
     if (b.cam) W.ir(b.cam, b.mood ? 1 : 2.8);
-    W.capas.marca.visible = !!b.capas?.marca; W.capas.solar.visible = !!b.capas?.solar; W.capas.comp.visible = !!b.capas?.comp;
+    W.capas.marca.visible = !!b.capas?.marca && !W.modeloListo; aplicarModelo(); W.capas.solar.visible = !!b.capas?.solar; W.capas.comp.visible = !!b.capas?.comp;
     gsap.to(W.U.uLuz, { value: b.fondo === 'denso' ? 0.6 : 1, duration: 1.5 });
     $('#c').style.visibility = b.mood ? 'hidden' : 'visible';
     // entrada
@@ -63,6 +67,7 @@ const json = (u) => fetch(u).then((r) => r.json());
     $$('#barra button').forEach((x, k) => { x.classList.toggle('on', k === b.cap); const tot = cuenta[k], hechos = B.slice(0, i + 1).filter((y) => y.cap === k).length; x.querySelector('i').style.width = (k < b.cap ? 100 : k === b.cap ? (hechos / tot) * 100 : 0) + '%'; });
     history.replaceState(null, '', '#' + (i + 1));
   }
+  function aplicarModelo() { const b = B[i]; if (!b) return; const on = !!b.capas?.modelo && W.modeloListo; W.capas.modelo.visible = on; W.etiquetasOn = on && !!b.etiquetas; if (on && !W.revelado) { W.revelado = true; W.revelar(); } if (W.modeloListo) W.capas.marca.visible = !!b.capas?.marca && !on; gsap.to(W.U.uFoco, { value: on ? (b.foco || 140) : 0, duration: 1.6 }); }
   window.__ir = (n) => { ocupado = false; ir(n); };
   const sig = () => ir(i + 1), ant = () => ir(i - 1);
   $('#sig').onclick = sig; $('#ant').onclick = ant;
