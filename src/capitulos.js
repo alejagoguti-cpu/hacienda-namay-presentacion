@@ -10,7 +10,7 @@ const foto = (f, t, cls = '') => `<figure data-lupa="./img/hoy/${f}.jpg" data-t=
 const rev = (f) => `./img/revit/${f}.jpg`;
 const FOTOS_MAPS = 'Fotos de la ficha pública de Hacienda Namay en Google Maps (2025)';
 
-export const CAPS = ['Portada', 'Estado actual', 'Clima', 'Usuarios', 'Mercado', 'Diagnóstico', 'Concepto', 'Criterios de diseño', 'Moodboard', 'La propuesta', 'Cierre'];
+export const CAPS = ['Portada', 'Estado actual', 'Clima', 'Usuarios', 'Mercado', 'Diagnóstico', 'Concepto', 'Moodboard', 'Criterios de diseño', 'La propuesta', 'Cierre'];
 
 export function guion(C) {
   const { D, R, E, MK } = C;
@@ -269,21 +269,21 @@ export function guion(C) {
       c.addEventListener('pointerdown', (e) => { on = true; mv(e); }); addEventListener('pointerup', () => (on = false)); c.addEventListener('pointermove', (e) => on && mv(e));
       gsap.fromTo({ x: 92 }, { x: 92 }, { x: 45, duration: 2.4, delay: 0.6, ease: 'expo.inOut', onUpdate() { set(this.targets()[0].x); } }); } });
 
-  // ───────── 07 CRITERIOS DE DISEÑO
+  // ───────── 07 MOODBOARD
+  MOODS.forEach((M, i) => add(7, { t: 'Moodboard · ' + M.titulo, fondo: 'denso', mood: true, html: () => `<div class="esc" style="padding:0"><div class="mood-host" style="position:absolute;inset:0"></div></div>`,
+    enter: (el) => montarMood(el.querySelector('.mood-host'), M) }));
+
+  // ───────── 08 CRITERIOS DE DISEÑO
   const crit = (n, titulo, txt, img, por, contain) => `<div class="esc izq"><div class="col" style="max-width:380px">
-      <div class="k" data-a="up">07 · Criterios de diseño</div><div class="num" data-a="up">0${n}</div>
+      <div class="k" data-a="up">08 · Criterios de diseño</div><div class="num" data-a="up">0${n}</div>
       <h2 data-a="words" style="margin-top:6px">${titulo}</h2><p data-a="up">${txt}</p></div>
     <div class="criterio" data-a="fade"><div class="img"><img class="${contain ? 'contain' : ''}" src="${rev(img)}" alt=""></div><dl class="por">${por.map(([a, b]) => `<div class="vidrio"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></div>`;
-  add(7, { t: 'Criterio 1', fondo: 'denso', html: () => crit(1, 'La <em>tierra</em> envuelve', 'Pisos en baldosa de barro y muros en terracota mate. Son la identidad del lugar y, a la vez, masa térmica que guarda el calor de la tarde para la noche.', 'hab-muro-terracota', [['Dato', `${f0(D.zones.internas)} % de las horas se resuelven con inercia y ganancias internas`], ['Material', 'Azulejo cotto, pintura terracota, pared estructurada'], ['Usuario', 'Calidez y sensación de casa de campo']]) });
-  add(7, { t: 'Criterio 2', fondo: 'denso', html: () => crit(2, 'Luz <em>tamizada</em>', 'Celosías de barro, persianas de bambú y lámparas de fibra filtran el sol alto y la luz de la tarde, y dibujan sombras cálidas en la noche.', 'hab-celosia-curvo', [['Dato', `La cubierta recibe ${f1(R.fac.H)} kWh/m²·día; occidente ${f1(R.fac.O)}`], ['Material', 'Celosía terracota, persiana de bambú, lámparas en palma y ratán'], ['Usuario', 'Ambiente íntimo y fresco']]) });
-  add(7, { t: 'Criterio 3', fondo: 'denso', html: () => crit(3, 'Materiales que <em>respiran</em>', 'Acabados minerales y cerámicos que toleran la humedad, antideslizantes en zonas húmedas y madera protegida; ventilación cruzada en cada habitación.', 'bano-ducha-dorada', [['Dato', `HR media ${f0(R.hr)} %; ${f0(D.zones.deshum)} % de horas piden controlar humedad`], ['Material', 'Azulejo Terre Tandoori, baldosa Creta Flora antideslizante'], ['Usuario', 'Baños limpios y durables']]) });
-  add(7, { t: 'Criterio 4', fondo: 'denso', html: () => crit(4, 'El <em>verde</em> entra', 'Plantas vivas, cerámica oliva y vistas enmarcadas hacia el bosque: el paisaje que ya enamora a los huéspedes se vuelve parte del interior.', 'hab-plantas-celosia', [['Dato', 'Bosque nativo alrededor del conjunto (fotos y fotogrametría)'], ['Material', 'Baldosa Kelp Forest oliva, materas en madera, plantas'], ['Usuario', 'Conexión con la naturaleza']]) });
-  add(7, { t: 'Criterio 5', fondo: 'denso', html: () => crit(5, 'Silencio y <em>descanso</em>', 'Textiles naturales, esterillas y cabeceros tejidos ayudan a absorber el sonido; camas y camarotes a medida para dormir bien en familia.', 'render-camarote', [['Dato', '«Ruido» y «tranquilidad» son temas de las reseñas'], ['Material', 'Lino, tejidos en fibra, esterilla de bambú'], ['Usuario', 'Pareja que escapa y familia grande']]) });
-  add(7, { t: 'Criterio 6', fondo: 'denso', html: () => crit(6, 'Remodelar, <em>no rehacer</em>', 'Se conserva la estructura curva, los decks, la piscina y los kioscos. La intervención se concentra en acabados interiores, mobiliario, iluminación y paisajismo.', 'render-vista-general', [['Dato', 'Infraestructura en buen estado y bien calificada'], ['Alcance', 'Interiores de habitaciones, baños, recepción y zonas sociales'], ['Usuario', 'Continuidad: lo que ya gusta, mejor']], true) });
-
-  // ───────── 08 MOODBOARD
-  MOODS.forEach((M, i) => add(8, { t: 'Moodboard · ' + M.titulo, fondo: 'denso', mood: true, html: () => `<div class="esc" style="padding:0"><div class="mood-host" style="position:absolute;inset:0"></div></div>`,
-    enter: (el) => montarMood(el.querySelector('.mood-host'), M) }));
+  add(8, { t: 'Criterio 1', fondo: 'denso', html: () => crit(1, 'La <em>tierra</em> envuelve', 'Pisos en baldosa de barro y muros en terracota mate. Son la identidad del lugar y, a la vez, masa térmica que guarda el calor de la tarde para la noche.', 'hab-muro-terracota', [['Dato', `${f0(D.zones.internas)} % de las horas se resuelven con inercia y ganancias internas`], ['Material', 'Azulejo cotto, pintura terracota, pared estructurada'], ['Usuario', 'Calidez y sensación de casa de campo']]) });
+  add(8, { t: 'Criterio 2', fondo: 'denso', html: () => crit(2, 'Luz <em>tamizada</em>', 'Celosías de barro, persianas de bambú y lámparas de fibra filtran el sol alto y la luz de la tarde, y dibujan sombras cálidas en la noche.', 'hab-celosia-curvo', [['Dato', `La cubierta recibe ${f1(R.fac.H)} kWh/m²·día; occidente ${f1(R.fac.O)}`], ['Material', 'Celosía terracota, persiana de bambú, lámparas en palma y ratán'], ['Usuario', 'Ambiente íntimo y fresco']]) });
+  add(8, { t: 'Criterio 3', fondo: 'denso', html: () => crit(3, 'Materiales que <em>respiran</em>', 'Acabados minerales y cerámicos que toleran la humedad, antideslizantes en zonas húmedas y madera protegida; ventilación cruzada en cada habitación.', 'bano-ducha-dorada', [['Dato', `HR media ${f0(R.hr)} %; ${f0(D.zones.deshum)} % de horas piden controlar humedad`], ['Material', 'Azulejo Terre Tandoori, baldosa Creta Flora antideslizante'], ['Usuario', 'Baños limpios y durables']]) });
+  add(8, { t: 'Criterio 4', fondo: 'denso', html: () => crit(4, 'El <em>verde</em> entra', 'Plantas vivas, cerámica oliva y vistas enmarcadas hacia el bosque: el paisaje que ya enamora a los huéspedes se vuelve parte del interior.', 'hab-plantas-celosia', [['Dato', 'Bosque nativo alrededor del conjunto (fotos y fotogrametría)'], ['Material', 'Baldosa Kelp Forest oliva, materas en madera, plantas'], ['Usuario', 'Conexión con la naturaleza']]) });
+  add(8, { t: 'Criterio 5', fondo: 'denso', html: () => crit(5, 'Silencio y <em>descanso</em>', 'Textiles naturales, esterillas y cabeceros tejidos ayudan a absorber el sonido; camas y camarotes a medida para dormir bien en familia.', 'render-camarote', [['Dato', '«Ruido» y «tranquilidad» son temas de las reseñas'], ['Material', 'Lino, tejidos en fibra, esterilla de bambú'], ['Usuario', 'Pareja que escapa y familia grande']]) });
+  add(8, { t: 'Criterio 6', fondo: 'denso', html: () => crit(6, 'Remodelar, <em>no rehacer</em>', 'Se conserva la estructura curva, los decks, la piscina y los kioscos. La intervención se concentra en acabados interiores, mobiliario, iluminación y paisajismo.', 'render-vista-general', [['Dato', 'Infraestructura en buen estado y bien calificada'], ['Alcance', 'Interiores de habitaciones, baños, recepción y zonas sociales'], ['Usuario', 'Continuidad: lo que ya gusta, mejor']], true) });
 
   // ───────── 09 PROPUESTA
   const galeriaRev = (imgs) => `<div class="galeria g4" data-a="fotos">${imgs.map(([f, t]) => `<figure data-lupa="${rev(f)}" data-t="${t}"><img src="${rev(f)}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('')}</div>`;
