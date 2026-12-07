@@ -51,7 +51,8 @@ export function crearMundo(canvas) {
   let dy = 0;
   const aplicar = () => { tiles.group.matrix.makeTranslation(0, dy, 0).multiply(M); tiles.group.matrixWorldNeedsUpdate = true; tiles.group.updateMatrixWorld(true); };
   aplicar(); scene.add(tiles.group);
-  W.U = { uLuz: { value: 1.0 }, uSat: { value: 1.0 }, uFoco: { value: 0 }, uGris: { value: 0 } };
+  W.subirFoto = (d) => { dy += d; aplicar(); };
+  W.U = { uLuz: { value: 1.0 }, uSat: { value: 1.0 }, uFoco: { value: 0 }, uGris: { value: 0 }, uHueco: { value: 0 }, uHC: { value: new THREE.Vector2(2.8, -2.8) } };
   tiles.addEventListener('load-model', ({ scene: s }) => {
     W.cargadas = (W.cargadas || 0) + 1;
     s.traverse((c) => {
@@ -60,8 +61,14 @@ export function crearMundo(canvas) {
       if (!m.isMeshBasicMaterial) { m.emissiveMap = m.map; m.emissive.setScalar(1); m.color.setScalar(0); m.roughness = 1; m.metalness = 0; }
       m.onBeforeCompile = (sh) => {
         Object.assign(sh.uniforms, W.U);
-        sh.vertexShader = 'varying vec3 vWP;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-        sh.fragmentShader = 'varying vec3 vWP; uniform float uLuz, uSat, uFoco, uGris;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
+        sh.vertexShader = 'varying vec3 vWP; varying float vClaro; uniform float uHueco; uniform vec2 uHC;\n' + sh.vertexShader.replace('#include <project_vertex>', `vec4 wpos = modelMatrix * vec4(transformed, 1.0);
+          float kc = uHueco > 0.0 ? 1.0 - smoothstep(uHueco * 0.62, uHueco, distance(wpos.xz, uHC)) : 0.0;
+          wpos.y = mix(wpos.y, -0.25, kc); vClaro = kc; vWP = wpos.xyz;
+          vec4 mvPosition = viewMatrix * wpos; gl_Position = projectionMatrix * mvPosition;`);
+        sh.fragmentShader = 'varying vec3 vWP; varying float vClaro; uniform float uLuz, uSat, uFoco, uGris, uHueco; uniform vec2 uHC;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
+          if (vClaro > 0.0) { float n1 = fract(sin(dot(floor(vWP.xz * 2.1), vec2(12.9898, 78.233))) * 43758.5453); float n2 = fract(sin(dot(floor(vWP.xz * 0.35), vec2(39.3468, 11.135))) * 24634.6345);
+            vec3 pasto = mix(vec3(0.20, 0.27, 0.12), vec3(0.30, 0.36, 0.17), n1 * 0.6 + n2 * 0.4);
+            outgoingLight = mix(outgoingLight, pasto, smoothstep(0.15, 0.85, vClaro)); }
           vec3 c = outgoingLight;
           float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
           c = max(mix(vec3(l), c, uSat * 1.08), 0.0);
@@ -238,7 +245,7 @@ export function crearMundo(canvas) {
     cam.lookAt(Tc); cam.near = Math.max(0.5, e.d / 2000); cam.far = Math.max(60000, e.d * 30); cam.updateProjectionMatrix();
     cam.updateMatrixWorld();
     tiles.setResolutionFromRenderer(cam, r); tiles.update();
-    tCal += dt; if (calib < 3 && tCal > [2.5, 7, 15][calib]) { if (calibrar()) { calib++; W.fotoLista = true; } tCal = 0; }
+    tCal += dt; if (calib < 3 && !W.claro && tCal > [2.5, 7, 15][calib]) { if (calibrar()) { calib++; W.fotoLista = true; W.calibN = calib; } tCal = 0; }
     W.marcaAnim(t); W.actualizarEtiquetas();
     if (W.piscina && W.fotoLista && (W._asentar = (W._asentar || 0) - dt) <= 0) { W._asentar = 2; const v = new THREE.Vector3(42, 0, 29).applyMatrix4(W.capas.modelo.children[0].matrixWorld); const y = W.alturaEn(v.x, v.z); if (y != null && Math.abs(y) < 40) W.piscina.position.y = y + 0.3; }
     extra && extra(dt, t);
