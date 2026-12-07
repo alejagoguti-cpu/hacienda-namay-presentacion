@@ -224,16 +224,6 @@ export function guion(C) {
       </div>
       <div class="fuente">Búsqueda «hoteles y fincas» en Google Maps, 7-dic-2026</div>
     </div></div>` });
-  add(4, { t: 'Calidad vs. visibilidad', fondo: 'denso', html: () => `
-    <div class="esc izq"><div class="col" style="max-width:380px">
-      <div class="k" data-a="up">04 · Mercado — Posición</div>
-      <h2 data-a="words">Muy bien calificada, <em>poco vista</em></h2>
-      <p data-a="up">Namay está en la franja más alta de calificación, pero con menos reseñas que la mayoría. Precios por noche que Google mostraba ese día: <b>$${precios[0].precio} mil</b> a <b>$${precios.at(-1).precio} mil</b> (${precios.length} alojamientos con precio visible).</p>
-      <p data-a="up">Una imagen propia y coherente ayuda a convertir esa calidad en reconocimiento.</p>
-      <div class="fuente">Google Maps, 7-dic-2026 · precios orientativos de un día</div>
-    </div><div class="graf" data-a="fade">${dispersion(MK)}</div></div>`,
-    enter: (el) => gsap.from(el.querySelectorAll('.pt'), { scale: 0, transformOrigin: 'center', opacity: 0, duration: 0.6, stagger: 0.02, ease: 'back.out(2)' }) });
-
   // ───────── 05 DIAGNÓSTICO
   add(5, { t: 'DOFA', fondo: 'denso', html: () => `
     <div class="esc izq"><div class="col" style="max-width:320px">
