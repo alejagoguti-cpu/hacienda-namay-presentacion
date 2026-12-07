@@ -1,0 +1,68 @@
+<!doctype html><html><body style="margin:0;background:#222">
+<script type="module">
+// Separa los objetos del moodboard en capas: objetos → máscara RMBG-1.4; texturas → rectángulo. Después cada capa resta las de adelante.
+import { AutoModel, AutoProcessor, RawImage, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2';
+import { MOODS } from '/src/mood-datos.js';
+env.allowLocalModels = false;
+const ESC = 2; // exportación 3840 = 2× la lámina
+const TEX = new Set(JSON.parse(new URLSearchParams(location.search).get('tex') || '[]'));
+const SOLO = new URLSearchParams(location.search).get('solo');
+window.__info = { estado: 'cargando modelo' };
+const model = await AutoModel.from_pretrained('briaai/RMBG-1.4', { config: { model_type: 'custom' }, dtype: 'fp32' });
+const processor = await AutoProcessor.from_pretrained('briaai/RMBG-1.4', { config: { do_normalize: true, do_pad: false, do_rescale: true, do_resize: true, image_mean: [0.5, 0.5, 0.5], feature_extractor_type: 'ImageFeatureExtractor', image_std: [1, 1, 1], resample: 2, rescale_factor: 0.00392156862745098, size: { width: 1024, height: 1024 } } });
+const carga = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = src; });
+const res = {};
+let k = 0;
+for (const M of MOODS) {
+  k++; if (SOLO && SOLO !== M.id) continue;
+  const img = await carga('/raw/canva/t' + k + '.png');
+  const full = document.createElement('canvas'); full.width = img.width; full.height = img.height; full.getContext('2d').drawImage(img, 0, 0);
+  const capas = [];
+  for (const [i, o] of M.obj.entries()) {
+    window.__info = { estado: M.id + ' ' + i };
+    const [x1, y1, x2, y2] = o.b.map((v) => Math.round(v * ESC)); const w = x2 - x1, h = y2 - y1;
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cx = cv.getContext('2d');
+    cx.drawImage(full, x1, y1, w, h, 0, 0, w, h);
+    const px = cx.getImageData(0, 0, w, h);
+    const mask = new Float32Array(w * h);
+    const esTex = TEX.has(o.code || o.n);
+    if (esTex) { for (let p = 0; p < w * h; p++) mask[p] = px.data[p * 4 + 3] / 255; }
+    else {
+      // fondo blanco para el modelo
+      const wb = document.createElement('canvas'); wb.width = w; wb.height = h; const wx = wb.getContext('2d'); wx.fillStyle = '#fff'; wx.fillRect(0, 0, w, h); wx.drawImage(cv, 0, 0);
+      const ri = await RawImage.fromCanvas(wb);
+      const { pixel_values } = await processor(ri);
+      const { output } = await model({ input: pixel_values });
+      const m = await RawImage.fromTensor(output[0].mul(255).to('uint8')).resize(w, h);
+      for (let p = 0; p < w * h; p++) mask[p] = (m.data[p] / 255) * (px.data[p * 4 + 3] / 255);
+    }
+    capas.push({ i, o, x1, y1, w, h, cv, mask, z: o.z, tex: esTex });
+  }
+  // resta de las capas de adelante (z mayor; a igual z, la que va después en la lista)
+  for (const A of capas) {
+    for (const B of capas) {
+      if (B === A || B.z < A.z || (B.z === A.z && B.i < A.i)) continue;
+      const ix1 = Math.max(A.x1, B.x1), iy1 = Math.max(A.y1, B.y1), ix2 = Math.min(A.x1 + A.w, B.x1 + B.w), iy2 = Math.min(A.y1 + A.h, B.y1 + B.h);
+      if (ix1 >= ix2 || iy1 >= iy2) continue;
+      for (let y = iy1; y < iy2; y++) for (let x = ix1; x < ix2; x++) {
+        const pa = (y - A.y1) * A.w + (x - A.x1), pb = (y - B.y1) * B.w + (x - B.x1);
+        A.mask[pa] = Math.max(0, A.mask[pa] - (B.mask[pb] > 0.5 ? 1 : B.mask[pb] * 2));
+      }
+    }
+  }
+  res[M.id] = [];
+  for (const C of capas) {
+    const cx = C.cv.getContext('2d'); const d = cx.getImageData(0, 0, C.w, C.h);
+    // texturas: los huecos que dejan los objetos de adelante se rellenan con el color medio (no se ven salvo en paralaje)
+    let r = 0, g = 0, b = 0, n = 0;
+    if (C.tex) for (let p = 0; p < C.w * C.h; p++) if (C.mask[p] > 0.9) { r += d.data[p * 4]; g += d.data[p * 4 + 1]; b += d.data[p * 4 + 2]; n++; }
+    for (let p = 0; p < C.w * C.h; p++) {
+      if (C.tex && C.mask[p] < 0.9 && d.data[p * 4 + 3] > 200 && n) { d.data[p * 4] = r / n; d.data[p * 4 + 1] = g / n; d.data[p * 4 + 2] = b / n; d.data[p * 4 + 3] = 255; continue; }
+      d.data[p * 4 + 3] = Math.round(C.mask[p] * 255);
+    }
+    cx.putImageData(d, 0, 0);
+    res[M.id].push({ i: C.i, b: [C.x1 / ESC, C.y1 / ESC, (C.x1 + C.w) / ESC, (C.y1 + C.h) / ESC], png: C.cv.toDataURL('image/png') });
+  }
+}
+window.__res = res; window.__info = { estado: 'listo' };
+</script></body></html>
