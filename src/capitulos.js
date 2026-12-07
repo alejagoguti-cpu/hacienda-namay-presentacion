@@ -191,16 +191,6 @@ export function guion(C) {
       <div class="fuente">Open-Meteo ERA5, viento a 10 m, 2023–2025</div>
     </div><div class="graf" data-a="fade" style="width:40vw">${rosa(D)}</div></div>`,
     enter: (el) => gsap.from(el.querySelectorAll('.petalo'), { scale: 0, transformOrigin: '200px 200px', duration: 1, stagger: 0.012, ease: 'back.out(1.4)' }) });
-  add(2, { t: 'Confort', fondo: 'denso', html: () => `
-    <div class="esc izq"><div class="col" style="max-width:380px">
-      <div class="k" data-a="up">02 · Clima — Confort</div>
-      <h2 data-a="words">Qué necesita el cuerpo, <em>hora a hora</em></h2>
-      <p data-a="up">Clasificamos cada hora del año en la zona de la carta bioclimática que le corresponde. Solo el ${f0(D.zones.confort)} % es confortable sin ayuda; el ${f0(D.zones.internas)} % se resuelve con <b>inercia térmica y ganancias internas</b> y el ${f0(D.zones.deshum)} % pide <b>controlar la humedad</b>.</p>
-      <p data-a="up">Ninguna hora exige calefacción ni aire acondicionado.</p>
-      <div class="fuente">Carta bioclimática sobre datos horarios ERA5 (módulo de confort, Diplomado PUJ)</div>
-    </div><div class="graf" data-a="fade">${zonas(D)}</div></div>`,
-    enter: (el) => gsap.from(el.querySelectorAll('.zb i'), { width: 0, duration: 1.3, stagger: 0.12, ease: 'expo.out' }) });
-
   // ───────── 03 USUARIOS
   add(3, { t: 'Lo que dicen', fondo: 'denso', html: () => `
     <div class="esc izq"><div class="col" style="max-width:400px">
