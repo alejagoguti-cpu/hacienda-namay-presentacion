@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { crearMundo } from './mundo.js';
 import { guion, CAPS } from './capitulos.js';
 import { resumen } from './graficos.js';
-import { montarClaro } from './claro.js';
+import { mostrarInterior, ocultarInterior, precargar } from './interior.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const carga = $('#carga i');
@@ -18,6 +18,7 @@ const json = (u) => fetch(u).then((r) => r.json());
     const et = [{ t: 'Habitaciones', sub: 'ala occidental', p: [-25, 9, -6] }, { t: 'Restaurante y cocina', sub: 'abanico oriental', p: [12, 9, 16] }, { t: 'Plaza central', sub: 'encuentro', p: [2.8, 2, -2.8] }, { t: 'Piscina', sub: 'y jacuzzi', p: [31, 3, 21] }];
     W.ponerEtiquetas(et); W.modeloListo = true; aplicarModelo();
     W.U.uHueco.value = 62;
+    setTimeout(() => precargar(['hab05', 'bano05']).catch(() => {}), 1500);
   }).catch((e) => console.warn('modelo', e));
   const B = guion(C);
   window.W = W; window.__B = B;
@@ -59,7 +60,9 @@ const json = (u) => fetch(u).then((r) => r.json());
     if (b.cam) W.ir(b.cam, b.mood ? 1 : 2.8);
     W.capas.marca.visible = !!b.capas?.marca && !W.modeloListo; aplicarModelo(); W.capas.solar.visible = !!b.capas?.solar; W.capas.comp.visible = !!b.capas?.comp;
     gsap.to(W.U.uLuz, { value: b.fondo === 'denso' ? 0.6 : 1, duration: 1.5 });
-    $('#c').style.visibility = b.mood ? 'hidden' : 'visible';
+    $('#c').style.visibility = b.mood || b.interior ? 'hidden' : 'visible';
+    document.body.classList.toggle('en3d', !!b.interior);
+    if (b.interior) mostrarInterior(b.interior).catch((e) => console.warn('interior', e)); else ocultarInterior();
     // entrada
     const el = document.createElement('div'); el.innerHTML = b.html(C); const esc = el.firstElementChild; $('#capa').appendChild(esc); actual = esc;
     animarEntrada(esc); const r = b.enter?.(esc, C); limpiar = typeof r === 'function' ? r : null;

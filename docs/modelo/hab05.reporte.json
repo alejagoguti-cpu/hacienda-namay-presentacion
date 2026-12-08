@@ -1,0 +1,909 @@
+{
+ "bbox": [
+  [
+   537.3327026367188,
+   35.259056091308594,
+   43.94499969482422
+  ],
+  [
+   544.4502563476562,
+   42.30302429199219,
+   46.5150032043457
+  ]
+ ],
+ "centro": [
+  540.8914794921875,
+  38.78104019165039,
+  43.94499969482422
+ ],
+ "reporte": [
+  {
+   "mi": 19,
+   "nombre": "Lino blanco duvet",
+   "tris": 101128,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 93,
+   "nombre": "Plantas - Jacinto de agua tejido",
+   "tris": 85320,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 20,
+   "nombre": "Manta lino terracota",
+   "tris": 62726,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 35,
+   "nombre": "plastic orange",
+   "tris": 37812,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 37,
+   "nombre": "arch49_aluminium",
+   "tris": 35302,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 34,
+   "nombre": "00 - METAL DO CABIDE",
+   "tris": 29826,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 21,
+   "nombre": "Lino almohada",
+   "tris": 27816,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 43,
+   "nombre": "Terracota celosía tono 1",
+   "tris": 24572,
+   "tex": "terracota_celosia_t0.png",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 100,
+   "nombre": "Plantas - Hoja palma rhapis",
+   "tris": 17296,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 67,
+   "nombre": "Vidrio oliva - Jarrón",
+   "tris": 15432,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 44,
+   "nombre": "Terracota celosía tono 2",
+   "tris": 15278,
+   "tex": "terracota_celosia_t1.png",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 45,
+   "nombre": "Terracota celosía tono 3",
+   "tris": 14222,
+   "tex": "terracota_celosia_t2.png",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 66,
+   "nombre": "Tallo de palma seco - Mueble TV",
+   "tris": 13440,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 62,
+   "nombre": "Talla encalada - Mueble TV",
+   "tris": 13299,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 22,
+   "nombre": "Lino beige",
+   "tris": 13069,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 25,
+   "nombre": "Lino rosa palo",
+   "tris": 11808,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 24,
+   "nombre": "Cuerda crudo",
+   "tris": 11427,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 26,
+   "nombre": "Bordado palmera",
+   "tris": 9887,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 23,
+   "nombre": "Cuenta madera",
+   "tris": 9122,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 51,
+   "nombre": "Nogal macizo - Mueble TV",
+   "tris": 8232,
+   "tex": "NO ENCONTRADA C:\\TRABAJO DE GRADO\\_previews_claude\\Texturas\\su_Nogal_macizo__veta_vertical_.bmp",
+   "sx": 1.6404199475065617,
+   "sy": 1.6404199475065617
+  },
+  {
+   "mi": 99,
+   "nombre": "Plantas - Hoja espatifilo",
+   "tris": 7904,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 87,
+   "nombre": "Lámpara Ceren - Cerámica esmaltada verde (Ceren)",
+   "tris": 7680,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 49,
+   "nombre": "Latón cepillado - Mueble TV",
+   "tris": 6664,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 18,
+   "nombre": "Sabana algodon",
+   "tris": 6603,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 38,
+   "nombre": "Madera haya - Gancho",
+   "tris": 5991,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 70,
+   "nombre": "Fibra de palma seca tostada - Mueble TV",
+   "tris": 5717,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 69,
+   "nombre": "Fibra de palma seca media - Mueble TV",
+   "tris": 5352,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 63,
+   "nombre": "Talla clara - Mueble TV",
+   "tris": 5322,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 68,
+   "nombre": "Fibra de palma seca clara - Mueble TV",
+   "tris": 5315,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 65,
+   "nombre": "Talla surco - Mueble TV",
+   "tris": 5230,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 15,
+   "nombre": "Metal negro mate",
+   "tris": 4884,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 77,
+   "nombre": "Madera tallada encalada - Figuras",
+   "tris": 4858,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 31,
+   "nombre": "Rattan tejido",
+   "tris": 4677,
+   "tex": "Ratan_lampara_color.jpg",
+   "sx": 1.6404199475065617,
+   "sy": 1.6404199475065617
+  },
+  {
+   "mi": 101,
+   "nombre": "Plantas - Cana rhapis",
+   "tris": 4320,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 105,
+   "nombre": "Persiana - Bambu cedro tablilla",
+   "tris": 4166,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 46,
+   "nombre": "Mortero celosía",
+   "tris": 3465,
+   "tex": "mortero_celosia2.png",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 98,
+   "nombre": "Plantas - Tallo verde planta",
+   "tris": 3264,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 32,
+   "nombre": "Rattan borde",
+   "tris": 2606,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 36,
+   "nombre": "Tela rayas amarillo blanco",
+   "tris": 2476,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 64,
+   "nombre": "Talla media - Mueble TV",
+   "tris": 2442,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 106,
+   "nombre": "Persiana - Cordon algodon crudo",
+   "tris": 2344,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 103,
+   "nombre": "Persiana - Hilo urdimbre bambu",
+   "tris": 2176,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 74,
+   "nombre": "Vidrio verde reciclado - Jarrón bajo",
+   "tris": 1784,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 95,
+   "nombre": "Plantas - Espata blanca",
+   "tris": 1664,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 13,
+   "nombre": "",
+   "tris": 1642,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 14,
+   "nombre": "Nogal 4K - Armario",
+   "tris": 1548,
+   "tex": "Nogal_vertical_4K_Color.jpg",
+   "sx": 3.9370078740157477,
+   "sy": 3.9370078740157477
+  },
+  {
+   "mi": 73,
+   "nombre": "Vidrio verde oscuro - Jarrón bajo",
+   "tris": 1516,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 58,
+   "nombre": "Control remoto Material - Mueble TV",
+   "tris": 1492,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 27,
+   "nombre": "Borla crema",
+   "tris": 1400,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 92,
+   "nombre": "Plantas - Sustrato superficie",
+   "tris": 1384,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 59,
+   "nombre": "Control remoto Material2 - Mueble TV",
+   "tris": 1380,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 86,
+   "nombre": "Lámpara Ceren - Vidrio esmerilado (bombilla)",
+   "tris": 1344,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 91,
+   "nombre": "Lámpara Ceren - Esmalte crema interior pantalla",
+   "tris": 1264,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 90,
+   "nombre": "Lámpara Ceren - Baquelita negra",
+   "tris": 1152,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 30,
+   "nombre": "Vidrio opal blanco",
+   "tris": 810,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 89,
+   "nombre": "Lámpara Ceren - Cerámica sin esmaltar (pie)",
+   "tris": 672,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 57,
+   "nombre": "Control remoto Material1 - Mueble TV",
+   "tris": 520,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 84,
+   "nombre": "Tela bouclé beige - Silla Jeanneret",
+   "tris": 504,
+   "tex": "su_Tela_boucle_beige.png",
+   "sx": 0.22965879265091863,
+   "sy": 0.22965879265091863
+  },
+  {
+   "mi": 72,
+   "nombre": "Latón envejecido - Armario escritorio",
+   "tris": 480,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 17,
+   "nombre": "Roble natural - Camarote",
+   "tris": 444,
+   "tex": "Roble_natural_2K.jpg",
+   "sx": 3.9370078740157477,
+   "sy": 3.9370078740157477
+  },
+  {
+   "mi": 16,
+   "nombre": "Ratan tejido - Camarote",
+   "tris": 392,
+   "tex": "Ratan_camarote_color.jpg",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 110,
+   "nombre": "Placa eléctrica - negro",
+   "tris": 372,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 85,
+   "nombre": "Topes fieltro - Silla Jeanneret",
+   "tris": 304,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 88,
+   "nombre": "Lámpara Ceren - Esmalte verde oliva (remate)",
+   "tris": 288,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 104,
+   "nombre": "Persiana - Madera tirador",
+   "tris": 288,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 96,
+   "nombre": "Plantas - Jacinto interior",
+   "tris": 270,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 75,
+   "nombre": "Pátina blanca (vetas talladas) - Mueble TV",
+   "tris": 235,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 81,
+   "nombre": "Color M04 - Mueble TV",
+   "tris": 229,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 33,
+   "nombre": "Metal negro mate (2)",
+   "tris": 216,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 109,
+   "nombre": "Placa eléctrica - blanco brillante",
+   "tris": 204,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 60,
+   "nombre": "Metal bronce viejo - Mueble TV",
+   "tris": 192,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 2,
+   "nombre": "Estuco beige - Arco",
+   "tris": 182,
+   "tex": "Estuco_beige_2K.jpg",
+   "sx": 3.9370078740157477,
+   "sy": 3.9370078740157477
+  },
+  {
+   "mi": 107,
+   "nombre": "Guardaescoba piso rústico terracota - Habitación",
+   "tris": 138,
+   "tex": "Piso_rustico_2K.jpg",
+   "sx": 4.429133858267716,
+   "sy": 4.429133858267716
+  },
+  {
+   "mi": 94,
+   "nombre": "Plantas - Espadice crema",
+   "tris": 128,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 102,
+   "nombre": "Persiana - Bambu cedro cabezal",
+   "tris": 124,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 71,
+   "nombre": "Rejilla ratán cannage - Armario escritorio",
+   "tris": 112,
+   "tex": "su_Rejilla_de_rat_n__cannage_.png",
+   "sx": 0.1706036745406824,
+   "sy": 0.1706036745406824
+  },
+  {
+   "mi": 8,
+   "nombre": "Hoja",
+   "tris": 96,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 1,
+   "nombre": "Hormigón, Moldeado in situ, gris",
+   "tris": 82,
+   "tex": "Concrete.Cast-In-Place.Flat.Grey.1.jpg",
+   "sx": 1.80446195602417,
+   "sy": 1.3123359680175781
+  },
+  {
+   "mi": 108,
+   "nombre": "Placa eléctrica - marco champán",
+   "tris": 82,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 48,
+   "nombre": "Papel (hojas) - Mueble TV",
+   "tris": 72,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 0,
+   "nombre": "Muro - Pañete pintado blanco hueso",
+   "tris": 67,
+   "tex": "Finishes.Gypsum Board.Painted.White.jpg",
+   "sx": 1.5748030992125985,
+   "sy": 1.5748030992125985
+  },
+  {
+   "mi": 3,
+   "nombre": "Muro por defecto",
+   "tris": 66,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 97,
+   "nombre": "Plantas - Sustrato piedrilla",
+   "tris": 66,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 61,
+   "nombre": "Madera encalada - Mueble TV",
+   "tris": 60,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 42,
+   "nombre": "Nogal 4K - Puerta veta vertical",
+   "tris": 50,
+   "tex": "Nogal_vertical_4K_Color.jpg",
+   "sx": 3.9370078740157477,
+   "sy": 3.9370078740157477
+  },
+  {
+   "mi": 80,
+   "nombre": "Color M01 - Mueble TV",
+   "tris": 48,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 76,
+   "nombre": "Alambre de acero - Mueble TV",
+   "tris": 40,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 41,
+   "nombre": "Estuco gris llaneado - Muros baño",
+   "tris": 36,
+   "tex": "estuco_gris_llaneado.png",
+   "sx": 3.937007874015748,
+   "sy": 3.937007874015748
+  },
+  {
+   "mi": 50,
+   "nombre": "Tapa libro 245-244-240 - Mueble TV",
+   "tris": 36,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 52,
+   "nombre": "Tapa libro 196-92-62 - Mueble TV",
+   "tris": 36,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 53,
+   "nombre": "Tapa libro 60-70-78 - Mueble TV",
+   "tris": 36,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 54,
+   "nombre": "Tapa libro 230-228-222 - Mueble TV",
+   "tris": 36,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 55,
+   "nombre": "Tapa libro 210-206-198 - Mueble TV",
+   "tris": 36,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 56,
+   "nombre": "Tapa libro 120-140-118 - Mueble TV",
+   "tris": 36,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 39,
+   "nombre": "Azulejo terracota vertical 7,5x30 (cerámica mate)",
+   "tris": 24,
+   "tex": "terracota_vertical_hd2.png",
+   "sx": 3.937007874015748,
+   "sy": 3.937007874015748
+  },
+  {
+   "mi": 47,
+   "nombre": "Rejilla lino natural - Mueble TV",
+   "tris": 24,
+   "tex": "su_Tejido_de_lino_natural.bmp",
+   "sx": 0.1968503937007874,
+   "sy": 0.1968503937007874
+  },
+  {
+   "mi": 4,
+   "nombre": "Pintura gris fachada",
+   "tris": 23,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 12,
+   "nombre": "Deck madera exterior rot320",
+   "tris": 20,
+   "tex": "floor_cherry_color.jpg",
+   "sx": 11.25,
+   "sy": 11.25
+  },
+  {
+   "mi": 5,
+   "nombre": "Pintura terracota",
+   "tris": 15,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 7,
+   "nombre": "Vidrio",
+   "tris": 12,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 28,
+   "nombre": "Carcasa TV negra",
+   "tris": 12,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 29,
+   "nombre": "Pantalla TV apagada",
+   "tris": 12,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 40,
+   "nombre": "Latón cepillado (perfil remate)",
+   "tris": 8,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 83,
+   "nombre": "Color M08 - Mueble TV",
+   "tris": 8,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 6,
+   "nombre": "Estuco terracota veneciano - Muro cabecero",
+   "tris": 6,
+   "tex": "NO ENCONTRADA C:\\TRABAJO DE GRADO\\_previews_claude\\Texturas\\estuco_terracota_ladrillo.png",
+   "sx": 7.874015748031496,
+   "sy": 7.874015748031496
+  },
+  {
+   "mi": 9,
+   "nombre": "Baldosa baño estrella 20x20 (cerámica esmaltada)",
+   "tris": 6,
+   "tex": "baldosa_bano_estrella.png",
+   "sx": 3.937007874015748,
+   "sy": 3.937007874015748
+  },
+  {
+   "mi": 82,
+   "nombre": "Color C05 - Mueble TV",
+   "tris": 4,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 10,
+   "nombre": "Piso estampado rombos - Habitación",
+   "tris": 2,
+   "tex": "piso_rombos_habitacion_color.bmp",
+   "sx": 1.5748031496062993,
+   "sy": 1.5748031496062993
+  },
+  {
+   "mi": 11,
+   "nombre": "Piso rústico terracota 45x45",
+   "tris": 2,
+   "tex": "Piso_rustico_2K.jpg",
+   "sx": 4.429133858267716,
+   "sy": 4.429133858267716
+  },
+  {
+   "mi": 78,
+   "nombre": "Material1 - Mueble TV",
+   "tris": 2,
+   "tex": "teclado_bake.jpg",
+   "sx": 1.100262467191601,
+   "sy": 0.8347112860892388
+  },
+  {
+   "mi": 79,
+   "nombre": "Material4 - Mueble TV",
+   "tris": 2,
+   "tex": "pantalla_bake.jpg",
+   "sx": 1.1205380577427821,
+   "sy": 0.688254593175853
+  }
+ ]
+}

@@ -3,6 +3,7 @@ import { heatmap, lluvia, rosa, zonas, fachadas, rutas, dispersion, MES } from '
 import { MOODS } from './mood-datos.js';
 import { montarMood } from './mood.js';
 import gsap from 'gsap';
+import { mostrarInterior } from './interior.js';
 
 const f1 = (n) => n.toLocaleString('es-CO', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 const f0 = (n) => Math.round(n).toLocaleString('es-CO');
@@ -244,79 +245,80 @@ export function guion(C) {
       <div class="vidrio"><h3>Amenazas <b>A</b></h3><ul><li>${MK.comp.length} alojamientos en la zona, ${cerca.length} a menos de 5 km<small>Google Maps</small></li><li>Humedad media del ${f0(R.hr)} %: riesgo de hongos en textiles y madera<small>ERA5</small></li><li>${f0(D.rainYear)} mm de lluvia al año: desgaste de exteriores<small>ERA5</small></li></ul></div>
     </div></div>` });
 
-  // ───────── 06 CONCEPTO
-  add(6, { t: 'Concepto', fondo: 'denso', html: () => `
-    <div class="esc centro"><div class="col ancha">
+  // ───────── 06 CONCEPTO (todo en 3D: la habitación exportada de Revit con sus texturas)
+  const TIERRA = /terracota|r[uú]stico|estuco|guardaescoba|cotto/i, FIBRA = /rat[aá]n|rattan|jacinto|palma|bamb|persiana|cannage|cuerda|rejilla lino/i, VERDE = /plantas|eucalipto|oliva|verde|ceren - cer[aá]mica/i;
+  const CAM = { aerea: { tx: 0, ty: 0.4, tz: 0, az: 35, el: 58, d: 11.5 }, cabecero: { tx: -0.9, ty: 0.9, tz: 1.6, az: 205, el: 46, d: 8.4 }, tv: { tx: 1.2, ty: 1.2, tz: -0.9, az: 15, el: 30, d: 6.2 }, plantas: { tx: 1.8, ty: 0.7, tz: -1.2, az: 25, el: 30, d: 4.2 }, cama: { tx: -1.4, ty: 1.1, tz: 1.5, az: 140, el: 36, d: 6.2 } };
+  const PT_HAB = [{ t: 'Camarote', sub: 'roble y ratán', p: [-1.9, 2.15, 1.3] }, { t: 'Muro TV y nicho', sub: 'nogal macizo', p: [0.95, 1.95, -1.0] }, { t: 'Celosía', sub: 'barro en tres tonos', p: [1.6, 2.4, -1.15] }, { t: 'Escritorio con arco', sub: 'ratán cannage', p: [2.9, 1.9, -1.0] }, { t: 'Lámpara Ceren', sub: 'cerámica oliva', p: [0.83, 1.3, 2.86] }, { t: 'Baño', sub: 'terracota y oro', p: [-2.6, 1.6, -0.8] }];
+  const ayuda3d = '<div class="ayuda3d" data-a="up"><i></i>Arrastra para girar · rueda para acercar</div>';
+  add(6, { t: 'Concepto', fondo: 'denso', interior: { modelo: 'hab05', cam: CAM.aerea, corte: 2.3, corteDesde: 0.1, giro: 4 }, html: () => `
+    <div class="esc izq"><div class="col" style="max-width:420px">
       <div class="k" data-a="up">06 · Concepto</div>
-      <h1 data-a="words" style="font-size:clamp(64px,10vw,150px)">Tierra <em>tejida</em></h1>
-      <div class="linea" data-a="line" style="margin:26px auto;width:180px"></div>
-      <p class="lead" data-a="up">Una casa de campo que se siente hecha a mano: la <b>tierra</b> en muros y pisos, la <b>fibra</b> en la luz y el mobiliario, y el <b>verde</b> que entra desde la ladera. Materiales honestos que envejecen bien y responden al clima.</p>
-      <div class="fuente" style="text-align:center">Filosofía de diseño del brand book de Hacienda Namay</div>
-    </div></div>` });
-  add(6, { t: 'Tierra · Fibra · Verde', fondo: 'denso', html: () => `
-    <div class="esc izq"><div class="col" style="max-width:340px">
-      <div class="k" data-a="up">06 · Concepto — Tres materiales base</div>
+      <h1 data-a="words" style="font-size:clamp(60px,8vw,128px)">Tierra <em>tejida</em></h1>
+      <div class="linea" data-a="line" style="margin:22px 0;width:160px"></div>
+      <p class="lead" data-a="up">Una casa de campo que se siente hecha a mano: la <b>tierra</b> en muros y pisos, la <b>fibra</b> en la luz y el mobiliario, y el <b>verde</b> que entra desde la ladera.</p>
+      <div class="fuente">Habitación tipo 05 · modelo Revit en 3D con sus materiales</div>
+    </div>${ayuda3d}</div>` });
+  add(6, { t: 'Tierra · Fibra · Verde', fondo: 'denso', interior: { modelo: 'hab05', cam: CAM.cabecero, corte: 2.3, resaltar: TIERRA }, html: () => `
+    <div class="esc izq"><div class="col" style="max-width:360px">
+      <div class="k" data-a="up">06 · Concepto — Tres materias</div>
       <h2 data-a="words">Tres materias, <em>un lugar</em></h2>
-      <p data-a="up">Toda decisión de la remodelación se apoya en una de estas tres materias.</p>
-    </div><div class="tres" data-a="stagger">
-      <div><div class="fondo" style="background-image:url(${rev('hab-muro-terracota')})"></div><h3>Tierra</h3><p>Baldosa de barro, terracota, pintura mineral y cuero.</p><div class="sw"><i style="background:#8b5a3c"></i><i style="background:#b07a58"></i><i style="background:#623022"></i></div></div>
-      <div><div class="fondo" style="background-image:url(${rev('bano-lampara-rattan')})"></div><h3>Fibra</h3><p>Ratán, palma, yute y esterilla en lámparas y muebles.</p><div class="sw"><i style="background:#cda377"></i><i style="background:#8a5433"></i><i style="background:#dfab63"></i></div></div>
-      <div><div class="fondo" style="background-image:url(${rev('hab-plantas-celosia')})"></div><h3>Verde</h3><p>Cerámica oliva, baldosa hidráulica salvia y plantas vivas.</p><div class="sw"><i style="background:#465221"></i><i style="background:#667063"></i><i style="background:#89885d"></i></div></div>
-    </div></div>`,
-    enter: (el) => gsap.to(el.querySelectorAll('.fondo'), { scale: 1, duration: 6, ease: 'power1.out' }) });
-  add(6, { t: 'Antes / después', fondo: 'denso', html: () => `
+      <p data-a="up">Toca cada materia: la habitación muestra dónde vive.</p>
+      <div class="materias" data-a="stagger">
+        <button class="on" data-m="tierra"><b>Tierra</b><span>Baldosa de barro, terracota, estuco</span><div class="sw"><i style="background:#8b5a3c"></i><i style="background:#b07a58"></i><i style="background:#623022"></i></div></button>
+        <button data-m="fibra"><b>Fibra</b><span>Ratán, palma, jacinto y bambú</span><div class="sw"><i style="background:#cda377"></i><i style="background:#8a5433"></i><i style="background:#dfab63"></i></div></button>
+        <button data-m="verde"><b>Verde</b><span>Plantas vivas y cerámica oliva</span><div class="sw"><i style="background:#465221"></i><i style="background:#667063"></i><i style="background:#89885d"></i></div></button>
+      </div>
+    </div>${ayuda3d}</div>`,
+    enter: (el) => { const M = { tierra: [TIERRA, CAM.cabecero], fibra: [FIBRA, CAM.tv], verde: [VERDE, CAM.plantas] };
+      el.querySelectorAll('.materias button').forEach((bt) => (bt.onclick = () => { el.querySelectorAll('.materias button').forEach((x) => x.classList.toggle('on', x === bt)); const [r, cam] = M[bt.dataset.m]; mostrarInterior({ modelo: 'hab05', cam, corte: 2.3, resaltar: r }); })); } });
+  add(6, { t: 'Antes / después', fondo: 'denso', interior: { modelo: 'hab05', cam: { tx: 0.3, ty: 1.1, tz: 0.4, az: 300, el: 24, d: 6.5 }, corte: 2.3, giro: 3 }, html: () => `
     <div class="esc izq"><div class="col" style="max-width:340px">
       <div class="k" data-a="up">06 · Concepto — De lo genérico a lo propio</div>
       <h2 data-a="words">La misma habitación, <em>otra historia</em></h2>
-      <p data-a="up">Arrastra la línea: a la izquierda la habitación de hoy (foto), a la derecha la propuesta modelada en Revit.</p>
-      <div class="fuente">Foto: Google Maps · Propuesta: modelo Revit, vista realista</div>
-    </div><div class="comp" data-a="fade"><img src="./img/hoy/habitacion.jpg" alt="Habitación actual"><div class="desp"><img src="${rev('hab-completa-b')}" alt="Habitación propuesta"></div><div class="barra"></div><span class="et a">Hoy</span><span class="et b">Propuesta</span></div></div>`,
-    enter: (el) => { const c = el.querySelector('.comp'); const set = (x) => c.style.setProperty('--x', x + '%'); let on = false;
-      const mv = (e) => { const r = c.getBoundingClientRect(); set(Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100))); };
-      c.addEventListener('pointerdown', (e) => { on = true; mv(e); }); addEventListener('pointerup', () => (on = false)); c.addEventListener('pointermove', (e) => on && mv(e));
-      gsap.fromTo({ x: 92 }, { x: 92 }, { x: 45, duration: 2.4, delay: 0.6, ease: 'expo.inOut', onUpdate() { set(this.targets()[0].x); } }); } });
+      <p data-a="up">Hoy: muros blancos y textiles estándar. Propuesta: tierra, fibra y verde, en un modelo que puedes recorrer.</p>
+      <figure class="hoy-mini" data-a="up" data-lupa="./img/hoy/habitacion.jpg" data-t="Habitación hoy"><img src="./img/hoy/habitacion.jpg" alt="Habitación hoy"><figcaption>Hoy · foto Google Maps</figcaption></figure>
+    </div><span class="et-prop" data-a="up">Propuesta · 3D</span>${ayuda3d}</div>` });
 
   // ───────── 07 MOODBOARD
   MOODS.forEach((M, i) => add(7, { t: 'Moodboard · ' + M.titulo, fondo: 'denso', mood: true, html: () => `<div class="esc" style="padding:0"><div class="mood-host" style="position:absolute;inset:0"></div></div>`,
     enter: (el) => montarMood(el.querySelector('.mood-host'), M) }));
 
-  // ───────── 08 CRITERIOS DE DISEÑO
-  const crit = (n, titulo, txt, img, por, contain) => `<div class="esc izq"><div class="col" style="max-width:380px">
+  // ───────── 08 CRITERIOS DE DISEÑO (cada criterio se lee sobre el modelo 3D)
+  const crit = (n, titulo, txt, por) => `<div class="esc izq"><div class="col" style="max-width:380px">
       <div class="k" data-a="up">08 · Criterios de diseño</div><div class="num" data-a="up">0${n}</div>
       <h2 data-a="words" style="margin-top:6px">${titulo}</h2><p data-a="up">${txt}</p></div>
-    <div class="criterio" data-a="fade"><div class="img"><img class="${contain ? 'contain' : ''}" src="${rev(img)}" alt=""></div><dl class="por">${por.map(([a, b]) => `<div class="vidrio"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></div>`;
-  add(8, { t: 'Criterio 1', fondo: 'denso', html: () => crit(1, 'La <em>tierra</em> envuelve', 'Pisos en baldosa de barro y muros en terracota mate. Son la identidad del lugar y, a la vez, masa térmica que guarda el calor de la tarde para la noche.', 'hab-muro-terracota', [['Dato', `${f0(D.zones.internas)} % de las horas se resuelven con inercia y ganancias internas`], ['Material', 'Azulejo cotto, pintura terracota, pared estructurada'], ['Usuario', 'Calidez y sensación de casa de campo']]) });
-  add(8, { t: 'Criterio 2', fondo: 'denso', html: () => crit(2, 'Luz <em>tamizada</em>', 'Celosías de barro, persianas de bambú y lámparas de fibra filtran el sol alto y la luz de la tarde, y dibujan sombras cálidas en la noche.', 'hab-celosia-curvo', [['Dato', `La cubierta recibe ${f1(R.fac.H)} kWh/m²·día; occidente ${f1(R.fac.O)}`], ['Material', 'Celosía terracota, persiana de bambú, lámparas en palma y ratán'], ['Usuario', 'Ambiente íntimo y fresco']]) });
-  add(8, { t: 'Criterio 3', fondo: 'denso', html: () => crit(3, 'Materiales que <em>respiran</em>', 'Acabados minerales y cerámicos que toleran la humedad, antideslizantes en zonas húmedas y madera protegida; ventilación cruzada en cada habitación.', 'bano-ducha-dorada', [['Dato', `HR media ${f0(R.hr)} %; ${f0(D.zones.deshum)} % de horas piden controlar humedad`], ['Material', 'Azulejo Terre Tandoori, baldosa Creta Flora antideslizante'], ['Usuario', 'Baños limpios y durables']]) });
-  add(8, { t: 'Criterio 4', fondo: 'denso', html: () => crit(4, 'El <em>verde</em> entra', 'Plantas vivas, cerámica oliva y vistas enmarcadas hacia el bosque: el paisaje que ya enamora a los huéspedes se vuelve parte del interior.', 'hab-plantas-celosia', [['Dato', 'Bosque nativo alrededor del conjunto (fotos y fotogrametría)'], ['Material', 'Baldosa Kelp Forest oliva, materas en madera, plantas'], ['Usuario', 'Conexión con la naturaleza']]) });
-  add(8, { t: 'Criterio 5', fondo: 'denso', html: () => crit(5, 'Silencio y <em>descanso</em>', 'Textiles naturales, esterillas y cabeceros tejidos ayudan a absorber el sonido; camas y camarotes a medida para dormir bien en familia.', 'render-camarote', [['Dato', '«Ruido» y «tranquilidad» son temas de las reseñas'], ['Material', 'Lino, tejidos en fibra, esterilla de bambú'], ['Usuario', 'Pareja que escapa y familia grande']]) });
-  add(8, { t: 'Criterio 6', fondo: 'denso', html: () => crit(6, 'Remodelar, <em>no rehacer</em>', 'Se conserva la estructura curva, los decks, la piscina y los kioscos. La intervención se concentra en acabados interiores, mobiliario, iluminación y paisajismo.', 'render-vista-general', [['Dato', 'Infraestructura en buen estado y bien calificada'], ['Alcance', 'Interiores de habitaciones, baños, recepción y zonas sociales'], ['Usuario', 'Continuidad: lo que ya gusta, mejor']], true) });
+    <dl class="por por3d" data-a="stagger">${por.map(([a, b]) => `<div class="vidrio"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${ayuda3d}</div>`;
+  add(8, { t: 'Criterio 1', fondo: 'denso', interior: { modelo: 'hab05', cam: CAM.cabecero, corte: 2.3, resaltar: TIERRA, puntos: [{ t: 'Estuco terracota', sub: 'muro cabecero', p: [-1.2, 1.9, 3.2] }, { t: 'Piso rústico', sub: 'barro 45×45', p: [-0.4, 0.15, 0.6] }] }, html: () => crit(1, 'La <em>tierra</em> envuelve', 'Pisos en baldosa de barro y muros en terracota mate. Son la identidad del lugar y, a la vez, masa térmica que guarda el calor de la tarde para la noche.', [['Dato', `${f0(D.zones.internas)} % de las horas se resuelven con inercia y ganancias internas`], ['Material', 'Piso rústico terracota, estuco veneciano, pintura terracota'], ['Usuario', 'Calidez y sensación de casa de campo']]) });
+  add(8, { t: 'Criterio 2', fondo: 'denso', interior: { modelo: 'hab05', cam: CAM.tv, corte: 2.3, resaltar: /celos[ií]a|persiana|rattan|opal/i, puntos: [{ t: 'Celosía de barro', sub: 'filtra el sol', p: [1.6, 2.4, -1.15] }, { t: 'Persiana de bambú', sub: 'cedro y algodón', p: [2.3, 2.2, 0.4] }, { t: 'Lámpara de ratán', sub: 'luz cálida', p: [0.73, 2.15, -0.15] }] }, html: () => crit(2, 'Luz <em>tamizada</em>', 'Celosías de barro, persianas de bambú y lámparas de fibra filtran el sol alto y la luz de la tarde, y dibujan sombras cálidas en la noche.', [['Dato', `La cubierta recibe ${f1(R.fac.H)} kWh/m²·día; occidente ${f1(R.fac.O)}`], ['Material', 'Celosía terracota, persiana de bambú, lámparas en ratán'], ['Usuario', 'Ambiente íntimo y fresco']]) });
+  add(8, { t: 'Criterio 3', fondo: 'denso', interior: { modelo: 'bano05', cam: { tx: 0.15, ty: 0.8, tz: 0.1, az: 225, el: 60, d: 5.8 }, corte: 2.25, resaltar: /azulejo|baldosa|m[aá]rmol|estuco/i, puntos: [{ t: 'Azulejo terracota', sub: 'muro de ducha', p: [-0.5, 2.1, 0.9] }, { t: 'Baldosa estrella', sub: 'antideslizante', p: [0.6, 0.3, 0.9] }, { t: 'Mármol veteado', sub: 'mesón', p: [0.25, 1.05, -0.65] }] }, html: () => crit(3, 'Materiales que <em>respiran</em>', 'Acabados minerales y cerámicos que toleran la humedad, antideslizantes en zonas húmedas y madera protegida; ventilación cruzada en cada habitación.', [['Dato', `HR media ${f0(R.hr)} %; ${f0(D.zones.deshum)} % de horas piden controlar humedad`], ['Material', 'Azulejo terracota 7,5×30, baldosa estrella 20×20, mármol'], ['Usuario', 'Baños limpios y durables']]) });
+  add(8, { t: 'Criterio 4', fondo: 'denso', interior: { modelo: 'hab05', cam: CAM.plantas, corte: 2.3, resaltar: VERDE, puntos: [{ t: 'Palma rhapis', sub: 'canasto de jacinto', p: [1.8, 1.25, -1.3] }, { t: 'Espatifilo', sub: 'planta viva', p: [1.85, 0.8, -1.0] }] }, html: () => crit(4, 'El <em>verde</em> entra', 'Plantas vivas, cerámica oliva y vistas enmarcadas hacia el bosque: el paisaje que ya enamora a los huéspedes se vuelve parte del interior.', [['Dato', 'Bosque nativo alrededor del conjunto (fotos y fotogrametría)'], ['Material', 'Plantas en canasto de jacinto, cerámica oliva, vidrio verde'], ['Usuario', 'Conexión con la naturaleza']]) });
+  add(8, { t: 'Criterio 5', fondo: 'denso', interior: { modelo: 'hab05', cam: CAM.cama, corte: 2.3, resaltar: /lino|s[aá]bana|duvet|almohada|manta|bordado|borla|camarote/i, puntos: [{ t: 'Lino y algodón', sub: 'textiles naturales', p: [-0.4, 1.0, 1.5] }, { t: 'Camarote a medida', sub: 'familia grande', p: [-2.2, 2.15, 1.0] }] }, html: () => crit(5, 'Silencio y <em>descanso</em>', 'Textiles naturales, esterillas y cabeceros tejidos ayudan a absorber el sonido; camas y camarotes a medida para dormir bien en familia.', [['Dato', '«Ruido» y «tranquilidad» son temas de las reseñas'], ['Material', 'Lino, algodón, ratán tejido, roble natural'], ['Usuario', 'Pareja que escapa y familia grande']]) });
+  add(8, { t: 'Criterio 6', fondo: 'libre', cam: { az: 20, el: 30, d: 190, tx: -40, tz: 0, giro: 2 }, foco: 130, capas: { modelo: 1 }, etiquetas: 1, html: () => `<div class="esc izq"><div class="col" style="max-width:380px">
+      <div class="k" data-a="up">08 · Criterios de diseño</div><div class="num" data-a="up">06</div>
+      <h2 data-a="words" style="margin-top:6px">Remodelar, <em>no rehacer</em></h2><p data-a="up">Se conserva la estructura curva, los decks, la piscina y los kioscos. La intervención se concentra en acabados interiores, mobiliario, iluminación y paisajismo.</p></div>
+    <dl class="por por3d" data-a="stagger">${[['Dato', 'Infraestructura en buen estado y bien calificada'], ['Alcance', 'Interiores de habitaciones, baños, recepción y zonas sociales'], ['Usuario', 'Continuidad: lo que ya gusta, mejor']].map(([a, b]) => `<div class="vidrio"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>` });
 
-  // ───────── 09 PROPUESTA
-  const galeriaRev = (imgs) => `<div class="galeria g4" data-a="fotos">${imgs.map(([f, t]) => `<figure data-lupa="${rev(f)}" data-t="${t}"><img src="${rev(f)}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('')}</div>`;
-  add(9, { t: 'La habitación', fondo: 'denso', html: () => `
-    <div class="esc izq"><div class="col" style="max-width:360px">
+  // ───────── 09 PROPUESTA (recorrido 3D libre)
+  add(9, { t: 'La habitación', fondo: 'denso', interior: { modelo: 'hab05', cam: { tx: 0, ty: 0.8, tz: 0.2, az: 320, el: 48, d: 10 }, corte: 2.3, puntos: PT_HAB, giro: 2.5 }, html: () => `
+    <div class="esc izq"><div class="col" style="max-width:340px">
       <div class="k" data-a="up">09 · La propuesta — Habitación</div>
       <h2 data-a="words">Habitar la <em>tierra tejida</em></h2>
-      <p data-a="up">Camarote en madera, muro de TV con nicho, escritorio con arco y celosía curva: la habitación tipo modelada pieza por pieza.</p>
-      <div class="fuente">Modelo Revit · vistas realistas</div>
-    </div>${galeriaRev([['render-camarote', 'Camarote'], ['render-muro-tv', 'Muro TV y nicho'], ['render-escritorio', 'Rincón de escritorio'], ['fugado-hab05-esquina', 'Corte fugado · habitación 05'], ['hab-lampara-noche', 'Lámpara de mesa de noche']])}</div>` });
-  add(9, { t: 'El baño', fondo: 'denso', html: () => `
-    <div class="esc izq"><div class="col" style="max-width:360px">
+      <p data-a="up">Camarote en roble y ratán, muro de TV con nicho, escritorio con arco y celosía de barro: la habitación tipo, pieza por pieza. Recórrela.</p>
+      <div class="fuente">Modelo Revit · materiales y texturas del proyecto</div>
+    </div>${ayuda3d}</div>` });
+  add(9, { t: 'El baño', fondo: 'denso', interior: { modelo: 'bano05', cam: { tx: 0.15, ty: 0.8, tz: 0.1, az: 205, el: 62, d: 5.6 }, corte: 2.25, giro: 3, puntos: [{ t: 'Ducha dorada', sub: 'oro pulido', p: [-0.2, 2.15, 0.0] }, { t: 'Lavamanos vessel', sub: 'cerámica arena', p: [0.21, 1.3, -0.78] }, { t: 'Espejo', sub: 'marco en bronce', p: [0, 2.25, -0.9] }, { t: 'Lámpara de mimbre', sub: 'ratán', p: [0.6, 2.3, -0.35] }, { t: 'Nicho', sub: 'azulejo terracota', p: [-0.9, 1.3, 1.45] }] }, html: () => `
+    <div class="esc izq"><div class="col" style="max-width:340px">
       <div class="k" data-a="up">09 · La propuesta — Baño</div>
       <h2 data-a="words">Terracota, <em>oro</em> y fibra</h2>
-      <p data-a="up">Muro de ducha en azulejo terracota, grifería dorada, lavamanos tipo vessel y lámpara lineal en mimbre.</p>
-      <div class="fuente">Modelo Revit · vistas realistas</div>
-    </div>${galeriaRev([['fugado-bano-aparatos', 'Corte fugado · aparatos'], ['bano-ducha-dorada', 'Ducha dorada'], ['bano-lavamanos-espejo', 'Lavamanos y espejo'], ['bano-lampara-rattan', 'Lámpara de mimbre'], ['fugado-bano-ducha', 'Hacia la ducha']])}</div>` });
-  add(9, { t: 'Axonometría', fondo: 'denso', html: () => `
+      <p data-a="up">Muro de ducha en azulejo terracota, grifería dorada, lavamanos tipo vessel sobre mármol y lámpara en mimbre.</p>
+      <div class="fuente">Modelo Revit · materiales y texturas del proyecto</div>
+    </div>${ayuda3d}</div>` });
+  add(9, { t: 'Por capas', fondo: 'denso', interior: { modelo: 'hab05', cam: { tx: 0, ty: 0.6, tz: 0, az: 40, el: 40, d: 10.5 }, corte: 2.6, barrido: [0.12, 2.6] }, html: () => `
     <div class="esc izq"><div class="col" style="max-width:340px">
       <div class="k" data-a="up">09 · La propuesta — Por capas</div>
-      <h2 data-a="words">La habitación, <em>desarmada</em></h2>
-      <p data-a="up">Piso, muros y cubierta se separan para leer cómo se combinan los materiales.</p>
-      <div class="fuente">Axonometría explotada del brand book</div>
-    </div><div class="explo" data-a="fade"><img data-c="base" src="./img/x-base.webp" alt=""><img data-c="wallL" src="./img/x-wallL.webp" alt=""><img data-c="wallR" src="./img/x-wallR.webp" alt=""><img data-c="roof" src="./img/x-roof.webp" alt=""></div></div>`,
-    enter: (el) => { const q = (c) => el.querySelector(`[data-c=${c}]`); const tl = gsap.timeline({ delay: 0.5, repeat: -1, yoyo: true, repeatDelay: 1.6 });
-      tl.to(q('roof'), { y: -110, duration: 1.6, ease: 'expo.inOut' }, 0).to(q('wallL'), { x: -70, y: -20, duration: 1.6, ease: 'expo.inOut' }, 0.1).to(q('wallR'), { x: 70, y: -20, duration: 1.6, ease: 'expo.inOut' }, 0.1).to(q('base'), { y: 50, duration: 1.6, ease: 'expo.inOut' }, 0.15); } });
+      <h2 data-a="words">La habitación, <em>capa por capa</em></h2>
+      <p data-a="up">Un plano de corte sube desde el piso de barro: primero el suelo, luego el mobiliario, después los muros, la celosía y la luz.</p>
+    </div>${ayuda3d}</div>` });
 
   // ───────── CIERRE
   add(10, { t: 'Cierre', fondo: 'mundo', cam: { az: 260, el: 24, d: 1500, giro: 2.5 }, capas: { marca: 1, modelo: 1 }, html: () => `

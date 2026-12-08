@@ -264,3 +264,37 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px;
 .eti span::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 14px; background: linear-gradient(var(--arena), transparent); }
 .eti b { display: block; font-family: var(--serif); font-size: 19px; font-weight: 500; color: var(--lino); }
 .eti small { display: block; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--arena); margin-top: 2px; }
+
+/* ───── escenas 3D interiores (Revit → GLB) */
+#c3 { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2; opacity: 0; visibility: hidden; cursor: grab; touch-action: none; }
+#c3:active { cursor: grabbing; }
+body.en3d #velo { background: radial-gradient(90% 80% at 62% 55%, #3a2a1f 0%, #1d1510 55%, #0e0a08 100%); }
+body.en3d .esc { pointer-events: none; }
+body.en3d .esc button, body.en3d .esc figure, body.en3d .esc .por3d { pointer-events: auto; }
+#etiq3 { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.eti3 { position: absolute; left: 0; top: 0; transition: opacity .4s; will-change: transform; }
+.eti3 i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--arena); box-shadow: 0 0 0 4px rgba(217,185,143,.22), 0 0 16px rgba(217,185,143,.8); animation: eti 2.4s ease-out infinite; }
+.eti3 b, .eti3 small { position: relative; left: 14px; top: -10px; display: block; white-space: nowrap; text-shadow: 0 1px 10px rgba(0,0,0,.9); }
+.eti3 b { font-family: var(--serif); font-size: 18px; font-weight: 500; color: var(--lino); }
+.eti3 small { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--arena); }
+.ayuda3d { position: absolute; right: 40px; bottom: 92px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.ayuda3d i { width: 22px; height: 22px; border: 1px solid rgba(217,185,143,.5); border-radius: 50%; position: relative; animation: arrastre 2.6s ease-in-out infinite; }
+.ayuda3d i::after { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: var(--arena); }
+@keyframes arrastre { 0%,100% { transform: translateX(-8px); } 50% { transform: translateX(8px); } }
+.materias { display: grid; gap: 10px; margin-top: 22px; }
+.materias button { all: unset; cursor: pointer; padding: 14px 16px; border: 1px solid rgba(217,185,143,.18); background: rgba(18,13,10,.55); backdrop-filter: blur(8px); transition: border-color .4s, background .4s, transform .4s var(--ease); }
+.materias button b { display: block; font-family: var(--serif); font-size: 24px; font-weight: 500; color: var(--lino); }
+.materias button span { display: block; font-size: 12px; color: var(--muted); margin: 2px 0 8px; }
+.materias button .sw { display: flex; gap: 6px; } .materias button .sw i { width: 18px; height: 18px; border-radius: 50%; }
+.materias button:hover { transform: translateX(4px); }
+.materias button.on { border-color: var(--arena); background: rgba(58,42,31,.7); }
+.por3d { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); width: min(300px, 28vw); display: grid; gap: 10px; margin: 0; }
+.por3d .vidrio { padding: 14px 16px; background: rgba(18,13,10,.62); backdrop-filter: blur(10px); border: 1px solid rgba(217,185,143,.16); }
+.por3d dt { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--arena); } .por3d dd { margin: 4px 0 0; font-size: 13.5px; color: var(--lino); line-height: 1.45; }
+.hoy-mini { margin: 22px 0 0; width: 260px; cursor: zoom-in; position: relative; }
+.hoy-mini img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; filter: saturate(.85); border: 1px solid rgba(217,185,143,.25); }
+.hoy-mini figcaption { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.et-prop { position: absolute; right: 40px; top: 110px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--arena); border: 1px solid rgba(217,185,143,.35); padding: 8px 14px; }
+@media (max-width: 900px) { .por3d { position: static; transform: none; width: auto; margin-top: 18px; } .ayuda3d { right: 16px; bottom: 80px; } }
+body.en3d::after { content: ''; position: fixed; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(90deg, rgba(14,10,8,.88) 0, rgba(14,10,8,.55) 26%, rgba(14,10,8,0) 46%), linear-gradient(0deg, rgba(14,10,8,.7) 0, transparent 18%); }
+body.en3d #atrib { opacity: 0; }
