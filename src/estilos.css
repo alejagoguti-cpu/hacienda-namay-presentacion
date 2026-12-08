@@ -298,3 +298,5 @@ body.en3d .esc button, body.en3d .esc figure, body.en3d .esc .por3d { pointer-ev
 @media (max-width: 900px) { .por3d { position: static; transform: none; width: auto; margin-top: 18px; } .ayuda3d { right: 16px; bottom: 80px; } }
 body.en3d::after { content: ''; position: fixed; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(90deg, rgba(14,10,8,.88) 0, rgba(14,10,8,.55) 26%, rgba(14,10,8,0) 46%), linear-gradient(0deg, rgba(14,10,8,.7) 0, transparent 18%); }
 body.en3d #atrib { opacity: 0; }
+
+body[data-fondo="lado"] #velo { background: linear-gradient(90deg, rgba(18,13,10,.9) 0%, rgba(18,13,10,.6) 26%, rgba(18,13,10,0) 48%), linear-gradient(0deg, rgba(18,13,10,.55) 0, transparent 16%); }

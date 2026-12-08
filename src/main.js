@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { crearMundo } from './mundo.js';
 import { guion, CAPS } from './capitulos.js';
 import { resumen } from './graficos.js';
-import { mostrarInterior, ocultarInterior, precargar } from './interior.js';
+import { montarArboles } from './arboles.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const carga = $('#carga i');
@@ -16,9 +16,9 @@ const json = (u) => fetch(u).then((r) => r.json());
   W.ponerCompetencia(MK.comp);
   W.cargarModelo('./modelo/namay_modelo').then(async () => {
     const et = [{ t: 'Habitaciones', sub: 'ala occidental', p: [-25, 9, -6] }, { t: 'Restaurante y cocina', sub: 'abanico oriental', p: [12, 9, 16] }, { t: 'Plaza central', sub: 'encuentro', p: [2.8, 2, -2.8] }, { t: 'Piscina', sub: 'y jacuzzi', p: [31, 3, 21] }];
-    W.ponerEtiquetas(et); W.modeloListo = true; aplicarModelo();
+    W.etHotel = et; W.ponerEtiquetas(et); W.modeloListo = true; aplicarModelo();
     W.U.uHueco.value = 62;
-    setTimeout(() => precargar(['hab05', 'bano05']).catch(() => {}), 1500);
+    if (!location.search.includes('sinhotel')) W.cargarHotel('./modelo/hotel.glb').then(() => { aplicarModelo(); const plantar = () => location.search.includes('sinarb') ? 0 : (W.fotoLista ? montarArboles(W).catch((e) => console.warn('arboles', e)) : setTimeout(plantar, 1500)); setTimeout(plantar, 2500); }).catch((e) => console.warn('hotel', e));
   }).catch((e) => console.warn('modelo', e));
   const B = guion(C);
   window.W = W; window.__B = B;
@@ -61,8 +61,6 @@ const json = (u) => fetch(u).then((r) => r.json());
     W.capas.marca.visible = !!b.capas?.marca && !W.modeloListo; aplicarModelo(); W.capas.solar.visible = !!b.capas?.solar; W.capas.comp.visible = !!b.capas?.comp;
     gsap.to(W.U.uLuz, { value: b.fondo === 'denso' ? 0.6 : 1, duration: 1.5 });
     $('#c').style.visibility = b.mood || b.interior ? 'hidden' : 'visible';
-    document.body.classList.toggle('en3d', !!b.interior);
-    if (b.interior) mostrarInterior(b.interior).catch((e) => console.warn('interior', e)); else ocultarInterior();
     // entrada
     const el = document.createElement('div'); el.innerHTML = b.html(C); const esc = el.firstElementChild; $('#capa').appendChild(esc); actual = esc;
     animarEntrada(esc); const r = b.enter?.(esc, C); limpiar = typeof r === 'function' ? r : null;
@@ -72,7 +70,8 @@ const json = (u) => fetch(u).then((r) => r.json());
     $$('#barra button').forEach((x, k) => { x.classList.toggle('on', k === b.cap); const tot = cuenta[k], hechos = B.slice(0, i + 1).filter((y) => y.cap === k).length; x.querySelector('i').style.width = (k < b.cap ? 100 : k === b.cap ? (hechos / tot) * 100 : 0) + '%'; });
     history.replaceState(null, '', '#' + (i + 1));
   }
-  function aplicarModelo() { const b = B[i]; if (!b) return; const on = !!b.capas?.modelo && W.modeloListo; W.capas.modelo.visible = on; W.etiquetasOn = on && !!b.etiquetas; if (on && !W.revelado) { W.revelado = true; W.revelar(); } if (W.modeloListo) W.capas.marca.visible = !!b.capas?.marca && !on; gsap.to(W.U.uFoco, { value: on ? (b.foco || 140) : 0, duration: 1.6 }); }
+  function aplicarModelo() { const b = B[i]; if (!b) return; const on = !!b.capas?.modelo && W.modeloListo; W.capas.modelo.visible = on; W.etiquetasOn = on && !!b.etiquetas; if (on && !W.revelado) { W.revelado = true; W.revelar(); } else if (on) { if (b.barrido) W.barrido(...b.barrido); else W.corteA(b.corte ?? (W.modeloAlto || 20) + 2); }
+    W.resaltar(on ? b.resaltar : null); if (W.etHotel) W.ponerEtiquetas(b.puntos?.length ? b.puntos : W.etHotel); if (W.modeloListo) W.capas.marca.visible = !!b.capas?.marca && !on; gsap.to(W.U.uFoco, { value: on ? (b.foco || 140) : 0, duration: 1.6 }); }
   window.__ir = (n) => { ocupado = false; ir(n); };
   const sig = () => ir(i + 1), ant = () => ir(i - 1);
   $('#sig').onclick = sig; $('#ant').onclick = ant;

@@ -3,7 +3,6 @@ import { heatmap, lluvia, rosa, zonas, fachadas, rutas, dispersion, MES } from '
 import { MOODS } from './mood-datos.js';
 import { montarMood } from './mood.js';
 import gsap from 'gsap';
-import { mostrarInterior } from './interior.js';
 
 const f1 = (n) => n.toLocaleString('es-CO', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 const f0 = (n) => Math.round(n).toLocaleString('es-CO');
@@ -22,6 +21,13 @@ export function guion(C) {
   const cerca = MK.comp.filter((c) => c.km < 5);
   const B = [];
   const add = (cap, o) => B.push({ cap, ...o });
+  // habitación 05 y su baño dentro del hotel completo (coordenadas locales de Revit → mundo)
+  const OFS = { hab05: [-10.96, 2.94, 14.03], bano05: [-14.5, 2.75, 12.83] };
+  const aMundo = (v) => { const [ox, oy, oz] = OFS[v.modelo]; const c = v.cam;
+    return { cam: { az: c.az, el: Math.max(c.el, 34), d: c.d * 1.35, tx: (c.tx || 0) + ox, ty: (c.ty || 0) + oy, tz: (c.tz || 0) + oz, giro: v.giro ?? 1.2 },
+      corte: oy + (v.corte ?? 2.3), barrido: v.barrido && [oy + v.barrido[0], oy + v.barrido[1]], resaltar: v.resaltar || null,
+      puntos: (v.puntos || []).map((q) => ({ ...q, p: [q.p[0] + ox, q.p[1] + oy, q.p[2] + oz] })) }; };
+  const mostrarInterior = (v) => { const m = aMundo(v); C.W.ir(m.cam, 2.2); C.W.resaltar(m.resaltar); C.W.corteA(m.corte); };
 
   // ───────── PORTADA
   add(0, { t: 'Portada', fondo: 'mundo', cam: { az: 340, el: 28, d: 260, tx: -60, tz: 14, giro: 0 }, capas: { marca: 1, modelo: 1 }, html: () => `
@@ -327,5 +333,9 @@ export function guion(C) {
       <h1 data-a="words" style="font-size:clamp(56px,8vw,120px)">Gracias</h1>
       <p class="lead" data-a="up">Hacienda Namay · Finca de descanso · Albán, Cundinamarca</p>
     </div></div>` });
+  // las láminas interiores se vuelven vuelos dentro del hotel real: corte de cubierta, foco y etiquetas
+  B.forEach((b) => { if (!b.interior) return; const m = aMundo(b.interior); Object.assign(b, { cam: m.cam, corte: m.corte, barrido: m.barrido, resaltar: m.resaltar, puntos: m.puntos, capas: { modelo: 1 }, foco: 80, fondo: 'lado', etiquetas: 1 }); delete b.interior; });
+  // el concepto abre con TODO el hotel sin cubiertas: se leen todas las habitaciones a la vez
+  const bc = B.find((b) => b.t === 'Concepto'); if (bc) Object.assign(bc, { cam: { az: 200, el: 52, d: 150, tx: -6, ty: 0, tz: 6, giro: 1.6 }, puntos: [], foco: 120 });
   return B;
 }

@@ -199,6 +199,33 @@ export function crearMundo(canvas) {
     W.modeloAlto = alto; corte.constant = alto + 1;
     return g;
   };
+  // hotel completo exportado de Revit con materiales y texturas reales (reemplaza la envolvente gris)
+  W.cargarHotel = async (url) => {
+    const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+    const { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js');
+    const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url);
+    const h = gltf.scene, mats = new Set(), celdas = new Set(), v = new THREE.Vector3();
+    h.updateMatrixWorld(true);
+    h.traverse((n) => {
+      if (!n.isMesh) return; n.castShadow = !n.material.transparent; n.receiveShadow = true;
+      const m = n.material; m.side = THREE.DoubleSide; m.shadowSide = THREE.FrontSide; m.clippingPlanes = [corte]; m.envMapIntensity = 0.7;
+      if (m.map) { m.map.anisotropy = r.capabilities.getMaxAnisotropy(); m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping; }
+      m.emissive = new THREE.Color(0xffb36b); m.emissiveIntensity = 0; if (m.transparent) m.depthWrite = false; mats.add(m);
+      // huella en planta (celdas de 1,5 m) para no plantar árboles dentro del edificio
+      const pa = n.geometry.attributes.position;
+      for (let i = 0; i < pa.count; i += 2) { v.fromBufferAttribute(pa, i).applyMatrix4(n.matrixWorld); if (v.y > 0.3 && v.y < 6) celdas.add(Math.round(v.x / 1.5) + ',' + Math.round(v.z / 1.5)); }
+    });
+    W.huella = (x, z) => { const i = Math.round(x / 1.5), k = Math.round(z / 1.5); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (celdas.has(i + a + ',' + (k + b))) return true; return false; };
+    const g = W.capas.modelo.children[0];
+    if (g) { g.children.forEach((c) => { if (c.isMesh && c.geometry.type === 'BufferGeometry') c.visible = false; }); g.add(h); } else W.capas.modelo.add(h);
+    W.hotel = h; W.hotelMats = [...mats];
+    return h;
+  };
+  // resaltar materiales del hotel (pulso cálido) y bajar el plano de corte para ver adentro
+  W.resaltados = [];
+  W.resaltar = (re) => { W.resaltados.forEach((m) => (m.emissiveIntensity = 0)); W.resaltados = re && W.hotelMats ? W.hotelMats.filter((m) => re.test(m.name)) : []; };
+  W.corteA = (y, dur = 2.2) => { gsap.killTweensOf(corte); gsap.to(corte, { constant: y, duration: dur, ease: 'expo.inOut' }); };
+  W.barrido = (a, b) => { gsap.killTweensOf(corte); corte.constant = a; gsap.to(corte, { constant: b, duration: 5, ease: 'sine.inOut', repeat: -1, yoyo: true, repeatDelay: 1.2 }); };
   // etiquetas HTML ancladas a puntos 3D del modelo
   const capaEt = document.createElement('div'); capaEt.id = 'etiquetas'; document.body.appendChild(capaEt);
   W.etiquetas = []; W.etiquetasOn = false;
@@ -231,7 +258,7 @@ export function crearMundo(canvas) {
   canvas.addEventListener('pointerdown', (e) => { arr = { x: e.clientX, y: e.clientY, az: W.estado.az, el: W.estado.el, mov: 0 }; });
   addEventListener('pointermove', (e) => { if (!arr) return; const dx = e.clientX - arr.x, dy = e.clientY - arr.y; arr.mov = Math.abs(dx) + Math.abs(dy); if (arr.mov < 4) return; gsap.killTweensOf(W.estado); W.estado.az = arr.az - dx * 0.25; W.estado.el = Math.max(8, Math.min(88, arr.el + dy * 0.15)); W.arrastrado = true; });
   addEventListener('pointerup', () => { setTimeout(() => (W.arrastrado = false), 30); arr = null; });
-  canvas.addEventListener('wheel', (e) => { gsap.killTweensOf(W.estado, 'd'); W.estado.d = Math.max(120, Math.min(60000, W.estado.d * (1 + Math.sign(e.deltaY) * 0.12))); }, { passive: true });
+  canvas.addEventListener('wheel', (e) => { gsap.killTweensOf(W.estado, 'd'); W.estado.d = Math.max(4, Math.min(60000, W.estado.d * (1 + Math.sign(e.deltaY) * 0.12))); }, { passive: true });
 
   const reloj = new THREE.Clock();
   let t = 0;
@@ -247,6 +274,8 @@ export function crearMundo(canvas) {
     tiles.setResolutionFromRenderer(cam, r); tiles.update();
     tCal += dt; if (calib < 3 && !W.claro && tCal > [2.5, 7, 15][calib]) { if (calibrar()) { calib++; W.fotoLista = true; W.calibN = calib; } tCal = 0; }
     W.marcaAnim(t); W.actualizarEtiquetas();
+    if (W.resaltados.length) { const p = 0.5 + 0.5 * Math.sin(t * 2.6); W.resaltados.forEach((m) => (m.emissiveIntensity = 0.1 + p * 0.25)); }
+    if (W.vientoArboles) W.vientoArboles.value = t;
     if (W.piscina && W.fotoLista && (W._asentar = (W._asentar || 0) - dt) <= 0) { W._asentar = 2; const v = new THREE.Vector3(42, 0, 29).applyMatrix4(W.capas.modelo.children[0].matrixWorld); const y = W.alturaEn(v.x, v.z); if (y != null && Math.abs(y) < 40) W.piscina.position.y = y + 0.3; }
     extra && extra(dt, t);
     r.render(scene, cam);
