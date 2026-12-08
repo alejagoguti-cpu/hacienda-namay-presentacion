@@ -17,6 +17,7 @@ export async function montarArboles(W) {
     const mallas = []; raiz.traverse((m) => { if (m.isMesh) mallas.push({ geo: m.geometry.clone().applyMatrix4(m.matrixWorld).translate(0, -bb.min.y, 0), mat: m.material }); });
     plantillas[k] = { mallas, h };
   }));
+  const MOV = innerWidth < 900;
   const rnd = (a) => { const x = Math.sin(a * 12.9898) * 43758.5453; return x - Math.floor(x); };
   // altura del suelo igual a la del shader de aplanado (pasto en y = -0.25 dentro del claro)
   const suelo = (x, z) => { const d = Math.hypot(x - cx, z - cz); const kc = 1 - THREE.MathUtils.smoothstep(d, R * 0.62, R); const h = W.alturaEn(x, z); return h == null ? -0.25 : THREE.MathUtils.lerp(h, -0.25, kc); };
@@ -29,7 +30,7 @@ export async function montarArboles(W) {
     lista.push({ esp, x, z, h: t === 2 ? 3.5 + rnd(x) * 1.5 : Math.min(14, alto * 0.75) * (0.8 + rnd(x * z) * 0.4) });
   }
   // borde del claro: bosque denso que funde el pasto con la fotogrametría
-  const MOV = innerWidth < 900;
+
   for (let i = 0; i < (MOV ? 18 : 40); i++) {
     const a = (i / (MOV ? 18 : 40)) * Math.PI * 2 + rnd(i) * 0.12, rr = R * 0.7 + rnd(i + 7) * R * 0.32;
     const x = cx + Math.cos(a) * rr, z = cz + Math.sin(a) * rr; if (!libre(x, z)) continue;
