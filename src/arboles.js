@@ -14,7 +14,9 @@ export async function montarArboles(W) {
     const partes = (await Promise.all(ns.map(carga))).filter(Boolean); if (!partes.length) return;
     const raiz = new THREE.Group(); partes.forEach((q) => raiz.add(q)); raiz.updateMatrixWorld(true);
     const bb = new THREE.Box3().setFromObject(raiz), h = bb.max.y - bb.min.y;
-    const mallas = []; raiz.traverse((m) => { if (m.isMesh) mallas.push({ geo: m.geometry.clone().applyMatrix4(m.matrixWorld).translate(0, -bb.min.y, 0), mat: m.material }); });
+    // los GLB vienen cuantizados (Int16 normalizado): pasar a Float32 antes de hornear la transformación, si no se recortan a un cubo
+    const aFloat = (g) => { for (const k of Object.keys(g.attributes)) { const a = g.attributes[k]; if (a.array instanceof Float32Array && !a.normalized) continue; const f = new Float32Array(a.count * a.itemSize); for (let i = 0; i < a.count; i++) for (let j = 0; j < a.itemSize; j++) f[i * a.itemSize + j] = a.getComponent(i, j); g.setAttribute(k, new THREE.BufferAttribute(f, a.itemSize)); } return g; };
+    const mallas = []; raiz.traverse((m) => { if (m.isMesh) mallas.push({ geo: aFloat(m.geometry.clone()).applyMatrix4(m.matrixWorld).translate(0, -bb.min.y, 0), mat: m.material }); });
     plantillas[k] = { mallas, h };
   }));
   const MOV = innerWidth < 900;
