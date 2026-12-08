@@ -65,10 +65,10 @@ export function crearMundo(canvas) {
           float kc = uHueco > 0.0 ? 1.0 - smoothstep(uHueco * 0.62, uHueco, distance(wpos.xz, uHC)) : 0.0;
           wpos.y = mix(wpos.y, -0.25, kc); vClaro = kc; vWP = wpos.xyz;
           vec4 mvPosition = viewMatrix * wpos; gl_Position = projectionMatrix * mvPosition;`);
-        sh.fragmentShader = 'varying vec3 vWP; varying float vClaro; uniform float uLuz, uSat, uFoco, uGris, uHueco; uniform vec2 uHC;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
-          if (vClaro > 0.0) { float n1 = fract(sin(dot(floor(vWP.xz * 2.1), vec2(12.9898, 78.233))) * 43758.5453); float n2 = fract(sin(dot(floor(vWP.xz * 0.35), vec2(39.3468, 11.135))) * 24634.6345);
-            vec3 pasto = mix(vec3(0.20, 0.27, 0.12), vec3(0.30, 0.36, 0.17), n1 * 0.6 + n2 * 0.4);
-            outgoingLight = mix(outgoingLight, pasto, smoothstep(0.15, 0.85, vClaro)); }
+        sh.fragmentShader = 'varying vec3 vWP; varying float vClaro; uniform float uLuz, uSat, uFoco, uGris, uHueco; uniform vec2 uHC;\nfloat hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat vnz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hh(i),hh(i+vec2(1.0,0.0)),f.x),mix(hh(i+vec2(0.0,1.0)),hh(i+1.0),f.x),f.y);}\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
+          if (vClaro > 0.0) { vec2 q = vWP.xz; float n = vnz(q * 0.12) * 0.45 + vnz(q * 0.6) * 0.3 + vnz(q * 3.1) * 0.25;
+            vec3 pasto = mix(vec3(0.15, 0.22, 0.09), vec3(0.31, 0.37, 0.17), n) * (0.9 + 0.1 * vnz(q * 9.0));
+            outgoingLight = mix(outgoingLight, pasto, smoothstep(0.25, 0.9, vClaro) * 0.92); }
           vec3 c = outgoingLight;
           float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
           c = max(mix(vec3(l), c, uSat * 1.08), 0.0);
@@ -81,7 +81,7 @@ export function crearMundo(canvas) {
           outgoingLight = c;
           #include <opaque_fragment>`);
       };
-      m.customProgramCacheKey = () => 'namayFoto'; m.needsUpdate = true;
+      m.customProgramCacheKey = () => 'namayFoto2'; m.needsUpdate = true;
     });
   });
   tiles.addEventListener('load-error', () => { W.errores = (W.errores || 0) + 1; });

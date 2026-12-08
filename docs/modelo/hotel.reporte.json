@@ -1,0 +1,2262 @@
+{
+ "bbox": [
+  [
+   519.5900268554688,
+   24.127899169921875,
+   39
+  ],
+  [
+   577.9585571289062,
+   81.56599426269531,
+   49.43730163574219
+  ]
+ ],
+ "centro": [
+  551.8546688964844,
+  52.81318796997071,
+  41
+ ],
+ "reporte": [
+  {
+   "mi": 25,
+   "nombre": "Acero negro mate",
+   "tris": 972043,
+   "final": 14418,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 163,
+   "nombre": "Bambu natural D",
+   "tris": 550918,
+   "final": 19676,
+   "tex": "Bambu_D_color.jpg",
+   "sx": 4.2650918635170605,
+   "sy": 4.2650918635170605
+  },
+  {
+   "mi": 160,
+   "nombre": "Bambu natural C",
+   "tris": 522579,
+   "final": 19818,
+   "tex": "Bambu_C_color.jpg",
+   "sx": 4.2650918635170605,
+   "sy": 4.2650918635170605
+  },
+  {
+   "mi": 162,
+   "nombre": "Bambu natural B",
+   "tris": 467518,
+   "final": 19824,
+   "tex": "Bambu_B_color.jpg",
+   "sx": 4.2650918635170605,
+   "sy": 4.2650918635170605
+  },
+  {
+   "mi": 158,
+   "nombre": "Bambu tostado E",
+   "tris": 449584,
+   "final": 19735,
+   "tex": "Bambu_E_tostado_color.jpg",
+   "sx": 4.2650918635170605,
+   "sy": 4.2650918635170605
+  },
+  {
+   "mi": 147,
+   "nombre": "Lino blanco duvet",
+   "tris": 404512,
+   "final": 59997,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 98,
+   "nombre": "Acero, 45-345",
+   "tris": 360605,
+   "final": 14123,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 23,
+   "nombre": "Metal - Acero - 345 MPa",
+   "tris": 312536,
+   "final": 19927,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 161,
+   "nombre": "Bambu natural A",
+   "tris": 297464,
+   "final": 13877,
+   "tex": "Bambu_A_color.jpg",
+   "sx": 4.2650918635170605,
+   "sy": 4.2650918635170605
+  },
+  {
+   "mi": 148,
+   "nombre": "Manta lino terracota",
+   "tris": 250904,
+   "final": 59999,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 46,
+   "nombre": "MOB Teca Ext2",
+   "tris": 190034,
+   "final": 9235,
+   "tex": "wood_mahogany_color.jpg",
+   "sx": 1.5,
+   "sy": 3
+  },
+  {
+   "mi": 171,
+   "nombre": "plastic orange",
+   "tris": 151248,
+   "final": 22338,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 173,
+   "nombre": "arch49_aluminium",
+   "tris": 141208,
+   "final": 19734,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 149,
+   "nombre": "Lino almohada",
+   "tris": 132480,
+   "final": 59992,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 170,
+   "nombre": "00 - METAL DO CABIDE",
+   "tris": 119304,
+   "final": 19996,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 214,
+   "nombre": "Terracota celosía tono 1",
+   "tris": 115456,
+   "final": 17246,
+   "tex": "terracota_celosia_t0.png",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 206,
+   "nombre": "Acc baño - Vidrio verde oliva",
+   "tris": 96688,
+   "final": 19997,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 211,
+   "nombre": "Jarrón - Hoja eucalipto 3",
+   "tris": 88832,
+   "final": 3506,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 209,
+   "nombre": "Jarrón - Hoja eucalipto 1",
+   "tris": 76432,
+   "final": 3396,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 215,
+   "nombre": "Terracota celosía tono 2",
+   "tris": 74624,
+   "final": 19339,
+   "tex": "terracota_celosia_t1.png",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 59,
+   "nombre": "MOB Savo3",
+   "tris": 73888,
+   "final": 19872,
+   "tex": "wood_walnut_color.jpg",
+   "sx": 1.5,
+   "sy": 3
+  },
+  {
+   "mi": 210,
+   "nombre": "Jarrón - Tallo eucalipto",
+   "tris": 73824,
+   "final": 714,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 195,
+   "nombre": "Caucho negro - boquillas ducha",
+   "tris": 72928,
+   "final": 380,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 216,
+   "nombre": "Terracota celosía tono 3",
+   "tris": 63360,
+   "final": 19476,
+   "tex": "terracota_celosia_t2.png",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 212,
+   "nombre": "Jarrón - Hoja eucalipto 2",
+   "tris": 62912,
+   "final": 2378,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 150,
+   "nombre": "Lino beige",
+   "tris": 62720,
+   "final": 59998,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 238,
+   "nombre": "Vidrio oliva - Jarrón",
+   "tris": 61728,
+   "final": 19996,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 166,
+   "nombre": "Rattan tejido",
+   "tris": 58640,
+   "final": 30954,
+   "tex": "Ratan_lampara_color.jpg",
+   "sx": 1.6404199475065617,
+   "sy": 1.6404199475065617
+  },
+  {
+   "mi": 192,
+   "nombre": "Porcelana sanitaria blanca - Inodoro",
+   "tris": 54264,
+   "final": 19999,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 237,
+   "nombre": "Tallo de palma seco - Mueble TV",
+   "tris": 53760,
+   "final": 5366,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 152,
+   "nombre": "Cuerda crudo",
+   "tris": 53328,
+   "final": 19995,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 233,
+   "nombre": "Talla encalada - Mueble TV",
+   "tris": 53196,
+   "final": 19999,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 153,
+   "nombre": "Lino rosa palo",
+   "tris": 50176,
+   "final": 50176,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 47,
+   "nombre": "MOB Laton",
+   "tris": 48328,
+   "final": 19997,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 154,
+   "nombre": "Bordado palmera",
+   "tris": 40780,
+   "final": 40780,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 151,
+   "nombre": "Cuenta madera",
+   "tris": 39680,
+   "final": 19986,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 53,
+   "nombre": "COM Acero Negro",
+   "tris": 39140,
+   "final": 4567,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 207,
+   "nombre": "Jarrón - Vidrio verde reciclado (visible)",
+   "tris": 35712,
+   "final": 19999,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 61,
+   "nombre": "MOB Hierro",
+   "tris": 33984,
+   "final": 21986,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 222,
+   "nombre": "Nogal macizo - Mueble TV",
+   "tris": 33680,
+   "final": 19999,
+   "tex": "NO ENCONTRADA C:\\TRABAJO DE GRADO\\_previews_claude\\Texturas\\su_Nogal_macizo__veta_vertical_.bmp",
+   "sx": 1.6404199475065617,
+   "sy": 1.6404199475065617
+  },
+  {
+   "mi": 194,
+   "nombre": "Oro pulido brillante - Ducha",
+   "tris": 32772,
+   "final": 20000,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 208,
+   "nombre": "Jarrón - Vidrio verde oscuro",
+   "tris": 32640,
+   "final": 19999,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 60,
+   "nombre": "MOB Savo3 Osc",
+   "tris": 31136,
+   "final": 20000,
+   "tex": "wood_walnut_color.jpg",
+   "sx": 1.5,
+   "sy": 3
+  },
+  {
+   "mi": 258,
+   "nombre": "Lámpara Ceren - Cerámica esmaltada verde (Ceren)",
+   "tris": 30720,
+   "final": 20000,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 220,
+   "nombre": "Latón cepillado - Mueble TV",
+   "tris": 26656,
+   "final": 20000,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 146,
+   "nombre": "Sabana algodon",
+   "tris": 26412,
+   "final": 26412,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 49,
+   "nombre": "MOB Varilla",
+   "tris": 25716,
+   "final": 19999,
+   "tex": "wood_mahogany_color.jpg",
+   "sx": 1.5,
+   "sy": 3
+  },
+  {
+   "mi": 174,
+   "nombre": "Madera haya - Gancho",
+   "tris": 23964,
+   "final": 19913,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 241,
+   "nombre": "Fibra de palma seca tostada - Mueble TV",
+   "tris": 22868,
+   "final": 20000,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 44,
+   "nombre": "MOB Plastico",
+   "tris": 22582,
+   "final": 19528,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 198,
+   "nombre": "Acc baño - Toalla rizo blanca",
+   "tris": 22436,
+   "final": 19999,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 240,
+   "nombre": "Fibra de palma seca media - Mueble TV",
+   "tris": 21408,
+   "final": 20000,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 234,
+   "nombre": "Talla clara - Mueble TV",
+   "tris": 21288,
+   "final": 20000,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 29,
+   "nombre": "MOB Negro",
+   "tris": 21264,
+   "final": 19716,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 239,
+   "nombre": "Fibra de palma seca clara - Mueble TV",
+   "tris": 21260,
+   "final": 20000,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 236,
+   "nombre": "Talla surco - Mueble TV",
+   "tris": 20920,
+   "final": 19999,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 36,
+   "nombre": "MOB Gingham Med",
+   "tris": 20454,
+   "final": 20454,
+   "tex": "Tela_gingham_med_color.jpg",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 248,
+   "nombre": "Madera tallada encalada - Figuras",
+   "tris": 19432,
+   "final": 19432,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 143,
+   "nombre": "Metal negro mate",
+   "tris": 18312,
+   "final": 18312,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 167,
+   "nombre": "Rattan borde",
+   "tris": 17040,
+   "final": 17040,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 37,
+   "nombre": "MOB Gingham Osc",
+   "tris": 16512,
+   "final": 16512,
+   "tex": "Tela_gingham_osc_color.jpg",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 217,
+   "nombre": "Mortero celosía",
+   "tris": 16320,
+   "final": 16320,
+   "tex": "mortero_celosia2.png",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 73,
+   "nombre": "LUZ Aro blanco",
+   "tris": 16128,
+   "final": 16128,
+   "tex": "Doors - Windows.Glazed Curtain Walls.Stainless Steel Curtain Wall.jpg",
+   "sx": 1.5748030992125985,
+   "sy": 1.1811023527559055
+  },
+  {
+   "mi": 31,
+   "nombre": "MOB Cromo",
+   "tris": 15385,
+   "final": 15385,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 57,
+   "nombre": "COM Silla Gris",
+   "tris": 13120,
+   "final": 13120,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 40,
+   "nombre": "MOB Porcelana",
+   "tris": 11760,
+   "final": 11760,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 24,
+   "nombre": "",
+   "tris": 10926,
+   "final": 10926,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 56,
+   "nombre": "COM Goma",
+   "tris": 10912,
+   "final": 10912,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 58,
+   "nombre": "COM Silla Amarilla",
+   "tris": 10660,
+   "final": 10660,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 266,
+   "nombre": "Persiana - Bambu cedro tablilla",
+   "tris": 10192,
+   "final": 10192,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 172,
+   "nombre": "Tela rayas amarillo blanco",
+   "tris": 9904,
+   "final": 9904,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 235,
+   "nombre": "Talla media - Mueble TV",
+   "tris": 9768,
+   "final": 9768,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 200,
+   "nombre": "Acc baño - Papel higienico gofrado",
+   "tris": 8768,
+   "final": 8768,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 48,
+   "nombre": "MOB Teca Ext",
+   "tris": 8468,
+   "final": 8468,
+   "tex": "Woods & Plastics.Finish Carpentry.Wood.Teak.png",
+   "sx": 0.8333333333333334,
+   "sy": 0.8333333333333334
+  },
+  {
+   "mi": 63,
+   "nombre": "MOB Clavo",
+   "tris": 8448,
+   "final": 8448,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 142,
+   "nombre": "Nogal 4K - Armario",
+   "tris": 7920,
+   "final": 7920,
+   "tex": "Nogal_vertical_4K_Color.jpg",
+   "sx": 3.9370078740157477,
+   "sy": 3.9370078740157477
+  },
+  {
+   "mi": 205,
+   "nombre": "Acc baño - Negro mate",
+   "tris": 7872,
+   "final": 7872,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 245,
+   "nombre": "Vidrio verde reciclado - Jarrón bajo",
+   "tris": 7136,
+   "final": 7136,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 184,
+   "nombre": "Cerámica esmaltada arena tono 1 - Lavamanos",
+   "tris": 6672,
+   "final": 6672,
+   "tex": "esmalte_arena_t1.png",
+   "sx": 0.5905511811023623,
+   "sy": 0.5905511811023623
+  },
+  {
+   "mi": 155,
+   "nombre": "Borla crema",
+   "tris": 6400,
+   "final": 6400,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 203,
+   "nombre": "Acc baño - Jabon crema",
+   "tris": 6080,
+   "final": 6080,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 244,
+   "nombre": "Vidrio verde oscuro - Jarrón bajo",
+   "tris": 6064,
+   "final": 6064,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 229,
+   "nombre": "Control remoto Material - Mueble TV",
+   "tris": 5968,
+   "final": 5968,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 230,
+   "nombre": "Control remoto Material2 - Mueble TV",
+   "tris": 5520,
+   "final": 5520,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 267,
+   "nombre": "Persiana - Cordon algodon crudo",
+   "tris": 5472,
+   "final": 5472,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 257,
+   "nombre": "Lámpara Ceren - Vidrio esmerilado (bombilla)",
+   "tris": 5376,
+   "final": 5376,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 264,
+   "nombre": "Persiana - Hilo urdimbre bambu",
+   "tris": 5248,
+   "final": 5248,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 41,
+   "nombre": "MOB Negro Mate",
+   "tris": 5089,
+   "final": 5089,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 262,
+   "nombre": "Lámpara Ceren - Esmalte crema interior pantalla",
+   "tris": 5056,
+   "final": 5056,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 190,
+   "nombre": "Bronce cepillado - Marco espejo",
+   "tris": 4944,
+   "final": 4944,
+   "tex": "bronce_cepillado.png",
+   "sx": 0.4921259842519685,
+   "sy": 0.4921259842519685
+  },
+  {
+   "mi": 132,
+   "nombre": "Nogal oscuro - Camarote nogal",
+   "tris": 4796,
+   "final": 4796,
+   "tex": "Nogal_vertical_4K_Color.jpg",
+   "sx": 4.26509186351706,
+   "sy": 4.26509186351706
+  },
+  {
+   "mi": 261,
+   "nombre": "Lámpara Ceren - Baquelita negra",
+   "tris": 4608,
+   "final": 4608,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 169,
+   "nombre": "Vidrio opal blanco",
+   "tris": 3888,
+   "final": 3888,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 74,
+   "nombre": "LUZ Difusor",
+   "tris": 3864,
+   "final": 3864,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 55,
+   "nombre": "COM Wpc Claro",
+   "tris": 3720,
+   "final": 3720,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 188,
+   "nombre": "Latón dorado pulido - Grifería",
+   "tris": 3656,
+   "final": 3656,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 135,
+   "nombre": "Sabana blanca - Camarote nogal",
+   "tris": 3616,
+   "final": 3616,
+   "tex": "Sabana_percal_1K.jpg",
+   "sx": 1.4763779527559053,
+   "sy": 1.4763779527559053
+  },
+  {
+   "mi": 2,
+   "nombre": "Muro por defecto",
+   "tris": 3354,
+   "final": 3354,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 178,
+   "nombre": "Latón cepillado (perfil remate)",
+   "tris": 3248,
+   "final": 3248,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 260,
+   "nombre": "Lámpara Ceren - Cerámica sin esmaltar (pie)",
+   "tris": 2688,
+   "final": 2688,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 168,
+   "nombre": "Metal negro mate (2)",
+   "tris": 2592,
+   "final": 2592,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 89,
+   "nombre": "Sofa - Boton negro",
+   "tris": 2576,
+   "final": 2576,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 50,
+   "nombre": "MOB Lona",
+   "tris": 2424,
+   "final": 2424,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 201,
+   "nombre": "Acc baño - Madera interior clara",
+   "tris": 2304,
+   "final": 2304,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 202,
+   "nombre": "Acc baño - Etiqueta blanca",
+   "tris": 2304,
+   "final": 2304,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 185,
+   "nombre": "Cerámica esmaltada arena tono 4 - Lavamanos",
+   "tris": 2148,
+   "final": 2148,
+   "tex": "esmalte_arena_t4.png",
+   "sx": 0.5905511811023623,
+   "sy": 0.5905511811023623
+  },
+  {
+   "mi": 81,
+   "nombre": "Cocina - Cromo",
+   "tris": 2108,
+   "final": 2108,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 228,
+   "nombre": "Control remoto Material1 - Mueble TV",
+   "tris": 2080,
+   "final": 2080,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 32,
+   "nombre": "MOB Teca Cama",
+   "tris": 2070,
+   "final": 2070,
+   "tex": "Woods & Plastics.Finish Carpentry.Wood.Teak.png",
+   "sx": 0.8333333333333334,
+   "sy": 0.8333333333333334
+  },
+  {
+   "mi": 255,
+   "nombre": "Tela bouclé beige - Silla Jeanneret",
+   "tris": 2016,
+   "final": 2016,
+   "tex": "su_Tela_boucle_beige.png",
+   "sx": 0.22965879265091863,
+   "sy": 0.22965879265091863
+  },
+  {
+   "mi": 8,
+   "nombre": "Hoja",
+   "tris": 1920,
+   "final": 1920,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 243,
+   "nombre": "Latón envejecido - Armario escritorio",
+   "tris": 1920,
+   "final": 1920,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 271,
+   "nombre": "Placa eléctrica - negro",
+   "tris": 1872,
+   "final": 1872,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 189,
+   "nombre": "Respaldo espejo oscuro",
+   "tris": 1808,
+   "final": 1808,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 145,
+   "nombre": "Roble natural - Camarote",
+   "tris": 1776,
+   "final": 1776,
+   "tex": "Roble_natural_2K.jpg",
+   "sx": 3.9370078740157477,
+   "sy": 3.9370078740157477
+  },
+  {
+   "mi": 30,
+   "nombre": "MOB Gris Osc",
+   "tris": 1772,
+   "final": 1772,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 87,
+   "nombre": "Sofa - Tela terciopelo negro",
+   "tris": 1656,
+   "final": 1656,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 144,
+   "nombre": "Ratan tejido - Camarote",
+   "tris": 1568,
+   "final": 1568,
+   "tex": "Ratan_camarote_color.jpg",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 33,
+   "nombre": "MOB Teca Cama Osc",
+   "tris": 1428,
+   "final": 1428,
+   "tex": "wood_walnut_color.jpg",
+   "sx": 1.5,
+   "sy": 3
+  },
+  {
+   "mi": 52,
+   "nombre": "Acero inoxidable cocina",
+   "tris": 1332,
+   "final": 1332,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 0,
+   "nombre": "Estuco beige - Arco",
+   "tris": 1278,
+   "final": 1278,
+   "tex": "Estuco_beige_2K.jpg",
+   "sx": 3.9370078740157477,
+   "sy": 3.9370078740157477
+  },
+  {
+   "mi": 12,
+   "nombre": "Hormigón, Moldeado in situ, gris",
+   "tris": 1243,
+   "final": 1243,
+   "tex": "Concrete.Cast-In-Place.Flat.Grey.1.jpg",
+   "sx": 1.80446195602417,
+   "sy": 1.3123359680175781
+  },
+  {
+   "mi": 256,
+   "nombre": "Topes fieltro - Silla Jeanneret",
+   "tris": 1216,
+   "final": 1216,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 76,
+   "nombre": "Cocina - Zocalo negro",
+   "tris": 1200,
+   "final": 1200,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 129,
+   "nombre": "Cortina enrollable - Tapas y cadena gris",
+   "tris": 1188,
+   "final": 1188,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 199,
+   "nombre": "Acc baño - Carton tubo",
+   "tris": 1152,
+   "final": 1152,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 259,
+   "nombre": "Lámpara Ceren - Esmalte verde oliva (remate)",
+   "tris": 1152,
+   "final": 1152,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 270,
+   "nombre": "Placa eléctrica - blanco brillante",
+   "tris": 1152,
+   "final": 1152,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 6,
+   "nombre": "Pintura amarilla fachada",
+   "tris": 1080,
+   "final": 1080,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 38,
+   "nombre": "MOB Almohada",
+   "tris": 1032,
+   "final": 1032,
+   "tex": "Tela_almohada_color.jpg",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 183,
+   "nombre": "Cerámica esmaltada arena tono 0 - Lavamanos",
+   "tris": 1024,
+   "final": 1024,
+   "tex": "esmalte_arena_t0.png",
+   "sx": 0.5905511811023623,
+   "sy": 0.5905511811023623
+  },
+  {
+   "mi": 136,
+   "nombre": "Cojin terracota - Camarote",
+   "tris": 976,
+   "final": 976,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 104,
+   "nombre": "Chapa grecada",
+   "tris": 944,
+   "final": 944,
+   "tex": "Steelplt.png",
+   "sx": 0.5758333206176758,
+   "sy": 0.5758333206176758
+  },
+  {
+   "mi": 246,
+   "nombre": "Pátina blanca (vetas talladas) - Mueble TV",
+   "tris": 940,
+   "final": 940,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 252,
+   "nombre": "Color M04 - Mueble TV",
+   "tris": 916,
+   "final": 916,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 9,
+   "nombre": "Puerta - Marco",
+   "tris": 896,
+   "final": 896,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 182,
+   "nombre": "Mármol blanco veteado - Mesón lavamanos",
+   "tris": 864,
+   "final": 864,
+   "tex": "marmol_blanco_veteado.png",
+   "sx": 4.2650918635170605,
+   "sy": 4.2650918635170605
+  },
+  {
+   "mi": 88,
+   "nombre": "Sofa - Costura gris oscuro",
+   "tris": 832,
+   "final": 832,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 180,
+   "nombre": "Madera abedul - Cajones mueble",
+   "tris": 768,
+   "final": 768,
+   "tex": "madera_abedul_cajones.png",
+   "sx": 2.2965879265091864,
+   "sy": 2.2965879265091864
+  },
+  {
+   "mi": 231,
+   "nombre": "Metal bronce viejo - Mueble TV",
+   "tris": 768,
+   "final": 768,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 62,
+   "nombre": "MOB Cuero",
+   "tris": 736,
+   "final": 736,
+   "tex": "leather_aged_color.jpg",
+   "sx": 0.3333333333333333,
+   "sy": 0.3333333333333333
+  },
+  {
+   "mi": 86,
+   "nombre": "Sofa - Madera patas",
+   "tris": 736,
+   "final": 736,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 64,
+   "nombre": "MOB Nogal",
+   "tris": 708,
+   "final": 708,
+   "tex": "wood_walnut_color.jpg",
+   "sx": 1.5,
+   "sy": 3
+  },
+  {
+   "mi": 268,
+   "nombre": "Guardaescoba piso rústico terracota - Habitación",
+   "tris": 704,
+   "final": 704,
+   "tex": "Piso_rustico_2K.jpg",
+   "sx": 4.429133858267716,
+   "sy": 4.429133858267716
+  },
+  {
+   "mi": 186,
+   "nombre": "Cerámica esmaltada arena tono 2 - Lavamanos",
+   "tris": 680,
+   "final": 680,
+   "tex": "esmalte_arena_t2.png",
+   "sx": 0.5905511811023623,
+   "sy": 0.5905511811023623
+  },
+  {
+   "mi": 164,
+   "nombre": "Roble miel vertical - Valet",
+   "tris": 672,
+   "final": 672,
+   "tex": "Roble_miel_vertical_2K.jpg",
+   "sx": 4.593175853018372,
+   "sy": 4.593175853018372
+  },
+  {
+   "mi": 27,
+   "nombre": "Aluminio negro",
+   "tris": 624,
+   "final": 624,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 265,
+   "nombre": "Persiana - Madera tirador",
+   "tris": 576,
+   "final": 576,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 128,
+   "nombre": "Cortina enrollable - Perfil aluminio blanco",
+   "tris": 572,
+   "final": 572,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 105,
+   "nombre": "Lamina metalica roja",
+   "tris": 528,
+   "final": 528,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 97,
+   "nombre": "MOB Maciza Osc",
+   "tris": 524,
+   "final": 524,
+   "tex": "wood_walnut_color.jpg",
+   "sx": 1.5,
+   "sy": 3
+  },
+  {
+   "mi": 83,
+   "nombre": "Cocina - Fundicion quemador",
+   "tris": 512,
+   "final": 512,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 1,
+   "nombre": "Pintura gris fachada",
+   "tris": 480,
+   "final": 480,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 77,
+   "nombre": "Cocina - Madera gris roble",
+   "tris": 468,
+   "final": 468,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 242,
+   "nombre": "Rejilla ratán cannage - Armario escritorio",
+   "tris": 448,
+   "final": 448,
+   "tex": "su_Rejilla_de_rat_n__cannage_.png",
+   "sx": 0.1706036745406824,
+   "sy": 0.1706036745406824
+  },
+  {
+   "mi": 191,
+   "nombre": "Espejo plateado - Vidrio",
+   "tris": 432,
+   "final": 432,
+   "tex": "espejo_reflejo2.png",
+   "sx": 7.874015748031496,
+   "sy": 7.874015748031496
+  },
+  {
+   "mi": 269,
+   "nombre": "Placa eléctrica - marco champán",
+   "tris": 432,
+   "final": 432,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 69,
+   "nombre": "MOB Melamina2",
+   "tris": 420,
+   "final": 420,
+   "tex": "wood_cherry3_color.jpg",
+   "sx": 1.5,
+   "sy": 3
+  },
+  {
+   "mi": 80,
+   "nombre": "Cocina - Acero inoxidable",
+   "tris": 352,
+   "final": 352,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 11,
+   "nombre": "Concreto muro fuente",
+   "tris": 342,
+   "final": 342,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 22,
+   "nombre": "Celosia - Metal negro mate texturizado",
+   "tris": 336,
+   "final": 336,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 175,
+   "nombre": "Azulejo terracota vertical 7,5x30 (cerámica mate)",
+   "tris": 304,
+   "final": 304,
+   "tex": "terracota_vertical_hd2.png",
+   "sx": 3.937007874015748,
+   "sy": 3.937007874015748
+  },
+  {
+   "mi": 45,
+   "nombre": "MOB Plastico Osc",
+   "tris": 288,
+   "final": 288,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 181,
+   "nombre": "Acero galvanizado - Correderas",
+   "tris": 288,
+   "final": 288,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 219,
+   "nombre": "Papel (hojas) - Mueble TV",
+   "tris": 288,
+   "final": 288,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 96,
+   "nombre": "MOB Maciza",
+   "tris": 272,
+   "final": 272,
+   "tex": "wood_oak_color.jpg",
+   "sx": 1.5,
+   "sy": 3
+  },
+  {
+   "mi": 67,
+   "nombre": "MOB Melamina",
+   "tris": 264,
+   "final": 264,
+   "tex": "wood_oak_color.jpg",
+   "sx": 1.5,
+   "sy": 3
+  },
+  {
+   "mi": 78,
+   "nombre": "Cocina - Junta oscura",
+   "tris": 256,
+   "final": 256,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 204,
+   "nombre": "Acc baño - Tinta negra",
+   "tris": 256,
+   "final": 256,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 187,
+   "nombre": "Desagüe interior oscuro",
+   "tris": 248,
+   "final": 248,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 7,
+   "nombre": "Vidrio",
+   "tris": 240,
+   "final": 240,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 232,
+   "nombre": "Madera encalada - Mueble TV",
+   "tris": 240,
+   "final": 240,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 263,
+   "nombre": "Persiana - Bambu cedro cabezal",
+   "tris": 240,
+   "final": 240,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 90,
+   "nombre": "Sofa - Cojin negro grafito",
+   "tris": 216,
+   "final": 216,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 91,
+   "nombre": "Sofa - Cojin gris medio",
+   "tris": 216,
+   "final": 216,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 93,
+   "nombre": "Acero, cromado",
+   "tris": 216,
+   "final": 216,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 179,
+   "nombre": "Estuco gris llaneado - Muros baño",
+   "tris": 208,
+   "final": 208,
+   "tex": "estuco_gris_llaneado.png",
+   "sx": 3.937007874015748,
+   "sy": 3.937007874015748
+  },
+  {
+   "mi": 10,
+   "nombre": "Puerta - Panel",
+   "tris": 192,
+   "final": 192,
+   "tex": "Woods & Plastics.Finish Carpentry.Wood.Red Birch.png",
+   "sx": 0.8333333333333333,
+   "sy": 0.8333333333333333
+  },
+  {
+   "mi": 251,
+   "nombre": "Color M01 - Mueble TV",
+   "tris": 192,
+   "final": 192,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 68,
+   "nombre": "MOB Zocalo",
+   "tris": 184,
+   "final": 184,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 43,
+   "nombre": "MOB Canto Vidrio",
+   "tris": 176,
+   "final": 176,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 26,
+   "nombre": "Chapa grecada (1)",
+   "tris": 168,
+   "final": 168,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 72,
+   "nombre": "Pintura blanca cielo raso",
+   "tris": 168,
+   "final": 168,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 247,
+   "nombre": "Alambre de acero - Mueble TV",
+   "tris": 160,
+   "final": 160,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 20,
+   "nombre": "Deck madera exterior rot320",
+   "tris": 145,
+   "final": 145,
+   "tex": "floor_cherry_color.jpg",
+   "sx": 11.25,
+   "sy": 11.25
+  },
+  {
+   "mi": 28,
+   "nombre": "Vidrio corredera",
+   "tris": 144,
+   "final": 144,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 138,
+   "nombre": "Lino terracota - Camarote",
+   "tris": 144,
+   "final": 144,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 176,
+   "nombre": "Azulejo terracota vertical nicho",
+   "tris": 144,
+   "final": 144,
+   "tex": "terracota_vertical_hd2.png",
+   "sx": 3.937007874015748,
+   "sy": 3.937007874015748
+  },
+  {
+   "mi": 196,
+   "nombre": "Aluminio 1",
+   "tris": 144,
+   "final": 144,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 221,
+   "nombre": "Tapa libro 245-244-240 - Mueble TV",
+   "tris": 144,
+   "final": 144,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 223,
+   "nombre": "Tapa libro 196-92-62 - Mueble TV",
+   "tris": 144,
+   "final": 144,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 224,
+   "nombre": "Tapa libro 60-70-78 - Mueble TV",
+   "tris": 144,
+   "final": 144,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 225,
+   "nombre": "Tapa libro 230-228-222 - Mueble TV",
+   "tris": 144,
+   "final": 144,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 226,
+   "nombre": "Tapa libro 210-206-198 - Mueble TV",
+   "tris": 144,
+   "final": 144,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 227,
+   "nombre": "Tapa libro 120-140-118 - Mueble TV",
+   "tris": 144,
+   "final": 144,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 39,
+   "nombre": "MOB Negro Brillo",
+   "tris": 132,
+   "final": 132,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 130,
+   "nombre": "Cortina enrollable - Tela screen",
+   "tris": 132,
+   "final": 132,
+   "tex": "Tela_cortina_screen_color.jpg",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 54,
+   "nombre": "COM Wpc",
+   "tris": 120,
+   "final": 120,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 133,
+   "nombre": "Sombra junta - Camarote nogal",
+   "tris": 120,
+   "final": 120,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 66,
+   "nombre": "MOB Teca Osc",
+   "tris": 108,
+   "final": 108,
+   "tex": "wood_walnut_color.jpg",
+   "sx": 1.5,
+   "sy": 3
+  },
+  {
+   "mi": 101,
+   "nombre": "Roca granito gris",
+   "tris": 108,
+   "final": 108,
+   "tex": "Finishes.Masonry Flooring.Granite.Grey Speckled.png",
+   "sx": 2,
+   "sy": 2
+  },
+  {
+   "mi": 131,
+   "nombre": "Bano - Enchape ducha mosaico gris",
+   "tris": 104,
+   "final": 104,
+   "tex": "enchape_ducha_mosaico_gris.png",
+   "sx": 2.95275,
+   "sy": 2.95275
+  },
+  {
+   "mi": 92,
+   "nombre": "Laminado, Marfil, Mate",
+   "tris": 100,
+   "final": 100,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 4,
+   "nombre": "Muro - Pañete pintado blanco hueso",
+   "tris": 99,
+   "final": 99,
+   "tex": "Finishes.Gypsum Board.Painted.White.jpg",
+   "sx": 1.5748030992125985,
+   "sy": 1.5748030992125985
+  },
+  {
+   "mi": 35,
+   "nombre": "MOB Blanco Tela",
+   "tris": 96,
+   "final": 96,
+   "tex": "Tela_blanca_color.jpg",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 137,
+   "nombre": "Waffle terracota - Camarote",
+   "tris": 96,
+   "final": 96,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 141,
+   "nombre": "Placa grafito - Camarote",
+   "tris": 96,
+   "final": 96,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 177,
+   "nombre": "Azulejo terracota vertical nicho base",
+   "tris": 96,
+   "final": 96,
+   "tex": "terracota_vertical_hd2.png",
+   "sx": 3.937007874015748,
+   "sy": 3.937007874015748
+  },
+  {
+   "mi": 193,
+   "nombre": "Vidrio templado transparente - Mampara",
+   "tris": 96,
+   "final": 96,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 218,
+   "nombre": "Rejilla lino natural - Mueble TV",
+   "tris": 96,
+   "final": 96,
+   "tex": "su_Tejido_de_lino_natural.bmp",
+   "sx": 0.1968503937007874,
+   "sy": 0.1968503937007874
+  },
+  {
+   "mi": 213,
+   "nombre": "Nogal 4K - Puerta veta vertical",
+   "tris": 84,
+   "final": 84,
+   "tex": "Nogal_vertical_4K_Color.jpg",
+   "sx": 3.9370078740157477,
+   "sy": 3.9370078740157477
+  },
+  {
+   "mi": 84,
+   "nombre": "Cocina - Acero oscuro nevera",
+   "tris": 72,
+   "final": 72,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 79,
+   "nombre": "Cocina - Meson granito negro",
+   "tris": 64,
+   "final": 64,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 51,
+   "nombre": "Concreto zona BBQ",
+   "tris": 60,
+   "final": 60,
+   "tex": "concrete_cast-in-place_color.jpg",
+   "sx": 12,
+   "sy": 12
+  },
+  {
+   "mi": 3,
+   "nombre": "Pintura terracota",
+   "tris": 50,
+   "final": 50,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 42,
+   "nombre": "MOB Vidrio",
+   "tris": 48,
+   "final": 48,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 82,
+   "nombre": "Cocina - Vidrio negro",
+   "tris": 48,
+   "final": 48,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 139,
+   "nombre": "Metal negro mate - Camarote nogal",
+   "tris": 48,
+   "final": 48,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 140,
+   "nombre": "Luz calida - Camarote nogal",
+   "tris": 48,
+   "final": 48,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 156,
+   "nombre": "Carcasa TV negra",
+   "tris": 48,
+   "final": 48,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 157,
+   "nombre": "Pantalla TV apagada",
+   "tris": 48,
+   "final": 48,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 165,
+   "nombre": "Fondo techo bambu oscuro",
+   "tris": 48,
+   "final": 48,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 197,
+   "nombre": "LED calido - Repisa",
+   "tris": 48,
+   "final": 48,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 21,
+   "nombre": "Deck madera exterior rot168",
+   "tris": 41,
+   "final": 41,
+   "tex": "floor_cherry_color.jpg",
+   "sx": 11.25,
+   "sy": 11.25
+  },
+  {
+   "mi": 34,
+   "nombre": "MOB Colchon",
+   "tris": 36,
+   "final": 36,
+   "tex": "Tela_colchon_color.jpg",
+   "sx": 0.984251968503937,
+   "sy": 0.984251968503937
+  },
+  {
+   "mi": 65,
+   "nombre": "MOB Baldosa",
+   "tris": 36,
+   "final": 36,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 254,
+   "nombre": "Color M08 - Mueble TV",
+   "tris": 32,
+   "final": 32,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 13,
+   "nombre": "Deck madera exterior rot358",
+   "tris": 26,
+   "final": 26,
+   "tex": "floor_cherry_color.jpg",
+   "sx": 11.25,
+   "sy": 11.25
+  },
+  {
+   "mi": 100,
+   "nombre": "Agua piscina",
+   "tris": 26,
+   "final": 26,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 70,
+   "nombre": "MOB Mdf",
+   "tris": 24,
+   "final": 24,
+   "tex": "wood_pine_color.jpg",
+   "sx": 1.5,
+   "sy": 3
+  },
+  {
+   "mi": 71,
+   "nombre": "MOB Espejo",
+   "tris": 24,
+   "final": 24,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 75,
+   "nombre": "MOB Pantalla",
+   "tris": 24,
+   "final": 24,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 102,
+   "nombre": "Roca natural",
+   "tris": 24,
+   "final": 24,
+   "tex": "Masonry.Stone.Unfinished.png",
+   "sx": 2,
+   "sy": 2
+  },
+  {
+   "mi": 14,
+   "nombre": "Baldosa baño estrella 20x20 (cerámica esmaltada)",
+   "tris": 18,
+   "final": 18,
+   "tex": "baldosa_bano_estrella.png",
+   "sx": 3.937007874015748,
+   "sy": 3.937007874015748
+  },
+  {
+   "mi": 18,
+   "nombre": "Bano - Porcelanato negro brillante 40x40",
+   "tris": 16,
+   "final": 16,
+   "tex": "piso_porcelanato_negro_60.png",
+   "sx": 5.249333333333333,
+   "sy": 5.249333333333333
+  },
+  {
+   "mi": 253,
+   "nombre": "Color C05 - Mueble TV",
+   "tris": 16,
+   "final": 16,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 94,
+   "nombre": "Cerezo",
+   "tris": 12,
+   "final": 12,
+   "tex": "Woods & Plastics.Finish Carpentry.Wood.Cherry.png",
+   "sx": 0.8333333333333333,
+   "sy": 0.8333333333333333
+  },
+  {
+   "mi": 134,
+   "nombre": "Estuco crema - Camarote",
+   "tris": 12,
+   "final": 12,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 103,
+   "nombre": "Deck madera exterior rot90",
+   "tris": 10,
+   "final": 10,
+   "tex": "floor_cherry_color.jpg",
+   "sx": 11.25,
+   "sy": 11.25
+  },
+  {
+   "mi": 19,
+   "nombre": "Piso laminado gris rot188",
+   "tris": 8,
+   "final": 8,
+   "tex": "floor_hickory_grey_color.jpg",
+   "sx": 11.25,
+   "sy": 11.25
+  },
+  {
+   "mi": 249,
+   "nombre": "Material1 - Mueble TV",
+   "tris": 8,
+   "final": 8,
+   "tex": "teclado_bake.jpg",
+   "sx": 1.100262467191601,
+   "sy": 0.8347112860892388
+  },
+  {
+   "mi": 250,
+   "nombre": "Material4 - Mueble TV",
+   "tris": 8,
+   "final": 8,
+   "tex": "pantalla_bake.jpg",
+   "sx": 1.1205380577427821,
+   "sy": 0.688254593175853
+  },
+  {
+   "mi": 99,
+   "nombre": "Deck madera exterior rot38",
+   "tris": 7,
+   "final": 7,
+   "tex": "floor_cherry_color.jpg",
+   "sx": 11.25,
+   "sy": 11.25
+  },
+  {
+   "mi": 5,
+   "nombre": "Estuco terracota veneciano - Muro cabecero",
+   "tris": 6,
+   "final": 6,
+   "tex": "NO ENCONTRADA C:\\TRABAJO DE GRADO\\_previews_claude\\Texturas\\estuco_terracota_ladrillo.png",
+   "sx": 7.874015748031496,
+   "sy": 7.874015748031496
+  },
+  {
+   "mi": 15,
+   "nombre": "Piso estampado rombos - Habitación",
+   "tris": 6,
+   "final": 6,
+   "tex": "piso_rombos_habitacion_color.bmp",
+   "sx": 1.5748031496062993,
+   "sy": 1.5748031496062993
+  },
+  {
+   "mi": 85,
+   "nombre": "Piso porcelanato gris rot192",
+   "tris": 4,
+   "final": 4,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 95,
+   "nombre": "Piso porcelanato gris rot319",
+   "tris": 4,
+   "final": 4,
+   "tex": null,
+   "sx": 1,
+   "sy": 1
+  },
+  {
+   "mi": 16,
+   "nombre": "Piso rústico terracota 45x45",
+   "tris": 2,
+   "final": 2,
+   "tex": "Piso_rustico_2K.jpg",
+   "sx": 4.429133858267716,
+   "sy": 4.429133858267716
+  },
+  {
+   "mi": 17,
+   "nombre": "Piso laminado gris rot220",
+   "tris": 2,
+   "final": 2,
+   "tex": "floor_hickory_grey_color.jpg",
+   "sx": 11.25,
+   "sy": 11.25
+  }
+ ]
+}

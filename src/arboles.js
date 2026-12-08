@@ -7,8 +7,8 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 export async function montarArboles(W) {
   const C = W.U.uHC.value, cx = C.x, cz = C.y, R = W.U.uHueco.value || 62;
   const ld = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const carga = (n) => ld.loadAsync(`./arboles/${n}.glb`).then((x) => x.scene).catch(() => null);
-  const ESP = { 0: ['island_tree_01_L1_madera', 'island_tree_01_L1_hojas'], 1: ['jacaranda_L1_madera', 'jacaranda_L1_hojas'], 4: ['island_tree_02_L1_madera', 'island_tree_02_L1_hojas'], 2: ['arbolpeq_L1_madera', 'arbolpeq_L1_hojas'] };
+  const carga = (n) => ld.loadAsync(`./arboles2/${n}.glb`).then((x) => x.scene).catch(() => null);
+  const ESP = { 0: ['island_tree_01'], 1: ['jacaranda_tree'], 4: ['island_tree_02'], 2: ['tree_small_02'] };
   const plantillas = {};
   await Promise.all(Object.entries(ESP).map(async ([k, ns]) => {
     const partes = (await Promise.all(ns.map(carga))).filter(Boolean); if (!partes.length) return;
@@ -24,18 +24,19 @@ export async function montarArboles(W) {
   const lista = [];
   const pos = await fetch('./arboles/posiciones.json').then((x) => x.json()).catch(() => []);
   for (const [x, z, alto, t] of pos) {
-    const d = Math.hypot(x - cx, z - cz); if (d > R + 10 || t === 3 || !libre(x, z)) continue;
+    const d = Math.hypot(x - cx, z - cz); if (d > R + 10 || t === 3 || !libre(x, z) || lista.length > (MOV ? 12 : 30)) continue;
     const esp = t === 1 ? (rnd(x + z) < 0.5 ? 1 : 4) : t;
     lista.push({ esp, x, z, h: t === 2 ? 3.5 + rnd(x) * 1.5 : Math.min(14, alto * 0.75) * (0.8 + rnd(x * z) * 0.4) });
   }
   // borde del claro: bosque denso que funde el pasto con la fotogrametría
-  for (let i = 0; i < 170; i++) {
-    const a = (i / 170) * Math.PI * 2 + rnd(i) * 0.05, rr = R * 0.66 + rnd(i + 7) * R * 0.42;
+  const MOV = innerWidth < 900;
+  for (let i = 0; i < (MOV ? 18 : 40); i++) {
+    const a = (i / (MOV ? 18 : 40)) * Math.PI * 2 + rnd(i) * 0.12, rr = R * 0.7 + rnd(i + 7) * R * 0.32;
     const x = cx + Math.cos(a) * rr, z = cz + Math.sin(a) * rr; if (!libre(x, z)) continue;
     lista.push({ esp: [0, 1, 4, 0, 2][i % 5], x, z, h: 11 + rnd(i * 3) * 9 });
   }
   // árboles sueltos de jardín dentro del claro
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < (MOV ? 8 : 22); i++) {
     const a = rnd(i * 5.1) * Math.PI * 2, rr = 14 + rnd(i * 2.3) * R * 0.5, x = cx + Math.cos(a) * rr, z = cz + Math.sin(a) * rr;
     if (!libre(x, z)) continue; lista.push({ esp: i % 3 ? 2 : 1, x, z, h: 4 + rnd(i) * 5 });
   }
