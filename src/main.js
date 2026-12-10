@@ -39,8 +39,8 @@ const json = (u) => fetch(u).then((r) => r.json());
       const a = n.dataset.a, d = 0.15 + k * 0.08;
       if (a === 'words') {
         n.innerHTML = n.innerHTML.replace(/(<[^>]+>)|([^\s<]+)/g, (m, tag, w) => (tag ? tag : `<span class="w" style="display:inline-block">${w}</span>`));
-        tl.from($$('.w', n), { yPercent: 110, opacity: 0, rotate: 4, filter: 'blur(8px)', duration: 1.1, ease: 'expo.out', stagger: 0.06 }, d);
-      } else if (a === 'up') tl.from(n, { y: 26, opacity: 0, filter: 'blur(6px)', duration: 1, ease: 'expo.out' }, d);
+        tl.from($$('.w', n), { y: 24, opacity: 0, filter: 'blur(6px)', duration: 0.9, ease: 'expo.out', stagger: 0.045, clearProps: 'transform,filter' }, d);
+      } else if (a === 'up') tl.from(n, { y: 26, opacity: 0, filter: 'blur(6px)', duration: 1, ease: 'expo.out', clearProps: 'transform,filter' }, d);
       else if (a === 'line') tl.from(n, { scaleX: 0, duration: 1.2, ease: 'expo.inOut' }, d);
       else if (a === 'fade') tl.from(n, { opacity: 0, x: 40, filter: 'blur(10px)', duration: 1.3, ease: 'expo.out' }, d);
       else if (a === 'stagger') tl.from(n.children, { y: 30, opacity: 0, filter: 'blur(6px)', duration: 0.9, ease: 'expo.out', stagger: 0.09 }, d);

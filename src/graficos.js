@@ -1,4 +1,4 @@
-// Gráficos SVG interactivos del clima y entorno de Namay (Open-Meteo ERA5 2023–2025)
+// Gráficos SVG arquitectónicos e interactivos · Hacienda Namay (Open-Meteo ERA5 2023–2025)
 // typical[mes][hora] = [t °C, HR %, viento km/h, dir °, GHI, DNI, difusa, nubes %, lluvia mm/h]
 import gsap from 'gsap';
 
@@ -32,6 +32,24 @@ export function resumen(D) {
   return { tMed, hr, lluviaMes, hrMes, tMes, max, min, ampMed: amp.reduce((a, b) => a + b, 0) / 12, fac, lluviaAnual: lluviaMes.reduce((a, b) => a + b, 0) };
 }
 
+// ───────── Helpers: curva suave Catmull-Rom → Bezier cúbico SVG
+function smoothPath(pts) {
+  if (pts.length < 2) return '';
+  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+
 // ───────── Tooltip flotante compartido
 let tipEl = null;
 function getTip() {
@@ -58,7 +76,7 @@ export function hideTip() {
   if (tipEl) tipEl.classList.remove('on');
 }
 
-// ───────── Escalas de color
+// ───────── Paletas editoriales (tierra, arena, salvia, pizarra)
 const ramp = (v, stops) => {
   if (v <= stops[0][0]) return `rgb(${stops[0][1].join(',')})`;
   for (let i = 1; i < stops.length; i++) {
@@ -71,16 +89,25 @@ const ramp = (v, stops) => {
   return `rgb(${stops.at(-1)[1].join(',')})`;
 };
 
-const colT = (t) => ramp(t, [[12, [70, 110, 150]], [16, [110, 150, 160]], [19, [170, 180, 140]], [22, [217, 185, 143]], [25, [214, 140, 86]], [28, [180, 90, 60]], [32, [120, 40, 30]]]);
-const colHR = (h) => ramp(h, [[55, [217, 185, 143]], [70, [154, 165, 142]], [80, [127, 178, 204]], [90, [79, 143, 176]], [100, [42, 82, 118]]]);
-const colLL = (l) => ramp(l, [[0, [34, 26, 22]], [0.15, [62, 92, 116]], [0.4, [96, 150, 184]], [0.8, [127, 178, 204]], [1.5, [196, 224, 240]]]);
-const colGHI = (g) => ramp(g, [[0, [26, 20, 16]], [120, [94, 62, 42]], [320, [180, 112, 62]], [560, [217, 164, 65]], [850, [245, 224, 168]]]);
+const colT = (t) => ramp(t, [
+  [12, [42, 62, 82]], [16, [66, 98, 108]], [19, [112, 134, 108]],
+  [22, [196, 166, 124]], [25, [202, 126, 76]], [28, [168, 78, 52]], [32, [118, 42, 32]]
+]);
+const colHR = (h) => ramp(h, [
+  [55, [196, 166, 124]], [70, [132, 148, 126]], [80, [104, 150, 174]], [90, [68, 118, 148]], [100, [38, 72, 102]]
+]);
+const colLL = (l) => ramp(l, [
+  [0, [30, 23, 19]], [0.15, [54, 78, 98]], [0.4, [84, 132, 162]], [0.8, [120, 168, 194]], [1.5, [186, 216, 232]]
+]);
+const colGHI = (g) => ramp(g, [
+  [0, [26, 20, 16]], [120, [86, 58, 40]], [320, [166, 102, 58]], [560, [212, 160, 74]], [850, [242, 218, 162]]
+]);
 
 const HM_MODOS = {
-  t: { idx: 0, label: 'Temperatura', unit: '°C', min: 12, max: 31, col: colT, fmt: (v) => `${f1(v)} °C`, lo: '12 °C', hi: '31 °C' },
-  hr: { idx: 1, label: 'Humedad', unit: '%', min: 55, max: 100, col: colHR, fmt: (v) => `${Math.round(v)} %`, lo: '55 %', hi: '100 %' },
-  ll: { idx: 8, label: 'Lluvia', unit: 'mm/h', min: 0, max: 1.5, col: colLL, fmt: (v) => `${f1(v)} mm/h`, lo: '0 mm/h', hi: '1,5 mm/h' },
-  ghi: { idx: 4, label: 'Radiación', unit: 'W/m²', min: 0, max: 850, col: colGHI, fmt: (v) => `${Math.round(v)} W/m²`, lo: '0 W/m²', hi: '850 W/m²' }
+  t: { idx: 0, label: 'Temperatura', min: 12, max: 31, col: colT, fmt: (v) => `${f1(v)} °C`, lo: '12 °C', hi: '31 °C' },
+  hr: { idx: 1, label: 'Humedad', min: 55, max: 100, col: colHR, fmt: (v) => `${Math.round(v)} %`, lo: '55 %', hi: '100 %' },
+  ll: { idx: 8, label: 'Lluvia', min: 0, max: 1.5, col: colLL, fmt: (v) => `${f1(v)} mm/h`, lo: '0 mm/h', hi: '1,5 mm/h' },
+  ghi: { idx: 4, label: 'Radiación', min: 0, max: 850, col: colGHI, fmt: (v) => `${Math.round(v)} W/m²`, lo: '0 W/m²', hi: '850 W/m²' }
 };
 
 function confortTag(t, hr) {
@@ -91,31 +118,31 @@ function confortTag(t, hr) {
   return 'Frío';
 }
 
-// ───────── 1. HEATMAP INTERACTIVO
+// ───────── 1. HEATMAP CLIMÁTICO EDITORIAL
 export function heatmap(D) {
-  const W = 760, cw = 26, ch = 28, x0 = 44, y0 = 10;
-  let s = `<div class="g-bar">
+  const W = 740, cw = 27.5, ch = 25, x0 = 42, y0 = 8;
+  let s = `<div class="g-card"><div class="g-bar">
+    <span class="g-head-t">Matriz horaria · 12 meses × 24h</span>
     <div class="g-pills" data-hm-modos>
-      <button class="g-pill on" data-m="t"><i style="background:#d68c56"></i>Temperatura</button>
-      <button class="g-pill" data-m="hr"><i style="background:#7fb2cc"></i>Humedad</button>
-      <button class="g-pill" data-m="ll"><i style="background:#4f8fb0"></i>Lluvia</button>
-      <button class="g-pill" data-m="ghi"><i style="background:#d9a441"></i>Radiación</button>
+      <button class="g-pill on" data-m="t"><i style="background:#ca7e4c"></i>Temp.</button>
+      <button class="g-pill" data-m="hr"><i style="background:#6896ae"></i>Humedad</button>
+      <button class="g-pill" data-m="ll"><i style="background:#5484a2"></i>Lluvia</button>
+      <button class="g-pill" data-m="ghi"><i style="background:#d4a04a"></i>Sol</button>
     </div>
-    <span class="g-hint">Pasa el cursor · clic en un mes para ver su curva 24h</span>
   </div>`;
   s += `<svg class="hm-svg" viewBox="0 0 ${W} ${y0 + ch * 12 + 44}">`;
   D.typical.forEach((m, i) => {
-    s += `<text class="hm-lbl hm-row" data-m="${i}" x="${x0 - 10}" y="${y0 + i * ch + ch / 2 + 4}" text-anchor="end">${MES[i]}</text>`;
+    s += `<text class="hm-lbl hm-row" data-m="${i}" x="${x0 - 10}" y="${y0 + i * ch + ch / 2 + 3.5}" text-anchor="end">${MES[i]}</text>`;
     m.forEach((r, h) => {
-      s += `<rect class="hm" data-m="${i}" data-h="${h}" x="${x0 + h * cw}" y="${y0 + i * ch}" width="${cw - 2}" height="${ch - 2}" rx="2" fill="${colT(r[0])}"/>`;
+      s += `<rect class="hm" data-m="${i}" data-h="${h}" x="${(x0 + h * cw).toFixed(1)}" y="${y0 + i * ch}" width="${(cw - 3).toFixed(1)}" height="${ch - 3}" rx="4" fill="${colT(r[0])}"/>`;
     });
   });
-  for (let h = 0; h < 24; h += 3) s += `<text class="hm-lbl hm-col" data-h="${h}" x="${x0 + h * cw + cw / 2}" y="${y0 + 12 * ch + 16}" text-anchor="middle">${h}h</text>`;
+  for (let h = 0; h < 24; h += 3) s += `<text class="hm-lbl hm-col" data-h="${h}" x="${(x0 + h * cw + (cw - 3) / 2).toFixed(1)}" y="${y0 + 12 * ch + 15}" text-anchor="middle">${String(h).padStart(2, '0')}h</text>`;
   s += `<g class="hm-escala"></g></svg>`;
   s += `<div class="g-detalle" data-hm-det>
-    <div class="gd-info"><span class="gd-tit">Perfil horario anual</span><span class="gd-txt">Haz clic en cualquier mes o celda para comparar su curva de 24 horas contra el promedio del año.</span></div>
-    <svg class="spark" viewBox="0 0 220 42"></svg>
-  </div>`;
+    <div class="gd-info"><span class="gd-tit">Perfil horario anual</span><span class="gd-txt">Haz clic en cualquier mes o celda para comparar su curva 24h.</span></div>
+    <svg class="spark" viewBox="0 0 210 40"></svg>
+  </div></div>`;
   return s;
 }
 
@@ -127,17 +154,21 @@ export function montarHeatmap(el, D) {
   const colLbls = [...svg.querySelectorAll('.hm-col')];
   const escG = svg.querySelector('.hm-escala');
   const det = el.querySelector('[data-hm-det]');
-  const yEsc = 10 + 12 * 28 + 26;
+  const yEsc = 8 + 12 * 25 + 26;
   let modo = 't', mesFijo = null;
 
   const drawEscala = () => {
     const M = HM_MODOS[modo];
-    let h = '';
-    for (let k = 0; k < 20; k++) {
-      const v = M.min + (k / 19) * (M.max - M.min);
-      h += `<rect x="${44 + k * 17}" y="${yEsc}" width="17" height="7" fill="${M.col(v)}"/>`;
+    let h = `<defs><linearGradient id="hm-grad" x1="0" y1="0" x2="1" y2="0">`;
+    for (let k = 0; k <= 10; k++) {
+      const v = M.min + (k / 10) * (M.max - M.min);
+      h += `<stop offset="${k * 10}%" stop-color="${M.col(v)}"/>`;
     }
-    h += `<text x="44" y="${yEsc + 17}">${M.lo}</text><text x="${44 + 20 * 17}" y="${yEsc + 17}" text-anchor="end">${M.hi}</text>`;
+    h += `</linearGradient></defs>`;
+    h += `<rect x="42" y="${yEsc}" width="260" height="6" rx="3" fill="url(#hm-grad)"/>`;
+    h += `<text x="42" y="${yEsc + 17}" style="font-size:9.5px">${M.lo}</text>`;
+    h += `<text x="302" y="${yEsc + 17}" text-anchor="end" style="font-size:9.5px">${M.hi}</text>`;
+    h += `<text x="700" y="${yEsc + 11}" text-anchor="end" style="font-size:9.5px;fill:rgba(243,236,226,.38)">Clic en una fila para fijar el mes</text>`;
     escG.innerHTML = h;
   };
 
@@ -147,19 +178,22 @@ export function montarHeatmap(el, D) {
     const cur24 = mIdx == null ? avg24 : D.typical[mIdx].map((r) => r[M.idx]);
     const all = [...avg24, ...cur24];
     const mn = Math.min(...all), mx = Math.max(...all), span = Math.max(0.1, mx - mn);
-    const px = (h) => 4 + (h / 23) * 212, py = (v) => 36 - ((v - mn) / span) * 30;
-    const ptsAvg = avg24.map((v, h) => `${px(h).toFixed(1)},${py(v).toFixed(1)}`).join(' ');
-    const ptsCur = cur24.map((v, h) => `${px(h).toFixed(1)},${py(v).toFixed(1)}`).join(' ');
+    const px = (h) => 4 + (h / 23) * 202, py = (v) => 34 - ((v - mn) / span) * 28;
+    const ptsAvg = avg24.map((v, h) => [px(h), py(v)]);
+    const ptsCur = cur24.map((v, h) => [px(h), py(v)]);
+    const dCur = smoothPath(ptsCur), dAvg = smoothPath(ptsAvg);
+    const dArea = `${dCur} L ${px(23).toFixed(1)} 38 L ${px(0).toFixed(1)} 38 Z`;
     const maxV = Math.max(...cur24), minV = Math.min(...cur24);
     const hMax = cur24.indexOf(maxV), hMin = cur24.indexOf(minV);
-    const tit = det.querySelector('.gd-tit'), txt = det.querySelector('.gd-txt'), sp = det.querySelector('.spark');
-    tit.textContent = mIdx == null ? `Promedio anual · ${M.label}` : `${MES_FULL[mIdx]} · ${M.label} (24h)`;
-    txt.innerHTML = `Mín <b>${M.fmt(minV)}</b> (${hMin}:00) · Máx <b>${M.fmt(maxV)}</b> (${hMax}:00)${mIdx != null ? ' · línea punteada = promedio anual' : ''}`;
-    sp.innerHTML = `
-      <polyline points="${ptsAvg}" fill="none" stroke="rgba(243,236,226,.3)" stroke-width="1.2" stroke-dasharray="3 3"/>
-      <polyline points="${ptsCur}" fill="none" stroke="#d9b98f" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="${px(hMax)}" cy="${py(maxV)}" r="3" fill="#d9b98f"/>
-      <circle cx="${px(hMin)}" cy="${py(minV)}" r="3" fill="#7fb2cc"/>`;
+    det.querySelector('.gd-tit').textContent = mIdx == null ? `Promedio anual · ${M.label}` : `${MES_FULL[mIdx]} · ${M.label} (24h)`;
+    det.querySelector('.gd-txt').innerHTML = `Mín <b>${M.fmt(minV)}</b> (${hMin}h) · Máx <b>${M.fmt(maxV)}</b> (${hMax}h)${mIdx != null ? ' · punteada: anual' : ''}`;
+    det.querySelector('.spark').innerHTML = `
+      <defs><linearGradient id="sp-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b98f" stop-opacity=".35"/><stop offset="1" stop-color="#d9b98f" stop-opacity="0"/></linearGradient></defs>
+      <path d="${dArea}" fill="url(#sp-g)"/>
+      <path d="${dAvg}" fill="none" stroke="rgba(243,236,226,.28)" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <path d="${dCur}" fill="none" stroke="#d9b98f" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="${px(hMax)}" cy="${py(maxV)}" r="3.2" fill="#d9b98f" stroke="#120d0a" stroke-width="1.2"/>
+      <circle cx="${px(hMin)}" cy="${py(minV)}" r="3.2" fill="#7fb2cc" stroke="#120d0a" stroke-width="1.2"/>`;
   };
 
   const setModo = (m) => {
@@ -202,9 +236,7 @@ export function montarHeatmap(el, D) {
           <span class="gt-k">Radiación</span><span class="gt-v">${Math.round(r[4])} W/m²</span>
         </div>`);
     });
-    c.addEventListener('pointermove', (e) => {
-      if (tipEl?.classList.contains('on')) showTip(e, tipEl.innerHTML);
-    });
+    c.addEventListener('pointermove', (e) => { if (tipEl?.classList.contains('on')) showTip(e, tipEl.innerHTML); });
     c.addEventListener('pointerleave', () => {
       c.classList.remove('act');
       if (mesFijo !== m) rowLbls[m]?.classList.remove('on');
@@ -216,59 +248,80 @@ export function montarHeatmap(el, D) {
 
   drawEscala();
   drawSpark(null);
-  gsap.from(cells, { opacity: 0, scale: 0.25, transformOrigin: 'center', duration: 0.45, stagger: { each: 0.002, from: 'start' }, ease: 'power2.out' });
+  gsap.from(cells, { opacity: 0, scale: 0.4, transformOrigin: 'center', duration: 0.45, stagger: { each: 0.0018, from: 'start' }, ease: 'power2.out' });
   return () => hideTip();
 }
 
-// ───────── 2. LLUVIA, HUMEDAD Y TEMPERATURA INTERACTIVO
+// ───────── 2. LLUVIA, HUMEDAD Y TEMPERATURA (CURVAS SUAVES + BARRAS CRISTAL)
 export function lluvia(D, R) {
-  const W = 760, H = 300, x0 = 44, y0 = 20, bw = 48, gap = 12, mx = Math.max(...R.lluviaMes) * 1.14;
+  const W = 740, H = 275, x0 = 42, y0 = 18, step = 54, bw = 28, mx = Math.max(...R.lluviaMes) * 1.18;
+  const cx = (i) => x0 + 24 + i * step;
   const pyHR = (hr) => y0 + H - ((hr - 60) / 40) * H;
   const pyT = (t) => y0 + H - ((t - 15) / 10) * H;
-  const cx = (i) => x0 + 10 + i * (bw + gap) + bw / 2;
 
-  let s = `<div class="g-bar">
+  let s = `<div class="g-card"><div class="g-bar">
+    <span class="g-head-t">Régimen hídrico y humedad</span>
     <div class="g-pills" data-ll-capas>
-      <button class="g-pill on" data-c="ll"><i style="background:#7fb2cc"></i>Lluvia (mm)</button>
-      <button class="g-pill on" data-c="hr"><i style="background:#9cc3e6"></i>Humedad (%)</button>
-      <button class="g-pill" data-c="tm"><i style="background:#d9b98f"></i>Temp. media (°C)</button>
+      <button class="g-pill on" data-c="ll"><i style="background:#7fb2cc"></i>Lluvia</button>
+      <button class="g-pill on" data-c="hr"><i style="background:#b9d8ec"></i>Humedad</button>
+      <button class="g-pill" data-c="tm"><i style="background:#d9b98f"></i>Temp.</button>
     </div>
-    <span class="g-hint">Pasa el cursor o haz clic en un mes</span>
   </div>`;
 
-  s += `<svg class="ll-svg" viewBox="0 0 ${W} ${H + 38}">`;
+  s += `<svg class="ll-svg" viewBox="0 0 ${W} ${H + 34}">
+    <defs>
+      <linearGradient id="gl-bar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#8ec0da" stop-opacity=".85"/>
+        <stop offset="100%" stop-color="#3a637d" stop-opacity=".18"/>
+      </linearGradient>
+      <linearGradient id="gl-hr" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#b9d8ec" stop-opacity=".22"/>
+        <stop offset="100%" stop-color="#b9d8ec" stop-opacity="0"/>
+      </linearGradient>
+    </defs>`;
+
   for (let v = 0; v <= mx; v += 100) {
     const y = y0 + H - (v / mx) * H;
-    s += `<line class="eje" x1="${x0}" x2="${W - 44}" y1="${y}" y2="${y}"/><text x="${x0 - 8}" y="${y + 4}" text-anchor="end">${v}</text>`;
+    s += `<line class="eje" x1="${x0}" x2="${W - 44}" y1="${y}" y2="${y}"/><text x="${x0 - 8}" y="${y + 3.5}" text-anchor="end">${v}</text>`;
   }
 
-  // columnas interactivas de fondo + barras
   R.lluviaMes.forEach((v, i) => {
-    const h = (v / mx) * H, x = x0 + 10 + i * (bw + gap);
+    const h = (v / mx) * H, x = cx(i) - bw / 2;
     s += `<g class="mes-col" data-i="${i}">
-      <rect class="mes-bg" x="${x - gap / 2}" y="${y0}" width="${bw + gap}" height="${H}" rx="2"/>
-      <rect class="barra capa-ll" data-h="${h}" x="${x}" y="${y0 + H - h}" width="${bw}" height="${h}" rx="2" fill="url(#gl)"/>
-      <text x="${x + bw / 2}" y="${y0 + H + 18}" text-anchor="middle">${MES[i]}</text>
-      <text class="capa-ll" x="${x + bw / 2}" y="${y0 + H - h - 7}" text-anchor="middle" style="fill:#f3ece2;font-size:10.5px">${Math.round(v)}</text>
+      <rect class="mes-bg" x="${cx(i) - step / 2}" y="${y0}" width="${step}" height="${H}" rx="4"/>
+      <g class="capa-ll">
+        <rect class="barra" x="${x}" y="${y0 + H - h}" width="${bw}" height="${h}" rx="4" fill="url(#gl-bar)"/>
+        <rect class="barra" x="${x}" y="${y0 + H - h}" width="${bw}" height="2.5" rx="1.2" fill="#a8d4ec"/>
+        <text class="mes-val" x="${cx(i)}" y="${y0 + H - h - 7}" text-anchor="middle" style="font-size:9.5px">${Math.round(v)}</text>
+      </g>
+      <text x="${cx(i)}" y="${y0 + H + 18}" text-anchor="middle">${MES[i]}</text>
     </g>`;
   });
 
-  // línea HR
-  const ptsHR = R.hrMes.map((hr, i) => `${cx(i)},${pyHR(hr)}`).join(' ');
-  s += `<g class="capa-hr"><polyline class="linea-hr" points="${ptsHR}" fill="none" stroke="#9cc3e6" stroke-width="2.2"/>`;
-  R.hrMes.forEach((hr, i) => (s += `<circle class="pt-hr" data-i="${i}" cx="${cx(i)}" cy="${pyHR(hr)}" r="4" fill="#9cc3e6" stroke="#120d0a" stroke-width="1.5"/>`));
-  s += `<text x="${W - 38}" y="${pyHR(100) + 4}">100 %</text><text x="${W - 38}" y="${pyHR(60) + 4}">60 %</text></g>`;
+  // curva suave HR + área sutil
+  const ptsHR = R.hrMes.map((hr, i) => [cx(i), pyHR(hr)]);
+  const dHR = smoothPath(ptsHR);
+  const dHRArea = `${dHR} L ${cx(11)} ${y0 + H} L ${cx(0)} ${y0 + H} Z`;
+  s += `<g class="capa-hr" style="pointer-events:none">
+    <path d="${dHRArea}" fill="url(#gl-hr)"/>
+    <path class="linea-hr" d="${dHR}" fill="none" stroke="#b9d8ec" stroke-width="2.2" stroke-linecap="round"/>
+    ${ptsHR.map(([x, y], i) => `<circle class="pt-hr" data-i="${i}" cx="${x}" cy="${y}" r="3.8" fill="#b9d8ec" stroke="#140e0a" stroke-width="1.8"/>`).join('')}
+    <text x="${W - 38}" y="${pyHR(100) + 4}" style="fill:#9cc3e6;font-size:9.5px">100%</text>
+    <text x="${W - 38}" y="${pyHR(80) + 4}" style="fill:rgba(156,195,230,.55);font-size:9.5px">80%</text>
+    <text x="${W - 38}" y="${pyHR(60) + 4}" style="fill:rgba(156,195,230,.4);font-size:9.5px">60%</text>
+  </g>`;
 
-  // línea Temp media (oculta al inicio, activable)
-  const ptsT = R.tMes.map((t, i) => `${cx(i)},${pyT(t)}`).join(' ');
-  s += `<g class="capa-tm" style="opacity:0;pointer-events:none"><polyline class="linea-tm" points="${ptsT}" fill="none" stroke="#d9b98f" stroke-width="2.2" stroke-dasharray="5 3"/>`;
-  R.tMes.forEach((t, i) => (s += `<circle class="pt-tm" data-i="${i}" cx="${cx(i)}" cy="${pyT(t)}" r="4" fill="#d9b98f" stroke="#120d0a" stroke-width="1.5"/>`));
-  s += `</g>`;
+  // curva suave Temp media (activable)
+  const ptsT = R.tMes.map((t, i) => [cx(i), pyT(t)]);
+  const dT = smoothPath(ptsT);
+  s += `<g class="capa-tm" style="opacity:0;pointer-events:none">
+    <path class="linea-tm" d="${dT}" fill="none" stroke="#d9b98f" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round"/>
+    ${ptsT.map(([x, y], i) => `<circle class="pt-tm" data-i="${i}" cx="${x}" cy="${y}" r="3.8" fill="#d9b98f" stroke="#140e0a" stroke-width="1.8"/>`).join('')}
+  </g></svg>`;
 
-  s += `<defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2cc"/><stop offset="1" stop-color="#3d6a86"/></linearGradient></defs></svg>`;
   s += `<div class="g-detalle" data-ll-det>
-    <div class="gd-info"><span class="gd-tit">Balance hídrico anual · ${f0(R.lluviaAnual)} mm</span><span class="gd-txt">Picos bimodales en <b>Abr–May</b> y <b>Oct–Nov</b>. Selecciona un mes para comparar su lluvia, humedad y temperatura.</span></div>
-  </div>`;
+    <div class="gd-info"><span class="gd-tit">Balance anual · ${f0(R.lluviaAnual)} mm</span><span class="gd-txt">Picos bimodales en <b>Abr–May</b> y <b>Oct–Nov</b>. Haz clic en un mes para fijar sus cifras.</span></div>
+  </div></div>`;
   return s;
 }
 
@@ -280,28 +333,25 @@ export function montarLluvia(el, D, R) {
   const medLluvia = R.lluviaAnual / 12;
   let activo = null;
 
-  // toggles de series
   el.querySelectorAll('[data-ll-capas] button').forEach((b) => {
     b.onclick = () => {
       b.classList.toggle('on');
       const on = b.classList.contains('on');
-      svg.querySelectorAll('.capa-' + b.dataset.c).forEach((n) => {
-        gsap.to(n, { opacity: on ? 1 : 0, duration: 0.35 });
-      });
+      svg.querySelectorAll('.capa-' + b.dataset.c).forEach((n) => gsap.to(n, { opacity: on ? 1 : 0, duration: 0.35 }));
     };
   });
 
   const renderDet = (i) => {
     const tit = det.querySelector('.gd-tit'), txt = det.querySelector('.gd-txt');
     if (i == null) {
-      tit.textContent = `Balance hídrico anual · ${f0(R.lluviaAnual)} mm`;
+      tit.textContent = `Balance anual · ${f0(R.lluviaAnual)} mm`;
       txt.innerHTML = `Promedio mensual: <b>${f0(medLluvia)} mm</b> · HR media <b>${f0(R.hr)} %</b> · Temp. media <b>${f1(R.tMed)} °C</b>.`;
       return;
     }
     const ll = R.lluviaMes[i], pct = (ll / R.lluviaAnual) * 100;
     const temp = ll > medLluvia * 1.15 ? 'Temporada lluviosa' : ll < medLluvia * 0.75 ? 'Temporada seca' : 'Transición';
     tit.textContent = `${MES_FULL[i]} · ${temp}`;
-    txt.innerHTML = `Lluvia <b>${Math.round(ll)} mm</b> (${f1(pct)} % del año) · Humedad <b>${Math.round(R.hrMes[i])} %</b> · Temp. media <b>${f1(R.tMes[i])} °C</b>`;
+    txt.innerHTML = `Lluvia <b>${Math.round(ll)} mm</b> (${f1(pct)} % del año) · Humedad <b>${Math.round(R.hrMes[i])} %</b> · Temp. <b>${f1(R.tMes[i])} °C</b>`;
   };
 
   cols.forEach((g) => {
@@ -311,8 +361,8 @@ export function montarLluvia(el, D, R) {
     const badge = ll > medLluvia * 1.15 ? 'Lluvioso' : ll < medLluvia * 0.75 ? 'Seco' : 'Transición';
 
     g.addEventListener('pointerenter', (e) => {
-      svg.querySelector(`.pt-hr[data-i="${i}"]`)?.setAttribute('r', '6.5');
-      svg.querySelector(`.pt-tm[data-i="${i}"]`)?.setAttribute('r', '6.5');
+      svg.querySelector(`.pt-hr[data-i="${i}"]`)?.setAttribute('r', '6');
+      svg.querySelector(`.pt-tm[data-i="${i}"]`)?.setAttribute('r', '6');
       showTip(e, `
         <div class="gt-t"><span>${MES_FULL[i]}</span><span class="gt-badge">${badge}</span></div>
         <div class="gt-grid">
@@ -321,56 +371,59 @@ export function montarLluvia(el, D, R) {
           <span class="gt-k">Temp. media</span><span class="gt-v">${f1(tm)} °C</span>
         </div>`);
     });
-    g.addEventListener('pointermove', (e) => {
-      if (tipEl?.classList.contains('on')) showTip(e, tipEl.innerHTML);
-    });
+    g.addEventListener('pointermove', (e) => { if (tipEl?.classList.contains('on')) showTip(e, tipEl.innerHTML); });
     g.addEventListener('pointerleave', () => {
       if (activo !== i) {
-        svg.querySelector(`.pt-hr[data-i="${i}"]`)?.setAttribute('r', '4');
-        svg.querySelector(`.pt-tm[data-i="${i}"]`)?.setAttribute('r', '4');
+        svg.querySelector(`.pt-hr[data-i="${i}"]`)?.setAttribute('r', '3.8');
+        svg.querySelector(`.pt-tm[data-i="${i}"]`)?.setAttribute('r', '3.8');
       }
       hideTip();
     });
     g.addEventListener('click', () => {
       activo = activo === i ? null : i;
       cols.forEach((c) => c.classList.toggle('on', +c.dataset.i === activo));
-      svg.querySelectorAll('.pt-hr, .pt-tm').forEach((p) => p.setAttribute('r', +p.dataset.i === activo ? '6.5' : '4'));
+      svg.querySelectorAll('.pt-hr, .pt-tm').forEach((p) => p.setAttribute('r', +p.dataset.i === activo ? '6' : '3.8'));
       renderDet(activo);
     });
   });
 
-  gsap.from(svg.querySelectorAll('.barra'), { scaleY: 0, transformOrigin: 'bottom', duration: 0.9, stagger: 0.05, ease: 'expo.out' });
+  gsap.from(svg.querySelectorAll('.barra'), { scaleY: 0, transformOrigin: 'bottom', duration: 0.85, stagger: 0.03, ease: 'expo.out' });
   const l = svg.querySelector('.linea-hr');
-  if (l) { const L = l.getTotalLength(); gsap.fromTo(l, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.6, delay: 0.45 }); }
+  if (l) { const L = l.getTotalLength(); gsap.fromTo(l, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.5, delay: 0.35 }); }
   return () => hideTip();
 }
 
-// ───────── 3. ROSA DE VIENTOS INTERACTIVA (ANUAL + 12 MESES + FILTRO VELOCIDAD)
+// ───────── 3. ROSA DE VIENTOS (BRÚJULA ARQUITECTÓNICA + STEPPER LIMPIO)
 const DIR_16 = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
-const VEL_COLS = ['#d9b98f', '#c08a5b', '#9a5a3a', '#5a2f20'];
+const VEL_COLS = ['#d9b98f', '#c08a5b', '#9a5a3a', '#683624'];
 const VEL_LBL = ['< 5 km/h', '5–10 km/h', '10–15 km/h', '> 15 km/h'];
 
 export function rosa(D) {
-  let s = `<div class="g-bar" style="justify-content:center;margin-bottom:8px">
-    <div class="g-pills" data-rosa-mes>
-      <button class="g-pill sm on" data-idx="12">Anual</button>
-      ${MES.map((m, i) => `<button class="g-pill sm" data-idx="${i}">${m}</button>`).join('')}
+  return `<div class="g-card" style="align-items:center">
+    <div class="g-bar" style="width:100%">
+      <span class="g-head-t">Rosa de vientos · 16 rumbos</span>
+      <div class="g-step" data-rosa-step>
+        <button data-dir="-1" aria-label="Mes anterior">‹</button>
+        <span class="gs-lbl" data-rosa-lbl>Anual</span>
+        <button data-dir="1" aria-label="Mes siguiente">›</button>
+        <button class="gs-all on" data-all>Anual</button>
+      </div>
     </div>
+    <svg class="rosa-svg" viewBox="0 0 420 420" style="max-width:410px"></svg>
   </div>`;
-  s += `<svg class="rosa-svg" viewBox="0 0 400 410"></svg>`;
-  return s;
 }
 
 export function montarRosa(el, D) {
   const svg = el.querySelector('.rosa-svg');
   if (!svg) return;
-  const C = 200, R0 = 28;
+  const C = 210, R0 = 32, RMAX = 148;
   let idx = 12, filtroVel = null;
+  const lbl = el.querySelector('[data-rosa-lbl]');
+  const btnAll = el.querySelector('[data-all]');
 
-  // Hacer la leyenda de la columna izquierda interactiva para filtrar velocidades
   const ley = el.querySelector('.leyenda');
   if (ley) {
-    ley.innerHTML = VEL_LBL.map((lbl, j) => `<button class="ley-btn" data-v="${j}"><i style="background:${VEL_COLS[j]}"></i>${lbl}</button>`).join('');
+    ley.innerHTML = VEL_LBL.map((t, j) => `<button class="ley-btn" data-v="${j}"><i style="background:${VEL_COLS[j]}"></i>${t}</button>`).join('');
     ley.querySelectorAll('.ley-btn').forEach((b) => {
       b.onclick = () => {
         const v = +b.dataset.v;
@@ -390,39 +443,57 @@ export function montarRosa(el, D) {
     const totals = r.d.map((b) => b.reduce((a, c, j) => a + (filtroVel == null || filtroVel === j ? c : 0), 0));
     const mx = Math.max(1, ...totals);
     const domIdx = totals.indexOf(Math.max(...totals));
+    if (lbl) lbl.textContent = idx === 12 ? 'Anual' : MES_FULL[idx];
+    if (btnAll) btnAll.classList.toggle('on', idx === 12);
 
-    let s = '';
-    [.25, .5, .75, 1].forEach((k) => {
-      s += `<circle cx="${C}" cy="${C}" r="${R0 + k * 145}" fill="none" class="eje"/>`;
-      s += `<text x="${C + 4}" y="${C - R0 - k * 145 + 11}" style="font-size:9.5px">${f1(mx * k)} %</text>`;
-    });
-    // líneas cardinales suaves
+    let s = `<defs><radialGradient id="rosa-bg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2b1e16" stop-opacity=".6"/><stop offset="100%" stop-color="#120d0a" stop-opacity="0"/></radialGradient></defs>`;
+    s += `<circle cx="${C}" cy="${C}" r="${R0 + RMAX + 8}" fill="url(#rosa-bg)" stroke="rgba(217,185,143,.14)" stroke-width="1"/>`;
+
+    // marcas de grados en el bisel exterior
+    for (let i = 0; i < 32; i++) {
+      const a = (i / 32) * Math.PI * 2 - Math.PI / 2;
+      const major = i % 2 === 0;
+      const r1 = R0 + RMAX + (major ? 2 : 5), r2 = R0 + RMAX + 9;
+      s += `<line x1="${(C + r1 * Math.cos(a)).toFixed(1)}" y1="${(C + r1 * Math.sin(a)).toFixed(1)}" x2="${(C + r2 * Math.cos(a)).toFixed(1)}" y2="${(C + r2 * Math.sin(a)).toFixed(1)}" stroke="rgba(217,185,143,${major ? .35 : .14})" stroke-width="${major ? 1.2 : .8}"/>`;
+    }
+    // ejes radiales sutiles
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2;
-      s += `<line x1="${C + R0 * Math.cos(a)}" y1="${C + R0 * Math.sin(a)}" x2="${C + (R0 + 145) * Math.cos(a)}" y2="${C + (R0 + 145) * Math.sin(a)}" stroke="rgba(243,236,226,.07)" stroke-width="1"/>`;
+      s += `<line x1="${(C + R0 * Math.cos(a)).toFixed(1)}" y1="${(C + R0 * Math.sin(a)).toFixed(1)}" x2="${(C + (R0 + RMAX) * Math.cos(a)).toFixed(1)}" y2="${(C + (R0 + RMAX) * Math.sin(a)).toFixed(1)}" stroke="rgba(243,236,226,.06)" stroke-width="1"/>`;
     }
+    // anillos concéntricos
+    [.25, .5, .75, 1].forEach((k) => {
+      const rad = R0 + k * RMAX;
+      s += `<circle cx="${C}" cy="${C}" r="${rad}" fill="none" class="eje"/>`;
+      s += `<text x="${C + 5}" y="${C - rad + 10}" style="font-size:9px;fill:rgba(243,236,226,.42)">${f1(mx * k)}%</text>`;
+    });
 
+    // pétalos
     r.d.forEach((b, i) => {
       let acc = 0;
-      const a0 = ((i - 0.42) / 16) * Math.PI * 2 - Math.PI / 2;
-      const a1 = ((i + 0.42) / 16) * Math.PI * 2 - Math.PI / 2;
+      const a0 = ((i - 0.38) / 16) * Math.PI * 2 - Math.PI / 2;
+      const a1 = ((i + 0.38) / 16) * Math.PI * 2 - Math.PI / 2;
       b.forEach((v, j) => {
         if (!v || (filtroVel != null && filtroVel !== j)) return;
-        const ri = R0 + (acc / mx) * 145, ro = R0 + ((acc + v) / mx) * 145;
+        const ri = R0 + (acc / mx) * RMAX, ro = R0 + ((acc + v) / mx) * RMAX;
         acc += v;
         const p = (rr, a) => `${(C + rr * Math.cos(a)).toFixed(2)},${(C + rr * Math.sin(a)).toFixed(2)}`;
-        s += `<path class="petalo" data-dir="${i}" data-vel="${j}" data-v="${v}" data-tot="${totals[i]}" d="M${p(ri, a0)} L${p(ro, a0)} A${ro} ${ro} 0 0 1 ${p(ro, a1)} L${p(ri, a1)} A${ri} ${ri} 0 0 0 ${p(ri, a0)}Z" fill="${VEL_COLS[j]}"/>`;
+        s += `<path class="petalo" data-dir="${i}" data-vel="${j}" data-v="${v}" data-tot="${totals[i]}" d="M${p(ri, a0)} L${p(ro, a0)} A${ro} ${ro} 0 0 1 ${p(ro, a1)} L${p(ri, a1)} A${ri} ${ri} 0 0 0 ${p(ri, a0)}Z" fill="${VEL_COLS[j]}" fill-opacity=".9"/>`;
       });
     });
 
-    ['N', 'E', 'S', 'O'].forEach((t, i) => {
-      const a = (i / 4) * Math.PI * 2 - Math.PI / 2;
-      s += `<text x="${C + 186 * Math.cos(a)}" y="${C + 186 * Math.sin(a) + 4}" text-anchor="middle" style="fill:#d9b98f;font-weight:600;font-size:12px">${t}</text>`;
+    // puntos cardinales + intercardinales
+    [['N', 0, 1], ['NE', 1, 0], ['E', 2, 1], ['SE', 3, 0], ['S', 4, 1], ['SO', 5, 0], ['O', 6, 1], ['NO', 7, 0]].forEach(([t, i, big]) => {
+      const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+      const rr = R0 + RMAX + 22;
+      s += `<text x="${(C + rr * Math.cos(a)).toFixed(1)}" y="${(C + rr * Math.sin(a) + 4).toFixed(1)}" text-anchor="middle" style="fill:${big ? '#d9b98f' : 'rgba(243,236,226,.38)'};font-weight:${big ? 600 : 400};font-size:${big ? 12 : 9.5}px">${t}</text>`;
     });
-    s += `<circle cx="${C}" cy="${C}" r="${R0}" fill="#120d0a" stroke="rgba(217,185,143,.35)"/>`;
-    s += `<text x="${C}" y="${C - 2}" text-anchor="middle" style="font-size:9px;letter-spacing:.1em;text-transform:uppercase">calma</text>`;
-    s += `<text x="${C}" y="${C + 12}" text-anchor="middle" style="fill:#f3ece2;font-size:12px;font-weight:600">${f1(r.calm)} %</text>`;
-    s += `<text x="${C}" y="405" text-anchor="middle" style="font-size:10px;fill:rgba(243,236,226,.55)">Dominante: ${DIR_16[domIdx]} (${f1(totals[domIdx])} %) · ${idx === 12 ? 'Promedio anual' : MES_FULL[idx]}</text>`;
+
+    // núcleo central
+    s += `<circle cx="${C}" cy="${C}" r="${R0}" fill="#140e0a" stroke="rgba(217,185,143,.45)" stroke-width="1.2"/>`;
+    s += `<text x="${C}" y="${C - 4}" text-anchor="middle" style="font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;fill:rgba(217,185,143,.75)">Calma</text>`;
+    s += `<text x="${C}" y="${C + 12}" text-anchor="middle" style="fill:#f3ece2;font-size:13px;font-weight:600">${f1(r.calm)}%</text>`;
+    s += `<text x="${C}" y="414" text-anchor="middle" style="font-size:10px;fill:rgba(243,236,226,.55)">Dominante: ${DIR_16[domIdx]} (${f1(totals[domIdx])} %)</text>`;
     svg.innerHTML = s;
 
     const petalos = [...svg.querySelectorAll('.petalo')];
@@ -432,16 +503,14 @@ export function montarRosa(el, D) {
         svg.classList.add('con-foco');
         petalos.forEach((x) => x.classList.toggle('on', +x.dataset.dir === dir));
         showTip(e, `
-          <div class="gt-t"><span>Dirección ${DIR_16[dir]}</span><span class="gt-badge">${idx === 12 ? 'Anual' : MES[idx]}</span></div>
+          <div class="gt-t"><span>Rumbo ${DIR_16[dir]}</span><span class="gt-badge">${idx === 12 ? 'Anual' : MES[idx]}</span></div>
           <div class="gt-grid">
             <span class="gt-k">Rango ${VEL_LBL[vel]}</span><span class="gt-v">${f1(v)} %</span>
             <span class="gt-k">Total sector ${DIR_16[dir]}</span><span class="gt-v">${f1(tot)} %</span>
             <span class="gt-k">Calma del periodo</span><span class="gt-v">${f1(r.calm)} %</span>
           </div>`);
       });
-      p.addEventListener('pointermove', (e) => {
-        if (tipEl?.classList.contains('on')) showTip(e, tipEl.innerHTML);
-      });
+      p.addEventListener('pointermove', (e) => { if (tipEl?.classList.contains('on')) showTip(e, tipEl.innerHTML); });
       p.addEventListener('pointerleave', () => {
         svg.classList.remove('con-foco');
         petalos.forEach((x) => x.classList.remove('on'));
@@ -449,44 +518,49 @@ export function montarRosa(el, D) {
       });
     });
 
-    if (anim) gsap.from(petalos, { scale: 0, transformOrigin: `${C}px ${C}px`, duration: 0.7, stagger: 0.008, ease: 'back.out(1.3)' });
+    if (anim) gsap.from(petalos, { scale: 0, transformOrigin: `${C}px ${C}px`, duration: 0.65, stagger: 0.007, ease: 'back.out(1.25)' });
   };
 
-  el.querySelectorAll('[data-rosa-mes] button').forEach((b) => {
+  el.querySelectorAll('[data-rosa-step] button[data-dir]').forEach((b) => {
     b.onclick = () => {
-      idx = +b.dataset.idx;
-      el.querySelectorAll('[data-rosa-mes] button').forEach((x) => x.classList.toggle('on', x === b));
+      const d = +b.dataset.dir;
+      idx = idx === 12 ? (d > 0 ? 0 : 11) : (idx + d + 12) % 12;
       render(true);
     };
   });
+  if (btnAll) btnAll.onclick = () => { idx = 12; render(true); };
 
   render(true);
   return () => hideTip();
 }
 
-// ───────── 4. RADIACIÓN POR FACHADAS INTERACTIVA (SINCRONIZADA CON FECHA SOLAR)
+// ───────── 4. RADIACIÓN POR FACHADAS (SOL)
 const FACH_INFO = {
-  N: { nom: 'Norte', tip: 'Recibe sol directo principalmente entre mayo y julio.' },
+  N: { nom: 'Norte', tip: 'Sol directo principalmente entre mayo y julio.' },
   E: { nom: 'Oriente', tip: 'Sol suave de la mañana: ideal para despertar y ventilar.' },
-  S: { nom: 'Sur', tip: 'Recibe sol bajo entre noviembre y enero.' },
-  O: { nom: 'Occidente', tip: 'Sol de la tarde: conviene filtrar con celosías y aleros.' },
-  H: { nom: 'Cubierta', tip: 'Mayor carga térmica todo el año: exige alero, sombra y aislamiento.' }
+  S: { nom: 'Sur', tip: 'Sol bajo entre noviembre y enero.' },
+  O: { nom: 'Occidente', tip: 'Sol de la tarde: filtrar con celosías y aleros.' },
+  H: { nom: 'Cubierta', tip: 'Mayor carga térmica del edificio: exige alero y aislamiento.' }
 };
 
 export function fachadas(R) {
   const k = ['N', 'E', 'S', 'O', 'H'], mx = 6.2;
-  let s = `<div class="graf-fach"><svg class="fach-svg" viewBox="0 0 420 228">`;
+  let s = `<div class="graf-fach"><svg class="fach-svg" viewBox="0 0 400 184">
+    <defs>
+      <linearGradient id="fg-h" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#c0703f"/><stop offset="100%" stop-color="#e8bd74"/></linearGradient>
+      <linearGradient id="fg-f" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7c442c"/><stop offset="100%" stop-color="#c98050"/></linearGradient>
+    </defs>`;
   k.forEach((c, i) => {
-    const v = R.fac[c], w = (v / mx) * 280, y = 12 + i * 40;
+    const v = R.fac[c], w = (v / mx) * 255, y = 8 + i * 31;
     s += `<g class="f-row" data-k="${c}">
-      <rect x="0" y="${y - 4}" width="420" height="34" fill="transparent"/>
-      <text x="72" y="${y + 16}" text-anchor="end">${FACH_INFO[c].nom}</text>
-      <rect x="82" y="${y}" width="280" height="22" rx="2" fill="rgba(243,236,226,.06)"/>
-      <rect class="hb" data-k="${c}" x="82" y="${y}" width="${w}" height="22" rx="2" fill="${c === 'H' ? '#d9a441' : '#c0703f'}" opacity="${c === 'H' ? 1 : 0.65 + v / 12}"/>
-      <text class="hv" data-k="${c}" x="${88 + w}" y="${y + 15}" style="fill:#f3ece2;font-weight:600">${f1(v)}</text>
+      <rect x="0" y="${y - 3}" width="400" height="28" fill="transparent"/>
+      <text x="68" y="${y + 13}" text-anchor="end" style="font-size:10px">${FACH_INFO[c].nom}</text>
+      <rect x="78" y="${y + 2}" width="255" height="14" rx="7" fill="rgba(243,236,226,.06)"/>
+      <rect class="hb" data-k="${c}" x="78" y="${y + 2}" width="${w}" height="14" rx="7" fill="${c === 'H' ? 'url(#fg-h)' : 'url(#fg-f)'}"/>
+      <text class="hv" data-k="${c}" x="342" y="${y + 13}" style="fill:#f3ece2;font-weight:600;font-size:10.5px">${f1(v)}</text>
     </g>`;
   });
-  s += `<text class="f-sub" x="82" y="220" style="font-size:10px;fill:rgba(243,236,226,.55)">kWh/m²·día · promedio anual (pasa el cursor)</text></svg></div>`;
+  s += `<text class="f-sub" x="78" y="176" style="font-size:9.5px;fill:rgba(243,236,226,.48)">kWh/m²·día · Promedio anual</text></svg></div>`;
   return s;
 }
 
@@ -499,14 +573,11 @@ export function montarFachadas(el, D, R) {
   const setPeriodo = (mesIdx) => {
     curData = mesIdx == null ? R.fac : D.facade[mesIdx];
     curLabel = mesIdx == null ? 'Promedio anual' : MES_FULL[mesIdx];
-    svg.querySelector('.f-sub').textContent = `kWh/m²·día · ${curLabel} (pasa el cursor)`;
+    svg.querySelector('.f-sub').textContent = `kWh/m²·día · ${curLabel}`;
     ['N', 'E', 'S', 'O', 'H'].forEach((c) => {
-      const v = curData[c], w = (v / mx) * 280;
-      const bar = svg.querySelector(`.hb[data-k="${c}"]`);
-      const val = svg.querySelector(`.hv[data-k="${c}"]`);
-      gsap.to(bar, { attr: { width: w }, duration: 0.75, ease: 'expo.out' });
-      gsap.to(val, { attr: { x: 88 + w }, duration: 0.75, ease: 'expo.out' });
-      val.textContent = f1(v);
+      const v = curData[c], w = (v / mx) * 255;
+      gsap.to(svg.querySelector(`.hb[data-k="${c}"]`), { attr: { width: w }, duration: 0.7, ease: 'expo.out' });
+      svg.querySelector(`.hv[data-k="${c}"]`).textContent = f1(v);
     });
   };
 
@@ -525,9 +596,7 @@ export function montarFachadas(el, D, R) {
         </div>
         <div class="gt-sub">${FACH_INFO[k].tip}</div>`);
     });
-    row.addEventListener('pointermove', (e) => {
-      if (tipEl?.classList.contains('on')) showTip(e, tipEl.innerHTML);
-    });
+    row.addEventListener('pointermove', (e) => { if (tipEl?.classList.contains('on')) showTip(e, tipEl.innerHTML); });
     row.addEventListener('pointerleave', () => {
       svg.classList.remove('con-foco');
       rows.forEach((r) => r.classList.remove('on'));
@@ -535,16 +604,16 @@ export function montarFachadas(el, D, R) {
     });
   });
 
-  gsap.from(svg.querySelectorAll('.hb'), { attr: { width: 0 }, duration: 1.1, stagger: 0.08, ease: 'expo.out', delay: 0.35 });
+  gsap.from(svg.querySelectorAll('.hb'), { attr: { width: 0 }, duration: 1, stagger: 0.08, ease: 'expo.out', delay: 0.3 });
   return { setPeriodo, destroy: () => hideTip() };
 }
 
-// ───────── 5. MAPA DE RUTAS INTERACTIVO
+// ───────── 5. MAPA TOPOGRÁFICO DE RUTAS (ACCESIBILIDAD)
 const RUTA_COLS = {
   'Bogotá (Calle 80 / Autopista Medellín)': '#d9b98f',
-  'Facatativá': '#c08a5b',
+  'Facatativá': '#c98658',
   'Villeta': '#9cb36f',
-  'Sasaima': '#9aa58e',
+  'Sasaima': '#8ea89b',
   'Albán (casco urbano)': '#7fb2cc'
 };
 
@@ -552,10 +621,13 @@ export function rutas(E) {
   const all = Object.values(E.rutas).filter((r) => r.km < 120).flatMap((r) => r.geo);
   const la = all.map((p) => p[0]), lo = all.map((p) => p[1]);
   const [a0, a1, o0, o1] = [Math.min(...la), Math.max(...la), Math.min(...lo), Math.max(...lo)];
-  const W = 560, H = 400, k = Math.min(W / (o1 - o0), H / (a1 - a0)) * 0.9;
-  const P = ([y, x]) => [20 + (x - o0) * k, H - 10 - (y - a0) * k];
+  const W = 560, H = 370, padX = 40, padY = 34;
+  const k = Math.min((W - padX * 2) / (o1 - o0), (H - padY * 2) / (a1 - a0));
+  const P = ([y, x]) => [padX + (x - o0) * k, H - padY - (y - a0) * k];
+  const dest = P(E.rutas['Villeta'].geo.at(-1));
 
-  let s = `<div class="g-bar">
+  let s = `<div class="g-card"><div class="g-bar">
+    <span class="g-head-t">Corredor regional · Gualivá</span>
     <div class="g-pills" data-rutas-btns>
       <button class="g-pill sm on" data-r="all">Todas</button>
       ${Object.entries(RUTA_COLS).map(([n, c]) => {
@@ -565,25 +637,54 @@ export function rutas(E) {
     </div>
   </div>`;
 
-  s += `<svg class="rutas-svg" viewBox="0 0 ${W + 40} ${H + 20}">`;
+  s += `<svg class="rutas-svg" viewBox="0 0 ${W} ${H}">
+    <defs>
+      <pattern id="map-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(217,185,143,.05)" stroke-width="1"/>
+      </pattern>
+      <radialGradient id="map-rad" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#d9b98f" stop-opacity=".1"/>
+        <stop offset="100%" stop-color="#120d0a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="${W}" height="${H}" rx="6" fill="url(#map-grid)"/>
+    <circle cx="${dest[0]}" cy="${dest[1]}" r="220" fill="url(#map-rad)"/>`;
+
+  // anillos de distancia radiales alrededor de Hacienda Namay
+  [65, 130, 195].forEach((rad) => {
+    s += `<circle cx="${dest[0]}" cy="${dest[1]}" r="${rad}" fill="none" stroke="rgba(217,185,143,.1)" stroke-dasharray="3 6"/>`;
+  });
+
+  // mini brújula en esquina superior izquierda
+  s += `<g transform="translate(34,34)" opacity=".55">
+    <circle r="14" fill="none" stroke="rgba(217,185,143,.35)" stroke-width="1"/>
+    <path d="M0 -10 L3 0 L0 -2 L-3 0 Z" fill="#d9b98f"/>
+    <text y="-17" text-anchor="middle" style="font-size:8.5px;fill:#d9b98f;font-weight:600">N</text>
+  </g>`;
+
   for (const [n, r] of Object.entries(E.rutas)) {
     if (!RUTA_COLS[n]) continue;
     const pts = r.geo.map((p) => P(p).map((v) => v.toFixed(1)).join(',')).join(' ');
     const o = P(r.geo[0]);
     const short = n.replace(' (Calle 80 / Autopista Medellín)', '').replace(' (casco urbano)', '');
+    const right = o[0] > W * 0.65;
+    const lx = right ? o[0] - 10 : o[0] + 10;
+    const anchor = right ? 'end' : 'start';
     s += `<g class="ruta-g" data-r="${n}">
       <polyline class="ruta-hit" points="${pts}"/>
-      <polyline class="ruta" points="${pts}" fill="none" stroke="${RUTA_COLS[n]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle class="ruta-dot" cx="${o[0]}" cy="${o[1]}" r="5" fill="${RUTA_COLS[n]}" stroke="#120d0a" stroke-width="1.5"/>
-      <text x="${o[0] + 10}" y="${o[1] + 4}" style="fill:#f3ece2;font-weight:500">${short}</text>
-      <circle class="ruta-mov" r="4" fill="#f3ece2" opacity="0"/>
+      <polyline class="ruta-glow" points="${pts}" stroke="${RUTA_COLS[n]}"/>
+      <polyline class="ruta" points="${pts}" stroke="${RUTA_COLS[n]}"/>
+      <circle cx="${o[0]}" cy="${o[1]}" r="5.5" fill="${RUTA_COLS[n]}" stroke="#140e0a" stroke-width="2"/>
+      <text x="${lx}" y="${o[1] + 4}" text-anchor="${anchor}" style="fill:#f3ece2;font-weight:600;font-size:11px;paint-order:stroke;stroke:#140e0a;stroke-width:4px;stroke-linejoin:round">${short}</text>
+      <circle class="ruta-mov" r="4.2" fill="#fff6e8" opacity="0"/>
     </g>`;
   }
-  const d = P(E.rutas['Villeta'].geo.at(-1));
-  s += `<circle cx="${d[0]}" cy="${d[1]}" r="12" fill="none" stroke="#f3d9a8" stroke-width="1.5" class="pulso"/>
-    <circle cx="${d[0]}" cy="${d[1]}" r="4.5" fill="#f3d9a8"/>
-    <text x="${d[0] - 12}" y="${d[1] - 14}" text-anchor="end" style="fill:#f3d9a8;font-weight:600">Hacienda Namay</text>`;
-  return s + '</svg>';
+
+  s += `<circle cx="${dest[0]}" cy="${dest[1]}" r="14" fill="none" stroke="#f3d9a8" stroke-width="1.5" class="pulso"/>
+    <circle cx="${dest[0]}" cy="${dest[1]}" r="5.5" fill="#f3d9a8" stroke="#140e0a" stroke-width="2"/>
+    <text x="${dest[0]}" y="${dest[1] - 16}" text-anchor="middle" style="fill:#f3d9a8;font-weight:700;font-size:11.5px;paint-order:stroke;stroke:#140e0a;stroke-width:4px">Hacienda Namay</text>
+  </svg></div>`;
+  return s;
 }
 
 export function montarRutas(el, E) {
@@ -634,29 +735,21 @@ export function montarRutas(el, E) {
   const tipFor = (n) => {
     const r = E.rutas[n];
     if (!r) return '';
-    const vel = (r.km / (r.min / 60));
+    const vel = r.km / (r.min / 60);
     const short = n.replace(' (Calle 80 / Autopista Medellín)', '').replace(' (casco urbano)', '');
     return `<div class="gt-t"><span>${short} → Namay</span></div>
       <div class="gt-grid">
         <span class="gt-k">Tiempo estimado</span><span class="gt-v">${r.min} min</span>
         <span class="gt-k">Distancia</span><span class="gt-v">${f1(r.km)} km</span>
-        <span class="gt-k">Vel. media ruta</span><span class="gt-v">${f0(vel)} km/h</span>
+        <span class="gt-k">Velocidad media</span><span class="gt-v">${f0(vel)} km/h</span>
       </div>`;
   };
 
   groups.forEach((g) => {
     const n = g.dataset.r;
-    g.addEventListener('pointerenter', (e) => {
-      activar(n, false);
-      showTip(e, tipFor(n));
-    });
-    g.addEventListener('pointermove', (e) => {
-      if (tipEl?.classList.contains('on')) showTip(e, tipEl.innerHTML);
-    });
-    g.addEventListener('pointerleave', () => {
-      activar(null, false);
-      hideTip();
-    });
+    g.addEventListener('pointerenter', (e) => { activar(n, false); showTip(e, tipFor(n)); });
+    g.addEventListener('pointermove', (e) => { if (tipEl?.classList.contains('on')) showTip(e, tipEl.innerHTML); });
+    g.addEventListener('pointerleave', () => { activar(null, false); hideTip(); });
     g.addEventListener('click', () => activar(n, true));
   });
 
@@ -675,7 +768,7 @@ export function montarRutas(el, E) {
 
   svg.querySelectorAll('.ruta').forEach((p, i) => {
     const L = p.getTotalLength();
-    gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.8, delay: 0.25 + i * 0.2, ease: 'power2.inOut', onComplete: () => (p.style.strokeDasharray = 'none') });
+    gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.6, delay: 0.2 + i * 0.18, ease: 'power2.inOut', onComplete: () => (p.style.strokeDasharray = 'none') });
   });
 
   return () => { stopDot(); hideTip(); };
