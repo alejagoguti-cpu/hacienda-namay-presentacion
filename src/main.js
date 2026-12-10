@@ -18,7 +18,7 @@ const json = (u) => fetch(u).then((r) => r.json());
     const et = [{ t: 'Habitaciones', sub: 'ala occidental', p: [-25, 9, -6] }, { t: 'Restaurante y cocina', sub: 'abanico oriental', p: [12, 9, 16] }, { t: 'Plaza central', sub: 'encuentro', p: [2.8, 2, -2.8] }, { t: 'Piscina', sub: 'y jacuzzi', p: [31, 3, 21] }];
     W.etHotel = et; W.ponerEtiquetas(et); W.modeloListo = true; aplicarModelo();
     W.U.uHueco.value = 62;
-    if (!location.search.includes('sinhotel')) W.cargarHotel('./modelo/hotel.glb').then(() => { aplicarModelo(); const plantar = () => location.search.includes('sinarb') ? 0 : (W.fotoLista ? montarArboles(W).catch((e) => console.warn('arboles', e)) : setTimeout(plantar, 1500)); setTimeout(plantar, 2500); }).catch((e) => console.warn('hotel', e));
+    if (!location.search.includes('sinhotel')) W.cargarHotel('./modelo/hotel.glb').then(() => { aplicarModelo(); const plantar = () => location.search.includes('sinarb') ? 0 : (W.fotoLista ? montarArboles(W).catch((e) => console.warn('arboles', e)) : setTimeout(plantar, 600)); setTimeout(plantar, 400); }).catch((e) => console.warn('hotel', e));
   }).catch((e) => console.warn('modelo', e));
   const B = guion(C);
   window.W = W; window.__B = B;
