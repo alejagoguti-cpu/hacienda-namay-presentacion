@@ -7,6 +7,7 @@ import gsap from 'gsap';
 const f1 = (n) => n.toLocaleString('es-CO', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 const f0 = (n) => Math.round(n).toLocaleString('es-CO');
 const foto = (f, t, cls = '') => `<figure data-lupa="./img/hoy/${f}.jpg" data-t="${t}" class="${cls}"><img src="./img/hoy/${f}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`;
+const render = (f, t, cls = '') => `<figure data-lupa="./img/renders/${f}.jpg" data-t="${t}" class="${cls}"><img src="./img/renders/${f}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`;
 const rev = (f) => `./img/revit/${f}.jpg`;
 const FOTOS_MAPS = 'Fotos de la ficha pública de Hacienda Namay en Google Maps (2025)';
 
@@ -326,6 +327,18 @@ export function guion(C) {
       <h2 data-a="words">La habitación, <em>capa por capa</em></h2>
       <p data-a="up">Un plano de corte sube desde el piso de barro: primero el suelo, luego el mobiliario, después los muros, la celosía y la luz.</p>
     </div>${ayuda3d}</div>` });
+  add(9, { t: 'Renders', fondo: 'denso', html: () => `
+    <div class="esc izq"><div class="col" style="max-width:380px">
+      <div class="k" data-a="up">09 · La propuesta — Renders</div>
+      <h2 data-a="words">Luz, <em>tierra</em> y atmósfera</h2>
+      <ul class="obs" data-a="stagger">
+        <li><b>De día:</b> ventanales abiertos a la ladera, cielo raso en esterilla y ventilador en fibra tejida.</li>
+        <li><b>De noche:</b> luminarias de ratán proyectando sombras cálidas sobre el muro terracota y la celosía.</li>
+        <li><b>Acceso y trabajo:</b> muro divisorio con ratán cannage, luminarias tubulares en madera y piso en baldosa de barro.</li>
+        <li class="mas">Haz clic en cualquier render para verlo en pantalla completa.</li>
+      </ul>
+      <div class="fuente">Renders de la propuesta interior · Hacienda Namay</div>
+    </div><div class="galeria g3" data-a="fotos">${render('render-habitacion-noche', 'Habitación de noche · luz cálida y celosía')}${render('render-habitacion-dia', 'Habitación de día · apertura al paisaje')}${render('render-escritorio', 'Acceso, escritorio y muro divisorio en terracota')}</div></div>` });
 
   // ───────── CIERRE
   add(10, { t: 'Cierre', fondo: 'mundo', cam: { az: 260, el: 24, d: 1500, giro: 2.5 }, capas: { marca: 1, modelo: 1 }, html: () => `
