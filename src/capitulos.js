@@ -1,5 +1,5 @@
 // Guion de la presentación: cada beat es un clic. Cifras solo de fuentes reales (citadas en cada lámina).
-import { heatmap, lluvia, rosa, zonas, fachadas, rutas, dispersion, MES } from './graficos.js';
+import { heatmap, lluvia, rosa, zonas, fachadas, rutas, dispersion, MES, montarHeatmap, montarLluvia, montarRosa, montarFachadas, montarRutas } from './graficos.js';
 import { MOODS } from './mood-datos.js';
 import { montarMood } from './mood.js';
 import gsap from 'gsap';
@@ -69,11 +69,11 @@ export function guion(C) {
       <h2 data-a="words">A hora y media de <em>Bogotá</em></h2>
       <p data-a="up">La finca queda dentro del radio de una escapada de fin de semana desde la capital, y a pocos minutos de los cascos urbanos del Gualivá.</p>
       <div class="cifras" style="--n:2" data-a="stagger">
-        ${[['Bogotá (Calle 80)', bog], ['Facatativá', ru['Facatativá']], ['Villeta', ru['Villeta']], ['Sasaima', ru['Sasaima']]].map(([n, r]) => `<div class="cifra"><b>${r.min}<small>min</small></b><span>${n} · ${f1(r.km)} km</span></div>`).join('')}
+        ${[['Bogotá (Calle 80)', 'Bogotá (Calle 80 / Autopista Medellín)', bog], ['Facatativá', 'Facatativá', ru['Facatativá']], ['Villeta', 'Villeta', ru['Villeta']], ['Sasaima', 'Sasaima', ru['Sasaima']]].map(([n, k, r]) => `<div class="cifra clic" data-r="${k}"><b>${r.min}<small>min</small></b><span>${n} · ${f1(r.km)} km</span></div>`).join('')}
       </div>
       <div class="fuente">Rutas calculadas con OSRM sobre OpenStreetMap; tiempos sin tráfico</div>
     </div><div class="graf" data-a="fade">${rutas(E)}</div></div>`,
-    enter: (el) => el.querySelectorAll('.ruta').forEach((p, i) => { const L = p.getTotalLength(); gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 2.2, delay: 0.3 + i * 0.25, ease: 'power2.inOut' }); }) });
+    enter: (el, C) => montarRutas(el, C.E) });
   add(1, { t: 'El lote', fondo: 'mundo', cam: { az: 120, el: 30, d: 520, giro: 3 }, capas: { marca: 1, modelo: 1 }, html: () => `
     <div class="esc izq"><div class="col">
       <div class="k" data-a="up">01 · Estado actual — El terreno</div>
@@ -86,7 +86,7 @@ export function guion(C) {
   add(1, { t: 'El conjunto', fondo: 'libre', cam: { az: 345, el: 36, d: 150, tx: -22, tz: 14, giro: 0 }, foco: 130, capas: { modelo: 1 }, etiquetas: 1, html: () => `
     <div class="esc izq"><div class="col vidrio" style="max-width:380px;padding:28px">
       <div class="k" data-a="up">01 · Estado actual — El conjunto en su paisaje</div>
-      <h2 data-a="words" style="font-size:50px">Un anillo abierto a las <em>montañas</em></h2>
+      <h2 data-a="words" style="font-size:clamp(24px,2.7vw,36px)">Un anillo abierto a las <em>montañas</em></h2>
       <p data-a="up">El hotel se organiza en abanico alrededor de una plaza circular: habitaciones hacia la ladera, restaurante y cocina en el abanico oriental y la piscina en el extremo. Arrastra para recorrerlo.</p>
       <div class="fuente">Modelo Revit del proyecto sobre la fotogrametría real del sitio (ubicación aproximada)</div>
     </div></div>` });
@@ -170,7 +170,7 @@ export function guion(C) {
       <p data-a="up">Para el diseño: guardar calor del día para la noche, sin sobrecalentar la tarde.</p>
       <div class="fuente">Open-Meteo ERA5, promedio horario por mes 2023–2025</div>
     </div><div class="graf" data-a="fade">${heatmap(D)}</div></div>`,
-    enter: (el) => gsap.from(el.querySelectorAll('.hm'), { opacity: 0, scale: 0.2, transformOrigin: 'center', duration: 0.5, stagger: { each: 0.0025, from: 'start' }, ease: 'power2.out' }) });
+    enter: (el, C) => montarHeatmap(el, C.D) });
   add(2, { t: 'Lluvia y humedad', fondo: 'denso', html: () => `
     <div class="esc izq"><div class="col" style="max-width:380px">
       <div class="k" data-a="up">02 · Clima — Agua</div>
@@ -179,22 +179,23 @@ export function guion(C) {
       <p data-a="up">Para el diseño: acabados que respiren y se limpien fácil, ventilación cruzada y protección de la madera exterior.</p>
       <div class="fuente">Open-Meteo ERA5 2023–2025</div>
     </div><div class="graf" data-a="fade">${lluvia(D, R)}</div></div>`,
-    enter: (el) => { gsap.from(el.querySelectorAll('.barra'), { scaleY: 0, transformOrigin: 'bottom', duration: 1, stagger: 0.06, ease: 'expo.out' }); const l = el.querySelector('.linea-hr'); if (l) { const L = l.getTotalLength(); gsap.fromTo(l, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.8, delay: 0.6 }); } } });
+    enter: (el, C) => montarLluvia(el, C.D, C.R) });
   add(2, { t: 'Sol', fondo: 'libre', cam: { az: 200, el: 26, d: 520 }, capas: { marca: 1, modelo: 1, solar: 1 }, html: () => `
     <div class="esc izq"><div class="col vidrio" style="max-width:400px;padding:28px">
       <div class="k" data-a="up">02 · Clima — Trayectoria solar real</div>
-      <h2 data-a="words" style="font-size:46px">El sol pasa casi <em>por encima</em></h2>
+      <h2 data-a="words" style="font-size:clamp(22px,2.4vw,32px)">El sol pasa casi <em>por encima</em></h2>
       <p data-a="up">A 4,9° de latitud el sol recorre el cielo muy alto todo el año: la <b>cubierta</b> recibe ${f1(R.fac.H)} kWh/m²·día, más que cualquier fachada. Mueve el día y la hora:</p>
-      <div class="control" data-a="up"><div class="dias"><button data-d="172">21 jun</button><button data-d="80" class="on">Equinoccio</button><button data-d="355">21 dic</button></div>
+      <div class="control" data-a="up"><div class="dias"><button data-d="172" data-mes="5">21 jun</button><button data-d="80" data-mes="2" class="on">Equinoccio</button><button data-d="355" data-mes="11">21 dic</button></div>
         <label>Hora <output>10:00</output><input type="range" min="6" max="18" step="0.25" value="10"></label><div class="nota" data-sol></div></div>
       <div data-a="fade" style="margin-top:12px">${fachadas(R)}</div>
       <div class="fuente">Cálculo astronómico en el sitio · radiación ERA5 por orientación</div>
     </div></div>`,
     enter: (el, C) => { let doy = 80; const inp = el.querySelector('input'), out = el.querySelector('output'), nota = el.querySelector('[data-sol]');
+      const fach = montarFachadas(el, C.D, C.R);
       const up = () => { const h = +inp.value, s = C.W.solHora(doy, h); out.textContent = `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`; nota.textContent = s.alt > 0 ? `Altura solar ${f0(s.alt * 57.3)}° · azimut ${f0(s.az * 57.3)}°` : 'Sol bajo el horizonte'; };
-      inp.oninput = up; el.querySelectorAll('.dias button').forEach((b) => b.onclick = () => { doy = +b.dataset.d; el.querySelectorAll('.dias button').forEach((x) => x.classList.toggle('on', x === b)); up(); }); up();
-      gsap.from(el.querySelectorAll('.hb'), { attr: { width: 0 }, duration: 1.2, stagger: 0.1, ease: 'expo.out', delay: 0.4 });
-      C.W.arcos.forEach((a, i) => { a.ln.geometry.setDrawRange(0, 0); gsap.to({ n: 0 }, { n: a.n, duration: 2.2, delay: 0.3 + i * 0.3, ease: 'power2.inOut', onUpdate() { a.ln.geometry.setDrawRange(0, Math.round(this.targets()[0].n)); } }); }); } });
+      inp.oninput = up; el.querySelectorAll('.dias button').forEach((b) => b.onclick = () => { doy = +b.dataset.d; el.querySelectorAll('.dias button').forEach((x) => x.classList.toggle('on', x === b)); up(); fach.setPeriodo(+b.dataset.mes); }); up();
+      C.W.arcos.forEach((a, i) => { a.ln.geometry.setDrawRange(0, 0); gsap.to({ n: 0 }, { n: a.n, duration: 2.2, delay: 0.3 + i * 0.3, ease: 'power2.inOut', onUpdate() { a.ln.geometry.setDrawRange(0, Math.round(this.targets()[0].n)); } }); });
+      return () => fach.destroy(); } });
   add(2, { t: 'Viento', fondo: 'denso', html: () => `
     <div class="esc izq"><div class="col" style="max-width:400px">
       <div class="k" data-a="up">02 · Clima — Viento</div>
@@ -203,8 +204,8 @@ export function guion(C) {
       <p data-a="up">Para el diseño: la ventilación cruzada debe abrirse a las direcciones dominantes; no hay que protegerse de vientos fuertes.</p>
       <div class="leyenda" data-a="up"><span><i style="background:#d9b98f"></i>&lt; 5 km/h</span><span><i style="background:#c08a5b"></i>5–10</span><span><i style="background:#9a5a3a"></i>10–15</span><span><i style="background:#5a2f20"></i>&gt; 15</span></div>
       <div class="fuente">Open-Meteo ERA5, viento a 10 m, 2023–2025</div>
-    </div><div class="graf" data-a="fade" style="width:40vw">${rosa(D)}</div></div>`,
-    enter: (el) => gsap.from(el.querySelectorAll('.petalo'), { scale: 0, transformOrigin: '200px 200px', duration: 1, stagger: 0.012, ease: 'back.out(1.4)' }) });
+    </div><div class="graf" data-a="fade" style="width:44vw">${rosa(D)}</div></div>`,
+    enter: (el, C) => montarRosa(el, C.D) });
   // ───────── 03 USUARIOS
   add(3, { t: 'Lo que dicen', fondo: 'denso', html: () => `
     <div class="esc izq"><div class="col" style="max-width:400px">
@@ -259,7 +260,7 @@ export function guion(C) {
   add(6, { t: 'Concepto', fondo: 'denso', interior: { modelo: 'hab05', cam: CAM.aerea, corte: 2.3, corteDesde: 0.1, giro: 4 }, html: () => `
     <div class="esc izq"><div class="col" style="max-width:420px">
       <div class="k" data-a="up">06 · Concepto</div>
-      <h1 data-a="words" style="font-size:clamp(60px,8vw,128px)">Tierra <em>tejida</em></h1>
+      <h1 data-a="words" style="font-size:clamp(40px,5.4vw,84px)">Tierra <em>tejida</em></h1>
       <div class="linea" data-a="line" style="margin:22px 0;width:160px"></div>
       <p class="lead" data-a="up">Una casa de campo que se siente hecha a mano: la <b>tierra</b> en muros y pisos, la <b>fibra</b> en la luz y el mobiliario, y el <b>verde</b> que entra desde la ladera.</p>
       <div class="fuente">Habitación tipo 05 · modelo Revit en 3D con sus materiales</div>
@@ -330,7 +331,7 @@ export function guion(C) {
   add(10, { t: 'Cierre', fondo: 'mundo', cam: { az: 260, el: 24, d: 1500, giro: 2.5 }, capas: { marca: 1, modelo: 1 }, html: () => `
     <div class="esc centro"><div class="col ancha">
       <img src="./img/logo.jpg" alt="Hacienda Namay" data-a="up" style="width:120px;height:120px;border-radius:50%;margin:0 auto 24px;box-shadow:0 0 0 1px rgba(217,185,143,.4)">
-      <h1 data-a="words" style="font-size:clamp(56px,8vw,120px)">Gracias</h1>
+      <h1 data-a="words" style="font-size:clamp(42px,5.8vw,92px)">Gracias</h1>
       <p class="lead" data-a="up">Hacienda Namay · Finca de descanso · Albán, Cundinamarca</p>
     </div></div>` });
   // las láminas interiores se vuelven vuelos dentro del hotel real: corte de cubierta, foco y etiquetas
