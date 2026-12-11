@@ -53,9 +53,11 @@ export async function montarArboles(W) {
   const rnd = (a) => { const x = Math.sin(a * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
   const suelo = (x, z) => {
     const d = Math.hypot(x - cx, z - cz);
-    const kc = 1 - THREE.MathUtils.smoothstep(d, R * 0.62, R);
+    if (d <= 52) return -0.14;
     const h = W.alturaEn(x, z);
-    return h == null ? -0.25 : THREE.MathUtils.lerp(h, -0.25, kc);
+    if (h == null || Math.abs(h) > 35) return -0.14;
+    const k = THREE.MathUtils.smoothstep(d, 52, 60);
+    return THREE.MathUtils.lerp(-0.14, h, k);
   };
 
   // proteger huella del hotel, plaza circular central y espejo de agua de piscina

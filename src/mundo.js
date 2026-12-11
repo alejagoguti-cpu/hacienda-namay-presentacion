@@ -61,16 +61,14 @@ export function crearMundo(canvas) {
       if (!m.isMeshBasicMaterial) { m.emissiveMap = m.map; m.emissive.setScalar(1); m.color.setScalar(0); m.roughness = 1; m.metalness = 0; }
       m.onBeforeCompile = (sh) => {
         Object.assign(sh.uniforms, W.U);
-        sh.vertexShader = 'varying vec3 vWP; varying float vClaro; uniform float uHueco; uniform vec2 uHC;\n' + sh.vertexShader.replace('#include <project_vertex>', `vec4 wpos = modelMatrix * vec4(transformed, 1.0);
-          float kc = uHueco > 0.0 ? 1.0 - smoothstep(uHueco * 0.62, uHueco, distance(wpos.xz, uHC)) : 0.0;
-          wpos.y = mix(wpos.y, -0.25, kc); vClaro = kc; vWP = wpos.xyz;
+        sh.vertexShader = 'varying vec3 vWP; uniform float uHueco; uniform vec2 uHC;\n' + sh.vertexShader.replace('#include <project_vertex>', `vec4 wpos = modelMatrix * vec4(transformed, 1.0);
+          vWP = wpos.xyz;
           vec4 mvPosition = viewMatrix * wpos; gl_Position = projectionMatrix * mvPosition;`);
-        sh.fragmentShader = 'varying vec3 vWP; varying float vClaro; uniform float uLuz, uSat, uFoco, uGris, uHueco; uniform vec2 uHC;\nfloat hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat vnz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hh(i),hh(i+vec2(1.0,0.0)),f.x),mix(hh(i+vec2(0.0,1.0)),hh(i+1.0),f.x),f.y);}\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
-          if (vClaro > 0.0) { vec2 q = vWP.xz;
-            float n = vnz(q * 0.09) * 0.45 + vnz(q * 0.45) * 0.32 + vnz(q * 2.4) * 0.23;
-            float sombra = smoothstep(0.35, 0.85, vnz(q * 0.06 + 4.2));
-            vec3 pasto = mix(vec3(0.10, 0.17, 0.06), vec3(0.24, 0.31, 0.12), n) * mix(0.76, 1.04, sombra) * (0.92 + 0.08 * vnz(q * 8.5));
-            outgoingLight = mix(outgoingLight, pasto, smoothstep(0.22, 0.88, vClaro) * 0.94); }
+        sh.fragmentShader = 'varying vec3 vWP; uniform float uLuz, uSat, uFoco, uGris, uHueco; uniform vec2 uHC;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
+          if (uHueco > 0.0) {
+            float dH = distance(vWP.xz, uHC);
+            if (dH < uHueco * 0.86) discard;
+          }
           vec3 c = outgoingLight;
           float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
           c = max(mix(vec3(l), c, uSat * 1.08), 0.0);
@@ -83,7 +81,7 @@ export function crearMundo(canvas) {
           outgoingLight = c;
           #include <opaque_fragment>`);
       };
-      m.customProgramCacheKey = () => 'namayFoto2'; m.needsUpdate = true;
+      m.customProgramCacheKey = () => 'namayFoto3'; m.needsUpdate = true;
     });
   });
   tiles.addEventListener('load-error', () => { W.errores = (W.errores || 0) + 1; });
@@ -101,8 +99,8 @@ export function crearMundo(canvas) {
   }
 
   // ---------- luces (para las capas propias)
-  scene.add(new THREE.HemisphereLight('#fff6e8', '#4a3a2e', 1.4));
-  const sol = new THREE.DirectionalLight('#ffe7c4', 2.2); sol.position.set(300, 500, -200); scene.add(sol);
+  scene.add(new THREE.HemisphereLight('#fff8ee', '#3d472e', 1.5));
+  const sol = new THREE.DirectionalLight('#ffecd0', 2.4); sol.position.set(300, 500, -200); scene.add(sol);
 
   // ---------- capa: marcador del sitio (anillo + haz, nada de bolas)
   const marca = new THREE.Group();
@@ -192,6 +190,33 @@ export function crearMundo(canvas) {
     agua.rotation.x = -Math.PI / 2; agua.position.y = 0.17; pis.add(agua);
     const jac = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), agua.material); jac.rotation.x = -Math.PI / 2; jac.position.set(9, 0.17, 2.2); pis.add(jac);
     // la piscina sí está en el modelo de Revit: no se duplica
+    // terreno arquitectónico sólido bajo el lote (reemplaza el recorte de fotogrametría: 0 saltos, 0 picos LOD, sombras reales)
+    const cvG = document.createElement('canvas'); cvG.width = cvG.height = 512; const gx = cvG.getContext('2d');
+    gx.fillStyle = '#47592f'; gx.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 32000; i++) { const v = Math.random(); gx.fillStyle = `rgba(${52 + v * 46},${72 + v * 44},${32 + v * 26},${0.16 + Math.random() * 0.22})`; gx.fillRect(Math.random() * 512, Math.random() * 512, 1.5 + Math.random() * 2.5, 1.5 + Math.random() * 4); }
+    for (let i = 0; i < 70; i++) { gx.fillStyle = `rgba(${Math.random() < 0.55 ? '32,46,18' : '98,112,52'},0.14)`; gx.beginPath(); gx.arc(Math.random() * 512, Math.random() * 512, 18 + Math.random() * 58, 0, 7); gx.fill(); }
+    const txG = new THREE.CanvasTexture(cvG); txG.wrapS = txG.wrapT = THREE.RepeatWrapping; txG.repeat.set(10, 10); txG.colorSpace = THREE.SRGBColorSpace; txG.anisotropy = 8;
+    const radSeg = 96, ringSeg = 14, rMax = 66, rFlat = 52;
+    const tPos = [], tUv = [], tIdx = [];
+    for (let j = 0; j <= ringSeg; j++) {
+      const rr = (j / ringSeg) * rMax;
+      const y = rr <= rFlat ? -0.14 : -0.14 - Math.pow((rr - rFlat) / (rMax - rFlat), 1.6) * 5.5;
+      for (let i = 0; i <= radSeg; i++) {
+        const a = (i / radSeg) * Math.PI * 2;
+        const x = Math.cos(a) * rr, z = Math.sin(a) * rr;
+        tPos.push(x, y, z); tUv.push(x / 18, z / 18);
+      }
+    }
+    for (let j = 0; j < ringSeg; j++) for (let i = 0; i < radSeg; i++) {
+      const a = j * (radSeg + 1) + i, b = a + radSeg + 1;
+      tIdx.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+    const geoTer = new THREE.BufferGeometry();
+    geoTer.setAttribute('position', new THREE.Float32BufferAttribute(tPos, 3));
+    geoTer.setAttribute('uv', new THREE.Float32BufferAttribute(tUv, 2));
+    geoTer.setIndex(tIdx); geoTer.computeVertexNormals();
+    const terreno = new THREE.Mesh(geoTer, new THREE.MeshStandardMaterial({ map: txG, roughness: 0.96, metalness: 0, clippingPlanes: [corte] }));
+    terreno.position.set(2.8, 0, -2.8); terreno.receiveShadow = true; g.add(terreno);
     // plaza circular central (adoquín claro)
     const plaza = new THREE.Mesh(new THREE.CircleGeometry(15.5, 64), new THREE.MeshStandardMaterial({ color: '#b9ad9a', roughness: 0.95, clippingPlanes: [corte] })); plaza.rotation.x = -Math.PI / 2; plaza.position.set(2.8, 0.05, -2.8); plaza.receiveShadow = true; g.add(plaza);
     const fuente = new THREE.Mesh(new THREE.RingGeometry(2.6, 4.2, 48), new THREE.MeshStandardMaterial({ color: '#e8e1d4', roughness: 0.6, clippingPlanes: [corte] })); fuente.rotation.x = -Math.PI / 2; fuente.position.set(2.8, 0.12, -2.8); g.add(fuente);
@@ -244,7 +269,7 @@ export function crearMundo(canvas) {
   // sol con sombras para el modelo
   sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); const sc = sol.shadow.camera; sc.left = sc.bottom = -140; sc.right = sc.top = 140; sc.near = 10; sc.far = 1500; sol.shadow.bias = -0.0005;
   r.shadowMap.enabled = !MOVIL; r.shadowMap.type = THREE.PCFSoftShadowMap;
-  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.06;
 
   // ---------- cámara: pos/objetivo con interpolación esférica suave
   const Pc = new THREE.Vector3(0, 9000, 14000), Tc = new THREE.Vector3();
@@ -274,7 +299,7 @@ export function crearMundo(canvas) {
     cam.lookAt(Tc); cam.near = Math.max(0.5, e.d / 2000); cam.far = Math.max(60000, e.d * 30); cam.updateProjectionMatrix();
     cam.updateMatrixWorld();
     tiles.setResolutionFromRenderer(cam, r); tiles.update();
-    tCal += dt; if (calib < 3 && !W.claro && tCal > [2.5, 7, 15][calib]) { if (calibrar()) { calib++; W.fotoLista = true; W.calibN = calib; } tCal = 0; }
+    tCal += dt; if (calib < 1 && !W.claro && tCal > 1.8) { if (calibrar()) { calib = 1; W.fotoLista = true; W.calibN = calib; } tCal = 0; }
     W.marcaAnim(t); W.actualizarEtiquetas();
     if (W.resaltados.length) { const p = 0.5 + 0.5 * Math.sin(t * 2.6); W.resaltados.forEach((m) => (m.emissiveIntensity = 0.1 + p * 0.25)); }
     if (W.vientoArboles) W.vientoArboles.value = t;
