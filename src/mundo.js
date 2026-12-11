@@ -65,10 +65,6 @@ export function crearMundo(canvas) {
           vWP = wpos.xyz;
           vec4 mvPosition = viewMatrix * wpos; gl_Position = projectionMatrix * mvPosition;`);
         sh.fragmentShader = 'varying vec3 vWP; uniform float uLuz, uSat, uFoco, uGris, uHueco; uniform vec2 uHC;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
-          if (uHueco > 0.0) {
-            float dH = distance(vWP.xz, uHC);
-            if (dH < uHueco * 0.86) discard;
-          }
           vec3 c = outgoingLight;
           float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
           c = max(mix(vec3(l), c, uSat * 1.08), 0.0);
@@ -81,7 +77,7 @@ export function crearMundo(canvas) {
           outgoingLight = c;
           #include <opaque_fragment>`);
       };
-      m.customProgramCacheKey = () => 'namayFoto3'; m.needsUpdate = true;
+      m.customProgramCacheKey = () => 'namayFoto4'; m.needsUpdate = true;
     });
   });
   tiles.addEventListener('load-error', () => { W.errores = (W.errores || 0) + 1; });
@@ -95,7 +91,7 @@ export function crearMundo(canvas) {
     const h = [];
     for (let i = 0; i < 25; i++) { const a = (i / 25) * Math.PI * 2, rr = 20 + (i % 5) * 18; const y = W.alturaEn(Math.cos(a) * rr, Math.sin(a) * rr); if (y != null) h.push(y); }
     if (h.length < 8) return false; h.sort((a, b) => a - b); const aj = h[Math.floor(h.length * 0.3)];
-    if (Math.abs(aj) > 600) return false; dy -= aj; aplicar(); return true;
+    if (Math.abs(aj) > 600) return false; dy -= (aj + 0.45); aplicar(); return true;
   }
 
   // ---------- luces (para las capas propias)
@@ -190,33 +186,22 @@ export function crearMundo(canvas) {
     agua.rotation.x = -Math.PI / 2; agua.position.y = 0.17; pis.add(agua);
     const jac = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), agua.material); jac.rotation.x = -Math.PI / 2; jac.position.set(9, 0.17, 2.2); pis.add(jac);
     // la piscina sí está en el modelo de Revit: no se duplica
-    // terreno arquitectónico sólido bajo el lote (reemplaza el recorte de fotogrametría: 0 saltos, 0 picos LOD, sombras reales)
+    // terreno arquitectónico sólido con borde difuminado suave (sin huecos ni saltos, recibe sombras reales)
     const cvG = document.createElement('canvas'); cvG.width = cvG.height = 512; const gx = cvG.getContext('2d');
-    gx.fillStyle = '#47592f'; gx.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 32000; i++) { const v = Math.random(); gx.fillStyle = `rgba(${52 + v * 46},${72 + v * 44},${32 + v * 26},${0.16 + Math.random() * 0.22})`; gx.fillRect(Math.random() * 512, Math.random() * 512, 1.5 + Math.random() * 2.5, 1.5 + Math.random() * 4); }
-    for (let i = 0; i < 70; i++) { gx.fillStyle = `rgba(${Math.random() < 0.55 ? '32,46,18' : '98,112,52'},0.14)`; gx.beginPath(); gx.arc(Math.random() * 512, Math.random() * 512, 18 + Math.random() * 58, 0, 7); gx.fill(); }
-    const txG = new THREE.CanvasTexture(cvG); txG.wrapS = txG.wrapT = THREE.RepeatWrapping; txG.repeat.set(10, 10); txG.colorSpace = THREE.SRGBColorSpace; txG.anisotropy = 8;
-    const radSeg = 96, ringSeg = 14, rMax = 66, rFlat = 52;
-    const tPos = [], tUv = [], tIdx = [];
-    for (let j = 0; j <= ringSeg; j++) {
-      const rr = (j / ringSeg) * rMax;
-      const y = rr <= rFlat ? -0.14 : -0.14 - Math.pow((rr - rFlat) / (rMax - rFlat), 1.6) * 5.5;
-      for (let i = 0; i <= radSeg; i++) {
-        const a = (i / radSeg) * Math.PI * 2;
-        const x = Math.cos(a) * rr, z = Math.sin(a) * rr;
-        tPos.push(x, y, z); tUv.push(x / 18, z / 18);
-      }
-    }
-    for (let j = 0; j < ringSeg; j++) for (let i = 0; i < radSeg; i++) {
-      const a = j * (radSeg + 1) + i, b = a + radSeg + 1;
-      tIdx.push(a, b, a + 1, a + 1, b, b + 1);
-    }
-    const geoTer = new THREE.BufferGeometry();
-    geoTer.setAttribute('position', new THREE.Float32BufferAttribute(tPos, 3));
-    geoTer.setAttribute('uv', new THREE.Float32BufferAttribute(tUv, 2));
-    geoTer.setIndex(tIdx); geoTer.computeVertexNormals();
-    const terreno = new THREE.Mesh(geoTer, new THREE.MeshStandardMaterial({ map: txG, roughness: 0.96, metalness: 0, clippingPlanes: [corte] }));
-    terreno.position.set(2.8, 0, -2.8); terreno.receiveShadow = true; g.add(terreno);
+    gx.fillStyle = '#3b4d26'; gx.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 32000; i++) { const v = Math.random(); gx.fillStyle = `rgba(${42 + v * 42},${62 + v * 40},${26 + v * 22},${0.16 + Math.random() * 0.22})`; gx.fillRect(Math.random() * 512, Math.random() * 512, 1.5 + Math.random() * 2.5, 1.5 + Math.random() * 4); }
+    for (let i = 0; i < 70; i++) { gx.fillStyle = `rgba(${Math.random() < 0.55 ? '26,38,14' : '84,98,44'},0.14)`; gx.beginPath(); gx.arc(Math.random() * 512, Math.random() * 512, 18 + Math.random() * 58, 0, 7); gx.fill(); }
+    const txG = new THREE.CanvasTexture(cvG); txG.wrapS = txG.wrapT = THREE.RepeatWrapping; txG.repeat.set(9, 9); txG.colorSpace = THREE.SRGBColorSpace; txG.anisotropy = 8;
+    const cvA = document.createElement('canvas'); cvA.width = cvA.height = 256; const ax = cvA.getContext('2d');
+    const gr = ax.createRadialGradient(128, 128, 86, 128, 128, 126);
+    gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.65, '#ffffff'); gr.addColorStop(1, '#000000');
+    ax.fillStyle = gr; ax.fillRect(0, 0, 256, 256);
+    const txA = new THREE.CanvasTexture(cvA);
+    const terreno = new THREE.Mesh(
+      new THREE.CircleGeometry(56, 96),
+      new THREE.MeshStandardMaterial({ map: txG, alphaMap: txA, transparent: true, roughness: 0.96, metalness: 0, depthWrite: false, clippingPlanes: [corte] })
+    );
+    terreno.rotation.x = -Math.PI / 2; terreno.position.set(2.8, -0.14, -2.8); terreno.receiveShadow = true; g.add(terreno);
     // plaza circular central (adoquín claro)
     const plaza = new THREE.Mesh(new THREE.CircleGeometry(15.5, 64), new THREE.MeshStandardMaterial({ color: '#b9ad9a', roughness: 0.95, clippingPlanes: [corte] })); plaza.rotation.x = -Math.PI / 2; plaza.position.set(2.8, 0.05, -2.8); plaza.receiveShadow = true; g.add(plaza);
     const fuente = new THREE.Mesh(new THREE.RingGeometry(2.6, 4.2, 48), new THREE.MeshStandardMaterial({ color: '#e8e1d4', roughness: 0.6, clippingPlanes: [corte] })); fuente.rotation.x = -Math.PI / 2; fuente.position.set(2.8, 0.12, -2.8); g.add(fuente);
@@ -299,7 +284,7 @@ export function crearMundo(canvas) {
     cam.lookAt(Tc); cam.near = Math.max(0.5, e.d / 2000); cam.far = Math.max(60000, e.d * 30); cam.updateProjectionMatrix();
     cam.updateMatrixWorld();
     tiles.setResolutionFromRenderer(cam, r); tiles.update();
-    tCal += dt; if (calib < 1 && !W.claro && tCal > 1.8) { if (calibrar()) { calib = 1; W.fotoLista = true; W.calibN = calib; } tCal = 0; }
+    if (calib < 1 && !W.claro && e.d < 650) { tCal += dt; if (tCal > 1.4) { if (calibrar()) { calib = 1; W.fotoLista = true; W.calibN = calib; } tCal = 0; } }
     W.marcaAnim(t); W.actualizarEtiquetas();
     if (W.resaltados.length) { const p = 0.5 + 0.5 * Math.sin(t * 2.6); W.resaltados.forEach((m) => (m.emissiveIntensity = 0.1 + p * 0.25)); }
     if (W.vientoArboles) W.vientoArboles.value = t;
