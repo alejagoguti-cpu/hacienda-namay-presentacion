@@ -1,0 +1,10 @@
+CREATE TABLE bookings (
+ token TEXT PRIMARY KEY,
+ room INTEGER NOT NULL CHECK(room BETWEEN 1 AND 6),
+ arrival TEXT NOT NULL,
+ departure TEXT NOT NULL CHECK(departure>arrival),
+ guests INTEGER NOT NULL,
+ holder TEXT NOT NULL,
+ email TEXT NOT NULL,
+ created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
