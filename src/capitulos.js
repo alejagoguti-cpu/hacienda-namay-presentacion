@@ -53,17 +53,6 @@ export function guion(C) {
     </div></div>` });
 
   // ───────── 01 ESTADO ACTUAL
-  add(1, { t: 'Localización', fondo: 'mundo', cam: { az: 200, el: 58, d: 26000 }, capas: { marca: 1, modelo: 1 }, html: () => `
-    <div class="esc izq"><div class="col">
-      <div class="k" data-a="up">01 · Estado actual — Localización</div>
-      <h2 data-a="words">En la ladera del <em>Gualivá</em></h2>
-      <p class="lead" data-a="up">Vereda ${D.place.vereda}, municipio de ${D.place.municipio}, provincia del Gualivá, ${D.place.depto}. Un valle de montaña de clima medio entre la sabana de Bogotá y el Magdalena.</p>
-      <div class="cifras" style="--n:2" data-a="stagger">
-        <div class="cifra"><b>${f0(D.elevation)}<small>m</small></b><span>Altitud sobre el nivel del mar</span></div>
-        <div class="cifra"><b>${f1(D.pressure_kPa)}<small>kPa</small></b><span>Presión atmosférica media</span></div>
-      </div>
-      <div class="fuente">Open-Meteo (elevación) · Nominatim/OpenStreetMap · fotogrametría Google 3D Tiles</div>
-    </div></div>` });
   add(1, { t: 'Accesibilidad', fondo: 'medio', cam: { az: 230, el: 62, d: 70000 }, capas: { marca: 1, modelo: 1 }, html: () => `
     <div class="esc izq"><div class="col">
       <div class="k" data-a="up">01 · Estado actual — Cómo se llega</div>
