@@ -1,37 +1,37 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hacienda Namay · Presentación introductoria</title>
-<meta name="description" content="Hacienda Namay, finca de descanso en Albán (Cundinamarca): estado actual, análisis climático, usuarios, concepto, criterios de diseño y moodboard de la remodelación.">
-<link rel="icon" href="./img/logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Michroma&display=swap" rel="stylesheet">
-<link href="https://fonts.cdnfonts.com/css/bankgothic-md-bt" rel="stylesheet">
-<link href="https://fonts.cdnfonts.com/css/bankgothic-lt-bt" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-Bgs4fCM5.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BnLoFQ-S.css">
-</head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hacienda Namay · Tierra tejida</title>
+<link rel="stylesheet" href="./pitch.css"></head>
 <body>
-<canvas id="c"></canvas>
-<div id="velo"></div>
-<div id="capa"></div>
-
-<header id="top">
-  <a class="marca" href="#0" data-ir="0"><img src="./img/logo.jpg" alt=""><span>Hacienda Namay</span></a>
-  <div class="donde"><b id="capNum">00</b><span id="capNom">Portada</span><i id="beatN">1 / 1</i></div>
+<header id="inicio">
+<div id="back"><img src="./img/renders/render-habitacion-noche.jpg" alt="Habitación propuesta al anochecer"></div>
+<nav><a href="#inicio">Hacienda Namay</a><a href="#materia">Moodboard</a><a href="./estudio.html">Estudio 3D ↗</a><a href="#estancia">Elegir habitación</a></nav>
+<div class="intro"><small>Albán &nbsp; / &nbsp; Cundinamarca, Colombia</small>
+<h1>Tierra <i>tejida</i></h1><p id="caption">Cae la tarde. La luz atraviesa el ratán y dibuja sombras sobre el barro.</p>
+<a class="cta" href="#cambio">Descubrir el interior　↓</a></div>
+<div class="switch" id="light"><button aria-pressed="true">Noche</button><button>Día</button><button>Detalle</button></div>
 </header>
-
-<nav id="barra" aria-label="Capítulos"></nav>
-<div id="ayuda"><span><kbd>←</kbd><kbd>→</kbd> avanzar</span><span><kbd>M</kbd> índice</span><span>arrastra el paisaje para mirar</span></div>
-<button id="sig" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-<button id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-<div id="atrib"></div>
-<div id="indice" hidden><div class="in"><h2>Índice</h2><ol id="lista"></ol><button class="cerrar" data-cerrar>Cerrar</button></div></div>
-<div id="lupa" hidden><img alt=""><p></p><button class="cerrar" data-cerrar>Cerrar</button></div>
-
-<div id="carga"><img src="./img/logo.jpg" alt=""><div class="b"><i></i></div><span>Cargando el paisaje real de Namay…</span></div>
-</body>
-</html>
+<main>
+<section id="cambio"><article><small>01　/　La transformación</small>
+<h2>La ladera entra<br>en la <i>habitación.</i></h2>
+<p>Hoy, el bosque se ve desde la ventana. En nuestra propuesta, sus tonos continúan en el interior. El barro recoge el rojo de la tierra, las fibras filtran la luz y el verde oliva aparece junto a la cama.</p>
+<p>Conservamos la estructura de la hacienda. El cambio comienza en las superficies que tocamos cada día.</p></article>
+<div><div class="compare"><img src="./img/renders/render-habitacion-dia.jpg" alt="Propuesta de día"><img id="before" src="./img/hoy/habitacion.jpg" alt="Habitación actual"><span>Hoy</span><span>Propuesta</span><div id="line">↔</div><input type="range" aria-label="Comparar habitación actual con propuesta" value="42"></div>
+<p class="note">Desliza para comparar la fotografía actual y el render desde otro ángulo.</p></div></section>
+<section id="materia"><article><small>02　/　Moodboard interactivo</small><h2>Elige una <i>pieza.</i></h2>
+<div class="switch" id="tabs"><button>Habitación</button><button>Baño</button><button>Recepción</button></div>
+<p id="story"></p><div id="palette"></div><output id="tone"></output>
+<div id="card" aria-live="polite"></div>
+<div class="switch"><button id="prev" aria-label="Pieza anterior">←</button><small id="count"></small><button id="next" aria-label="Pieza siguiente">→</button></div>
+</article><div id="board"></div></section>
+<div class="scene"><div><small>03　/　Habitación tipo 05</small><h2>Un rincón para<br><i>quedarse.</i></h2>
+<p>El escritorio se abre dentro de un arco. A un lado, la celosía deja pasar la luz y separa el espacio de trabajo del descanso.</p><a href="#estancia" class="cta">Explorar la planta　↓</a></div></div>
+<section id="estancia"><article><small>04　/　Prototipo de hospedaje</small><h2>¿Cómo quieres <i>dormir?</i></h2>
+<p>Diseñamos una interfaz para que cada huésped pueda elegir su espacio antes de llegar. Filtra por distribución y toca una habitación en la planta.</p>
+<div class="switch" id="filters"><button>Todas</button><button>Una cama</button><button>Dos camas</button></div>
+<div id="room" aria-live="polite"></div>
+<button class="cta" id="choose">Elegir esta habitación</button><p id="result" role="status"></p>
+<small>Simulación sin disponibilidad ni reserva real</small></article>
+<div id="plan"><img src="./img/plano-2.jpg" alt="Primer piso de la hacienda"></div></section>
+</main><footer><a href="#inicio">Hacienda Namay　↑</a><a href="./estudio.html">Ver investigación y modelo 3D ↗</a></footer>
+<script type="module" src="./src/pitch.js"></script></body></html>
