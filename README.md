@@ -1,3 +1,5 @@
+La portada es el pitch Tierra tejida. La presentación completa se abre en estudio.html.
+
 # Hacienda Namay · Presentación introductoria
 
 Presentación interactiva (clic / flechas) del proyecto de remodelación de Hacienda Namay, Albán (Cundinamarca):
