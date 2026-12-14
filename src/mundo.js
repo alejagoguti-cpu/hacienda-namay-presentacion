@@ -15,7 +15,7 @@ export const geo2xz = (lat, lon) => [(lon - SITIO.lon) * MX, -(lat - SITIO.lat) 
 export function crearMundo(canvas) {
   const MOVIL = innerWidth < 900 || /Android|iPhone|iPad/i.test(navigator.userAgent);
   const r = new THREE.WebGLRenderer({ canvas, antialias: !MOVIL, logarithmicDepthBuffer: true, powerPreference: 'high-performance' });
-  r.setPixelRatio(Math.min(devicePixelRatio, MOVIL ? 1.5 : 1.75));
+  r.setPixelRatio(Math.min(devicePixelRatio, MOVIL ? 1.25 : 1.5));
   r.setSize(innerWidth, innerHeight, false);
   r.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
@@ -43,7 +43,8 @@ export function crearMundo(canvas) {
   tiles.registerPlugin(new GoogleCloudAuthPlugin({ apiToken: GKEY, autoRefreshToken: true }));
   tiles.registerPlugin(new GLTFExtensionsPlugin({ dracoLoader: new DRACOLoader().setDecoderPath('./draco/') }));
   tiles.setCamera(cam); tiles.setResolutionFromRenderer(cam, r);
-  tiles.errorTarget = MOVIL ? 14 : 8;
+  tiles.errorTarget = MOVIL ? 18 : 12;
+  if (tiles.lruCache) { tiles.lruCache.minSize = 600; tiles.lruCache.maxSize = 900; }
   const frame = new THREE.Matrix4(); WGS84_ELLIPSOID.getEastNorthUpFrame(SITIO.lat * D2R, SITIO.lon * D2R, frame);
   frame.multiply(new THREE.Matrix4().makeTranslation(0, 0, SITIO.alt + 4));
   const M = new THREE.Matrix4().makeRotationX(-Math.PI / 2).multiply(frame.invert());
@@ -53,11 +54,12 @@ export function crearMundo(canvas) {
   aplicar(); scene.add(tiles.group);
   W.subirFoto = (d) => { dy += d; aplicar(); };
   W.U = { uLuz: { value: 1.0 }, uSat: { value: 1.0 }, uFoco: { value: 0 }, uGris: { value: 0 }, uHueco: { value: 0 }, uHC: { value: new THREE.Vector2(2.8, -2.8) } };
+  const MAX_ANISO = Math.min(4, r.capabilities.getMaxAnisotropy());
   tiles.addEventListener('load-model', ({ scene: s }) => {
     W.cargadas = (W.cargadas || 0) + 1;
     s.traverse((c) => {
       const m = c.isMesh && c.material; if (!m || !m.map) return;
-      m.map.anisotropy = r.capabilities.getMaxAnisotropy(); m.toneMapped = false;
+      m.map.anisotropy = MAX_ANISO; m.toneMapped = false;
       if (!m.isMeshBasicMaterial) { m.emissiveMap = m.map; m.emissive.setScalar(1); m.color.setScalar(0); m.roughness = 1; m.metalness = 0; }
       m.onBeforeCompile = (sh) => {
         Object.assign(sh.uniforms, W.U);
@@ -189,9 +191,9 @@ export function crearMundo(canvas) {
     // terreno arquitectónico sólido con borde difuminado suave (sin huecos ni saltos, recibe sombras reales)
     const cvG = document.createElement('canvas'); cvG.width = cvG.height = 512; const gx = cvG.getContext('2d');
     gx.fillStyle = '#3b4d26'; gx.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 32000; i++) { const v = Math.random(); gx.fillStyle = `rgba(${42 + v * 42},${62 + v * 40},${26 + v * 22},${0.16 + Math.random() * 0.22})`; gx.fillRect(Math.random() * 512, Math.random() * 512, 1.5 + Math.random() * 2.5, 1.5 + Math.random() * 4); }
+    for (let i = 0; i < 6000; i++) { const v = Math.random(); gx.fillStyle = `rgba(${42 + v * 42},${62 + v * 40},${26 + v * 22},${0.2 + Math.random() * 0.25})`; gx.fillRect(Math.random() * 512, Math.random() * 512, 2 + Math.random() * 3.5, 2 + Math.random() * 5); }
     for (let i = 0; i < 70; i++) { gx.fillStyle = `rgba(${Math.random() < 0.55 ? '26,38,14' : '84,98,44'},0.14)`; gx.beginPath(); gx.arc(Math.random() * 512, Math.random() * 512, 18 + Math.random() * 58, 0, 7); gx.fill(); }
-    const txG = new THREE.CanvasTexture(cvG); txG.wrapS = txG.wrapT = THREE.RepeatWrapping; txG.repeat.set(9, 9); txG.colorSpace = THREE.SRGBColorSpace; txG.anisotropy = 8;
+    const txG = new THREE.CanvasTexture(cvG); txG.wrapS = txG.wrapT = THREE.RepeatWrapping; txG.repeat.set(9, 9); txG.colorSpace = THREE.SRGBColorSpace; txG.anisotropy = MAX_ANISO;
     const cvA = document.createElement('canvas'); cvA.width = cvA.height = 256; const ax = cvA.getContext('2d');
     const gr = ax.createRadialGradient(128, 128, 86, 128, 128, 126);
     gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.65, '#ffffff'); gr.addColorStop(1, '#000000');
@@ -209,6 +211,7 @@ export function crearMundo(canvas) {
     // borde luminoso del corte (anillo de luz que sube con el revelado)
     const alto = mx[2] - z0;
     W.modeloAlto = alto; corte.constant = alto + 1;
+    W.actSombra();
     return g;
   };
   // hotel completo exportado de Revit con materiales y texturas reales (reemplaza la envolvente gris)
@@ -221,7 +224,7 @@ export function crearMundo(canvas) {
     h.traverse((n) => {
       if (!n.isMesh) return; n.castShadow = !n.material.transparent; n.receiveShadow = true;
       const m = n.material; m.side = THREE.DoubleSide; m.shadowSide = THREE.FrontSide; m.clippingPlanes = [corte]; m.envMapIntensity = 0.7;
-      if (m.map) { m.map.anisotropy = r.capabilities.getMaxAnisotropy(); m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping; }
+      if (m.map) { m.map.anisotropy = MAX_ANISO; m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping; }
       m.emissive = new THREE.Color(0xffb36b); m.emissiveIntensity = 0; if (m.transparent) m.depthWrite = false; mats.add(m);
       // huella en planta (celdas de 1,5 m) para no plantar árboles dentro del edificio
       const pa = n.geometry.attributes.position;
@@ -231,13 +234,15 @@ export function crearMundo(canvas) {
     const g = W.capas.modelo.children[0];
     if (g) { g.children.forEach((c) => { if (c.isMesh && c.geometry.type === 'BufferGeometry') c.visible = false; }); g.add(h); } else W.capas.modelo.add(h);
     W.hotel = h; W.hotelMats = [...mats];
+    W.actSombra();
     return h;
   };
   // resaltar materiales del hotel (pulso cálido) y bajar el plano de corte para ver adentro
   W.resaltados = [];
   W.resaltar = (re) => { W.resaltados.forEach((m) => (m.emissiveIntensity = 0)); W.resaltados = re && W.hotelMats ? W.hotelMats.filter((m) => re.test(m.name)) : []; };
-  W.corteA = (y, dur = 2.2) => { gsap.killTweensOf(corte); gsap.to(corte, { constant: y, duration: dur, ease: 'expo.inOut' }); };
-  W.barrido = (a, b) => { gsap.killTweensOf(corte); corte.constant = a; gsap.to(corte, { constant: b, duration: 5, ease: 'sine.inOut', repeat: -1, yoyo: true, repeatDelay: 1.2 }); };
+  W.actSombra = () => { if (r.shadowMap.enabled) r.shadowMap.needsUpdate = true; };
+  W.corteA = (y, dur = 2.2) => { gsap.killTweensOf(corte); gsap.to(corte, { constant: y, duration: dur, ease: 'expo.inOut', onUpdate: W.actSombra }); };
+  W.barrido = (a, b) => { gsap.killTweensOf(corte); corte.constant = a; gsap.to(corte, { constant: b, duration: 5, ease: 'sine.inOut', repeat: -1, yoyo: true, repeatDelay: 1.2, onUpdate: W.actSombra }); };
   // etiquetas HTML ancladas a puntos 3D del modelo
   const capaEt = document.createElement('div'); capaEt.id = 'etiquetas'; document.body.appendChild(capaEt);
   W.etiquetas = []; W.etiquetasOn = false;
@@ -250,10 +255,10 @@ export function crearMundo(canvas) {
     if (!W.etiquetasOn) return;
     for (const e of W.etiquetas) { tmp.copy(e.v); W.capas.modelo.children[0]?.localToWorld?.(tmp.copy(e.v)); tmp.project(cam); const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1; e.d.style.opacity = vis ? 1 : 0; e.d.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * innerWidth}px, ${(-tmp.y * 0.5 + 0.5) * innerHeight}px)`; }
   };
-  W.revelar = (dur = 3.2) => { corte.constant = -1; gsap.to(corte, { constant: (W.modeloAlto || 20) + 2, duration: dur, ease: 'power2.inOut' }); };
-  // sol con sombras para el modelo
-  sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); const sc = sol.shadow.camera; sc.left = sc.bottom = -140; sc.right = sc.top = 140; sc.near = 10; sc.far = 1500; sol.shadow.bias = -0.0005;
-  r.shadowMap.enabled = !MOVIL; r.shadowMap.type = THREE.PCFSoftShadowMap;
+  W.revelar = (dur = 3.2) => { corte.constant = -1; gsap.to(corte, { constant: (W.modeloAlto || 20) + 2, duration: dur, ease: 'power2.inOut', onUpdate: W.actSombra }); };
+  // sol con sombras para el modelo (autoUpdate desactivado: solo se recalculan cuando cambia la geometría o el corte)
+  sol.castShadow = true; sol.shadow.mapSize.set(1536, 1536); const sc = sol.shadow.camera; sc.left = sc.bottom = -140; sc.right = sc.top = 140; sc.near = 10; sc.far = 1500; sol.shadow.bias = -0.0005;
+  r.shadowMap.enabled = !MOVIL; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = true;
   r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.06;
 
   // ---------- cámara: pos/objetivo con interpolación esférica suave
@@ -273,26 +278,33 @@ export function crearMundo(canvas) {
   canvas.addEventListener('wheel', (e) => { gsap.killTweensOf(W.estado, 'd'); W.estado.d = Math.max(4, Math.min(60000, W.estado.d * (1 + Math.sign(e.deltaY) * 0.12))); }, { passive: true });
 
   const reloj = new THREE.Clock();
-  let t = 0;
+  let t = 0, prevD = -1, ultBajo = 0;
+  W.pausado = false; W.bajoConsumo = false;
   W.loop = (extra) => {
     const dt = Math.min(reloj.getDelta(), 0.1); t += dt;
+    if (document.hidden || W.pausado) return;
+    if (W.bajoConsumo) {
+      const ahora = performance.now();
+      if (ahora - ultBajo < 110) return;
+      ultBajo = ahora;
+    }
     const e = W.estado; e.az += e.giro * dt;
     const az = e.az * D2R, el = e.el * D2R;
     Tc.set(e.tx, e.ty, e.tz);
     cam.position.set(Tc.x + Math.sin(az) * Math.cos(el) * e.d, Tc.y + Math.sin(el) * e.d, Tc.z + Math.cos(az) * Math.cos(el) * e.d);
     scene.fog.density = 0.000045 * Math.min(1, 2500 / e.d);
-    cam.lookAt(Tc); cam.near = Math.max(0.5, e.d / 2000); cam.far = Math.max(60000, e.d * 30); cam.updateProjectionMatrix();
+    cam.lookAt(Tc);
+    if (Math.abs(e.d - prevD) > 0.05) { prevD = e.d; cam.near = Math.max(0.5, e.d / 2000); cam.far = Math.max(60000, e.d * 30); cam.updateProjectionMatrix(); }
     cam.updateMatrixWorld();
-    tiles.setResolutionFromRenderer(cam, r); tiles.update();
+    if (!W.bajoConsumo) tiles.update();
     if (calib < 1 && !W.claro && e.d < 650) { tCal += dt; if (tCal > 1.4) { if (calibrar()) { calib = 1; W.fotoLista = true; W.calibN = calib; } tCal = 0; } }
     W.marcaAnim(t); W.actualizarEtiquetas();
     if (W.resaltados.length) { const p = 0.5 + 0.5 * Math.sin(t * 2.6); W.resaltados.forEach((m) => (m.emissiveIntensity = 0.1 + p * 0.25)); }
     if (W.vientoArboles) W.vientoArboles.value = t;
-    if (W.piscina && W.fotoLista && (W._asentar = (W._asentar || 0) - dt) <= 0) { W._asentar = 2; const v = new THREE.Vector3(42, 0, 29).applyMatrix4(W.capas.modelo.children[0].matrixWorld); const y = W.alturaEn(v.x, v.z); if (y != null && Math.abs(y) < 40) W.piscina.position.y = y + 0.3; }
     extra && extra(dt, t);
     r.render(scene, cam);
   };
-  addEventListener('resize', () => { r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); });
+  addEventListener('resize', () => { r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); tiles.setResolutionFromRenderer(cam, r); });
   W.atribucion = () => { const a = tiles.getAttributions?.() || []; return a.filter((x) => x.type === 'string').map((x) => x.value).join(' · '); };
   return W;
 }

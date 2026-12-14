@@ -77,7 +77,7 @@ export async function montarArboles(W) {
 
   // 1. Todas las posiciones reales del levantamiento (sin recortar a 14)
   const pos = await fetch('./arboles/posiciones.json').then((x) => x.json()).catch(() => []);
-  const maxPos = MOV ? 45 : 140;
+  const maxPos = MOV ? 30 : 85;
   let nPos = 0;
   for (const [x, z, alto, t] of pos) {
     const d = Math.hypot(x - cx, z - cz);
@@ -93,8 +93,8 @@ export async function montarArboles(W) {
 
   // 2. Cinturón de bosque denso (3 anillos orgánicos que borran el borde "calvo" del claro)
   const anillos = MOV
-    ? [[0.60, 0.78, 22, 9, 15], [0.76, 0.98, 28, 12, 19], [0.95, 1.18, 22, 13, 21]]
-    : [[0.56, 0.76, 48, 9, 16], [0.74, 0.96, 68, 12, 20], [0.94, 1.18, 56, 14, 22]];
+    ? [[0.60, 0.78, 16, 9, 15], [0.76, 0.98, 20, 12, 19], [0.95, 1.18, 16, 13, 21]]
+    : [[0.56, 0.76, 32, 9, 16], [0.74, 0.96, 44, 12, 20], [0.94, 1.18, 36, 14, 22]];
 
   anillos.forEach(([rMin, rMax, cant, hMin, hMax], idxA) => {
     for (let i = 0; i < cant; i++) {
@@ -110,7 +110,7 @@ export async function montarArboles(W) {
   });
 
   // 3. Árboles de jardín y copa media dentro del claro (enmarcando alas, senderos y piscina)
-  const nJardin = MOV ? 18 : 52;
+  const nJardin = MOV ? 12 : 30;
   for (let i = 0; i < nJardin; i++) {
     const seed = 5000 + i * 11.7;
     const a = rnd(seed) * Math.PI * 2;
@@ -123,7 +123,7 @@ export async function montarArboles(W) {
 
   // 4. Sotobosque tropical (helechos y calatheas en la base de los árboles y bordes de jardín)
   const arbBase = [...lista];
-  const nBajoPorArb = MOV ? 1 : 2;
+  const nBajoPorArb = 1;
   for (let i = 0; i < arbBase.length; i++) {
     const b = arbBase[i];
     for (let k = 0; k < nBajoPorArb; k++) {
@@ -135,7 +135,7 @@ export async function montarArboles(W) {
     }
   }
   // macizos de helechos bordeando la plaza y terrazas
-  const nBorde = MOV ? 24 : 72;
+  const nBorde = MOV ? 16 : 40;
   for (let i = 0; i < nBorde; i++) {
     const seed = 15000 + i * 9.3;
     const a = (i / nBorde) * Math.PI * 2 + rnd(seed) * 0.15;
@@ -180,7 +180,7 @@ export async function montarArboles(W) {
       if (mat) {
         mat.clippingPlanes = [W.corte];
         mat.side = THREE.DoubleSide;
-        if (mat.map) mat.map.anisotropy = 8;
+        if (mat.map) mat.map.anisotropy = 4;
         mat.alphaTest = mat.alphaTest || 0.35;
         mat.onBeforeCompile = (sh) => {
           sh.uniforms.uViento = viento;
@@ -194,5 +194,6 @@ export async function montarArboles(W) {
     }
   }
   W.capas.modelo.add(grupo);
+  W.actSombra?.();
   return lista.length;
 }

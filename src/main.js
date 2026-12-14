@@ -13,12 +13,11 @@ const json = (u) => fetch(u).then((r) => r.json());
   const W = crearMundo($('#c'));
   const [D, E, MK] = await Promise.all([json('./data/namay-clima.json'), json('./data/entorno.json'), json('./data/mercado.json')]);
   const C = { W, D, E, MK, R: resumen(D) };
-  W.ponerCompetencia(MK.comp);
   W.cargarModelo('./modelo/namay_modelo').then(async () => {
     const et = [{ t: 'Habitaciones', sub: 'ala occidental', p: [-25, 9, -6] }, { t: 'Restaurante y cocina', sub: 'abanico oriental', p: [12, 9, 16] }, { t: 'Plaza central', sub: 'encuentro', p: [2.8, 2, -2.8] }, { t: 'Piscina', sub: 'y jacuzzi', p: [31, 3, 21] }];
     W.etHotel = et; W.ponerEtiquetas(et); W.modeloListo = true; aplicarModelo();
     W.U.uHueco.value = 62;
-    if (!location.search.includes('sinhotel')) W.cargarHotel('./modelo/hotel.glb').then(() => { aplicarModelo(); const plantar = () => location.search.includes('sinarb') ? 0 : (W.fotoLista ? montarArboles(W).catch((e) => console.warn('arboles', e)) : setTimeout(plantar, 600)); setTimeout(plantar, 400); }).catch((e) => console.warn('hotel', e));
+    if (!location.search.includes('sinhotel')) W.cargarHotel('./modelo/hotel.glb').then(() => { aplicarModelo(); const plantar = () => location.search.includes('sinarb') ? 0 : (W.fotoLista ? montarArboles(W).catch((e) => console.warn('arboles', e)) : setTimeout(plantar, 800)); setTimeout(plantar, 1200); }).catch((e) => console.warn('hotel', e));
   }).catch((e) => console.warn('modelo', e));
   const B = guion(C);
   window.W = W; window.__B = B;
@@ -61,6 +60,8 @@ const json = (u) => fetch(u).then((r) => r.json());
     W.capas.marca.visible = !!b.capas?.marca && !W.modeloListo; aplicarModelo(); W.capas.solar.visible = !!b.capas?.solar; W.capas.comp.visible = !!b.capas?.comp;
     gsap.to(W.U.uLuz, { value: b.fondo === 'denso' ? 0.6 : 1, duration: 1.5 });
     $('#c').style.visibility = b.mood || b.interior ? 'hidden' : 'visible';
+    W.pausado = !!b.mood;
+    W.bajoConsumo = b.fondo === 'denso' && !b.capas?.modelo && !b.mood;
     // entrada
     const el = document.createElement('div'); el.innerHTML = b.html(C); const esc = el.firstElementChild; $('#capa').appendChild(esc); actual = esc;
     animarEntrada(esc); const r = b.enter?.(esc, C); limpiar = typeof r === 'function' ? r : null;
@@ -71,7 +72,7 @@ const json = (u) => fetch(u).then((r) => r.json());
     history.replaceState(null, '', '#' + (i + 1));
   }
   function aplicarModelo() { const b = B[i]; if (!b) return; const on = !!b.capas?.modelo && W.modeloListo; W.capas.modelo.visible = on; W.etiquetasOn = on && !!b.etiquetas; if (on && !W.revelado) { W.revelado = true; W.revelar(); } else if (on) { if (b.barrido) W.barrido(...b.barrido); else W.corteA(b.corte ?? (W.modeloAlto || 20) + 2); }
-    W.resaltar(on ? b.resaltar : null); if (W.etHotel) W.ponerEtiquetas(b.puntos?.length ? b.puntos : W.etHotel); if (W.modeloListo) W.capas.marca.visible = !!b.capas?.marca && !on; gsap.to(W.U.uFoco, { value: on ? (b.foco || 140) : 0, duration: 1.6 }); }
+    W.resaltar(on ? b.resaltar : null); if (W.etHotel) W.ponerEtiquetas(b.puntos?.length ? b.puntos : W.etHotel); if (W.modeloListo) W.capas.marca.visible = !!b.capas?.marca && !on; gsap.to(W.U.uFoco, { value: on ? (b.foco || 140) : 0, duration: 1.6 }); if (on) W.actSombra?.(); }
   window.__ir = (n) => { ocupado = false; ir(n); };
   const sig = () => ir(i + 1), ant = () => ir(i - 1);
   $('#sig').onclick = sig; $('#ant').onclick = ant;
@@ -89,6 +90,6 @@ const json = (u) => fetch(u).then((r) => r.json());
   // ---------- carga
   let listo = false; const t0 = performance.now();
   W.ir({ az: 205, el: 70, d: 60000 }, 0.01);
-  (function f() { W.loop((dt, t) => { const sol = W.cupula.material.uniforms.uSol; }); if (!listo) { const p = Math.min(1, (W.cargadas || 0) / 160); carga.style.width = p * 100 + '%'; if (p >= 1 || W.fotoLista || performance.now() - t0 > 12000) { listo = true; $('#carga').classList.add('fuera'); ir(Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1)); } } requestAnimationFrame(f); })();
+  (function f() { W.loop(); if (!listo) { const p = Math.min(1, (W.cargadas || 0) / 28); carga.style.width = p * 100 + '%'; if (p >= 1 || W.fotoLista || performance.now() - t0 > 3500) { listo = true; $('#carga').classList.add('fuera'); ir(Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1)); } } requestAnimationFrame(f); })();
   setInterval(() => { const a = W.atribucion(); $('#atrib').textContent = a ? 'Fotogrametría: Google · ' + a : ''; }, 3000);
 })();
