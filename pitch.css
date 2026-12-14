@@ -78,3 +78,47 @@ nav a:last-child,.switch button{font-size:13px;padding:10px 12px}
 #choose{justify-self:start}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Recorrido de detalle */
+.tour{background:#221e18;color:#fff5e7;padding:6vw}
+.tourHead{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0}
+.tourHead h2,.tourHead h3,.tourHead p{margin:10px 0}
+.tourHead p{max-width:62ch}
+.tour button{border-color:#ffffff70}
+.tour button:hover,.tour [aria-pressed=true]{background:#f6eada;color:#30291f}
+#photo{position:relative;overflow:hidden;background:#493b30}
+#view{display:block;width:100%}
+#spots button{position:absolute;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;border:1px solid #fff;background:#20170e87;backdrop-filter:blur(8px);font-size:24px;animation:pulse 3s infinite}
+#spots button:is([aria-pressed=true],:hover){background:#fff6e9;color:#4a261a}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #fff3}}
+#return{color:var(--rust);text-decoration:underline}
+aside{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;z-index:50;background:#211d18ed;backdrop-filter:blur(15px);padding:6px;border-radius:32px;box-shadow:0 4px 24px #0002;overflow:hidden}
+aside a{padding:10px 18px;color:#eee4d7;font-size:13px;border-radius:30px}
+aside .active{background:#fff6e7;color:#3c2c1c}
+#progress{position:absolute;bottom:0;height:2px;background:#efb881;left:0}
+footer{padding-bottom:100px}
+#board{transition:rotate .35s}
+#board button:focus-visible{outline:2px solid var(--rust)}
+#estancia{padding-bottom:100px}
+@media(min-width:851px){
+#materia{position:relative}
+#return{position:absolute;bottom:4vw;left:6vw}
+#board{perspective:1000px}
+#light,.intro{bottom:14%}
+}
+@media(max-width:850px){
+.tourHead{align-items:start;flex-direction:column;gap:10px}
+#spots button{width:34px;height:34px;font-size:18px}
+aside{bottom:8px;padding:4px}
+aside a{padding:10px 2vw;font-size:clamp(10px,2.9vw,13px)}
+#light{bottom:12%}
+.intro{bottom:23%}
+.intro h1{font-size:16vw}
+#board{grid-row:7}
+#materia{padding-bottom:90px}
+#plan{grid-row:5}
+}
+@media(prefers-reduced-motion:no-preference){
+#back{transition:transform .6s ease-out;inset:-3%}
+#board button{transition:filter .35s,transform .35s,translate .35s}
+}
