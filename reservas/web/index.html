@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hacienda Namay · Tierra tejida</title>
+<link rel="stylesheet" href="./pitch.css"></head>
+<body>
+<header id="inicio">
+<div id="back"><img src="./img/renders/render-habitacion-noche.jpg" alt="Habitación propuesta al anochecer"></div>
+<nav><a href="#inicio">Hacienda Namay</a><a href="#materia">Moodboard</a><a href="#capas">Arquitectura</a><a href="#estancia">Reservar ↗</a></nav>
+<div class="intro"><small>Hacienda Namay　·　Albán, Colombia</small>
+<h1><span>Tierra</span> <i>tejida</i></h1><p id="caption">Cae la tarde. La luz atraviesa el ratán y dibuja sombras sobre el barro.</p>
+<a class="cta" href="#cambio">Explorar el proyecto　↓</a></div>
+<div class="switch" id="light"><button aria-pressed="true">Noche</button><button>Día</button><button>Detalle</button></div>
+</header>
+<main>
+<section id="cambio"><article><small>01　/　La transformación</small>
+<h2>La ladera entra<br>en la <i>habitación.</i></h2>
+<p>Hoy, el bosque se ve desde la ventana. En nuestra propuesta, sus tonos continúan en el interior. El barro recoge el rojo de la tierra, las fibras filtran la luz y el verde oliva aparece junto a la cama.</p>
+<p>Conservamos la estructura de la hacienda. El cambio comienza en las superficies que tocamos cada día.</p></article>
+<div><div class="compare"><img src="./img/renders/render-habitacion-dia.jpg" alt="Propuesta de día"><img id="before" src="./img/hoy/habitacion.jpg" alt="Habitación actual"><span>Hoy</span><span>Propuesta</span><div id="line">↔</div><input type="range" aria-label="Comparar habitación actual con propuesta" value="42"></div>
+<p class="note">Desliza para comparar la fotografía actual y el render desde otro ángulo.</p></div></section>
+<div id="capas"><div class="stage">
+<div class="axon"><img src="./img/x-base.webp" alt="Axonometría del interior de la habitación"><img src="./img/x-wallL.webp" alt=""><img src="./img/x-wallR.webp" alt=""><img src="./img/x-roof.webp" alt=""></div>
+<article><small>Revit　 /　 Habitación 05</small><h2 id="layerTitle">Bajo la <i>cubierta.</i></h2><p id="layerCopy"></p>
+<input id="explode" aria-label="Separar las capas de la habitación" type="range" min="0" max="100" value="0"><small>Arrastra o sigue bajando ↓</small></article></div></div>
+<section id="materia"><article><small>02　/　Moodboard interactivo</small><h2>La paleta de <i>Namay.</i></h2>
+<div class="switch" id="tabs"><button>Habitación</button><button>Baño</button><button>Recepción</button></div>
+<p id="story"></p><div id="palette"></div><output id="tone"></output>
+<div id="card" aria-live="polite"></div>
+<div class="switch"><button id="prev" aria-label="Pieza anterior">←</button><small id="count"></small><button id="next" aria-label="Pieza siguiente">→</button></div>
+</article><div id="board"></div><a id="return" hidden href="#recorrido">← Volver a la habitación</a></section>
+<div class="tour" id="recorrido">
+<div class="tourHead"><div><small>03　/　Habitación tipo 05</small><h2>Dentro de <i>Namay.</i></h2></div>
+<div class="switch" id="views"><button>Despertar</button><button>Trabajar</button><button>Descansar</button></div></div>
+<div id="photo"><img id="view" alt="Interior de la habitación"><div id="spots"></div></div>
+<div class="tourHead"><div aria-live="polite"><h3 id="feature"></h3><p id="reason"></p></div><div class="switch"><button id="match">Ver en el moodboard ↗</button><button id="advance">Siguiente detalle →</button></div></div>
+</div>
+<section id="estancia"><article><small>04　/　Reservas · Entorno de prueba</small><h2>Tu lugar en <i>Namay.</i></h2>
+<div id="booking">
+<p>Elige tus fechas y descubre qué habitaciones quedan libres en la planta.</p>
+<div class="fields"><label>Llegada<input type="date" id="arrival" required></label><label>Salida<input type="date" id="departure" required></label><label>Huéspedes<select id="guests"><option value="1">1 persona</option><option value="2">2 personas</option></select></label></div>
+<p id="status" role="status"></p></div><div class="switch" id="filters"><button>Todas</button><button>Una cama</button><button>Dos camas</button><button>Cerca de la cocineta</button><button>Junto al estar</button></div>
+<div id="room" aria-live="polite"></div>
+<button class="cta" id="choose">Continuar con la reserva　→</button><p id="result" role="status"></p>
+<button id="manage">Consultar o cancelar con mi código</button>
+<p class="fine">Inventario de prueba independiente de la hacienda. Usa datos ficticios. Sin cobro ni correo automático. Límite de prueba de dos huéspedes.</p></article>
+<div class="mapWrap"><div id="plan"><img src="./img/plano-2.jpg" alt="Primer piso de la hacienda"></div><p>● Libre　 <span style="color:#f29d71">● Elegida</span>　 × Ocupada</p></div></section>
+</main>
+<dialog id="modal"><button id="close" aria-label="Cerrar">×</button><small>Namay　/　Reservas de prueba</small>
+<h3 id="heading"></h3><p id="summary"></p>
+<form id="guestForm"><label>Nombre del titular<input name="holder" required maxlength="90" autocomplete="off" placeholder="Andrea Pérez"></label><label>Correo electrónico<input name="email" type="email" required maxlength="180" placeholder="andrea@example.com"></label><button class="cta">Confirmar reserva de prueba</button></form>
+<form id="lookup"><label>Código privado<input id="code" required maxlength="36"></label><button class="cta">Consultar</button></form>
+<div id="ticket" hidden><strong id="ref"></strong><p>Guarda este código privado para consultar o cancelar tu estancia de prueba.</p><button class="cta" id="copy">Copiar código</button> <button id="cancel">Cancelar reserva</button></div><p role="status" id="message"></p></dialog>
+<aside><div id="progress"></div><a href="#inicio">Inicio</a><a href="#cambio">Cambio</a><a href="#materia">Materia</a><a href="#recorrido">Recorrido</a><a href="#estancia">Reservar</a></aside><footer><a href="#inicio">Hacienda Namay　↑</a><a href="#estancia">Reservar habitación ↗</a></footer>
+<script type="module" src="./src/pitch.js"></script></body></html>
