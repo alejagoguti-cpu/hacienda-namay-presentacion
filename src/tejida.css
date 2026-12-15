@@ -337,6 +337,25 @@ body.subs #subtitulo { display: block; }
 #inicio .teclas { position: absolute; z-index: 2; left: 4vw; bottom: 2.4vh; font: 400 10px var(--f); letter-spacing: .1em; opacity: .55; }
 #inicio .carga { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 2px; } #inicio .carga i { display: block; height: 100%; width: 0; background: var(--hueso); transition: width .3s; }
 #inicio.fuera { opacity: 0; pointer-events: none; transition: opacity 1.4s; }
+/* entrada cinematográfica de la portada */
+#inicio video.fondo { animation: lento 24s ease-out forwards, aparece 2.4s ease-out both; }
+@keyframes aparece { from { opacity: 0; filter: blur(14px) brightness(.4); } to { opacity: 1; filter: none; } }
+#inicio .cine { position: absolute; left: 0; right: 0; z-index: 3; height: 50vh; background: #0d0c0a; animation: abre 2.2s cubic-bezier(.7, 0, .2, 1) .3s forwards; }
+#inicio .cine.arriba { top: 0; transform-origin: top; } #inicio .cine.abajo { bottom: 0; transform-origin: bottom; }
+@keyframes abre { to { transform: scaleY(.1); } }
+#inicio .ret i { transform: scaleY(0); transform-origin: top; animation: traza 1.8s cubic-bezier(.7, 0, .2, 1) 1.6s forwards; }
+#inicio .ret i.h { transform: scaleX(0); transform-origin: left; animation-name: trazah; }
+@keyframes traza { to { transform: scaleY(1); } } @keyframes trazah { to { transform: scaleX(1); } }
+#inicio .marca b { display: inline-block; font-weight: 300; opacity: 0; transform: translateY(60%); filter: blur(10px); animation: letra 1.4s cubic-bezier(.16, 1, .3, 1) forwards; }
+#inicio .marca b:nth-child(1) { animation-delay: 2.1s; } #inicio .marca b:nth-child(2) { animation-delay: 2.2s; } #inicio .marca b:nth-child(3) { animation-delay: 2.3s; } #inicio .marca b:nth-child(4) { animation-delay: 2.4s; } #inicio .marca b:nth-child(5) { animation-delay: 2.5s; }
+@keyframes letra { to { opacity: 1; transform: none; filter: none; } }
+#inicio .marca span, #inicio .der, #inicio .num, #inicio .teclas { opacity: 0; animation: sube 1.2s cubic-bezier(.16, 1, .3, 1) 3s forwards; }
+@keyframes sube { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+#inicio .bloque { clip-path: inset(0 100% 0 0); animation: bloque 1.4s cubic-bezier(.7, 0, .2, 1) 2.6s forwards; }
+@keyframes bloque { to { clip-path: inset(0 0 0 0); } }
+#inicio .bloque .mk { animation: gira 40s linear infinite; }
+#inicio .teclas { z-index: 4; animation: tenue 1.2s ease 3.6s forwards; }
+@keyframes tenue { to { opacity: .55; } }
 
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   #hud-sec, .hud-marca em { display: none; } .hud-marca { left: 22px; top: 22px; } #hud-der { right: 22px; top: 26px; font-size: 10px; }
