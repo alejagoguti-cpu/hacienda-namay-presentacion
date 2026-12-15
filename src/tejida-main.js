@@ -13,6 +13,7 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
 
 (async () => {
   const W = crearMundo($('#c'));
+  const irBase = W.ir; W.ir = (v, d) => irBase({ ...v, giro: 0 }, d);
   const D = await json('./data/namay-clima.json');
   const R = resumen(D);
   const B = guion({ D, R });

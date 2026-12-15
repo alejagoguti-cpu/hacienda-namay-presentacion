@@ -29,6 +29,7 @@ body.sinret #reticula { opacity: 0; }
 /* ---------- capa de textos */
 #tj { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
 #tj > * { position: absolute; }
+#tj > .saliendo { z-index: -1; }
 #tj .inter, #tj .inter * { pointer-events: auto; }
 body.sintexto #tj { opacity: 0; }
 .inter { cursor: pointer; }
