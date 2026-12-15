@@ -83,7 +83,7 @@ export function guion({ D, R }) {
 
   /* ═════════════════════════════ 02 · DIEGO — 02:30–06:00 */
   cap = 1;
-  add({ dir: 'Retirar las cubiertas del modelo tridimensional y revelar los interiores.', w: { cam: CAM.conjunto, corte: PISO, corteDur: 4, foco: 120, velo: 0.15 },
+  add({ dir: 'Retirar las cubiertas del modelo tridimensional y revelar los interiores.', w: { cam: CAM.conjunto, corte: null, foco: 120, velo: 0.15 },
     t: 'Tierra tejida surge de una lectura del territorio y de la posibilidad de reinterpretar sus cualidades materiales dentro de una arquitectura contemporánea.',
     a: (X) => X.titulo('lec', 'Leer el *territorio*, reinterpretar su *materia*', { kick: '02 · tierra tejida', cls: 'chico', pos: L({ top: '64vh', width: '46vw' }) }) });
   add({ w: { velo: 0.55 }, t: 'Trabajamos con tres componentes: tierra, fibra y verde.', a: (X) => X.materias() });
@@ -102,7 +102,7 @@ export function guion({ D, R }) {
     a: (X) => { X.titulo('eti', 'Conservar la *estructura*', { kick: 'ética del diseño', cls: 'chico', pos: L({ top: '22vh', width: '40vw' }) });
       X.lista('act', { pos: { left: '6vw', top: '48vh' }, items: ['Configuración *curva*', '*Implantación*', '*Visuales*'], n: ['A1', 'A2', 'A3'], ico: ['curva', 'implantacion', 'vista'], delay: 0.5 }); } });
   add({ w: { velo: 0.6 }, t: 'Nuestra intervención debía potenciar estas condiciones.', a: (X) => X.titulo('ptn', '*Potenciar*, no reemplazar', { centro: true, pos: { top: '42vh' } }) });
-  add({ dir: 'Acercamiento tridimensional a la habitación familiar.', w: { cam: CAM.habAerea, corte: PISO, foco: 80, velo: 0 },
+  add({ dir: 'Acercamiento tridimensional a la habitación familiar.', w: { cam: CAM.habAerea, corte: null, foco: 80, velo: 0 },
     t: 'En la habitación familiar, la variable determinante fue la densidad de ocupación.',
     a: (X) => { X.pantalla('hf', R_('fam-camarote'), 'Habitación familiar'); X.titulo('den', 'Densidad de *ocupación*', { kick: 'habitación familiar', cls: 'chico', pos: L({ top: '16vh', width: '34vw' }) }); } });
   add({ mantener: true, t: 'El reto consistía en incorporar una mayor cantidad de plazas de alojamiento sin sacrificar la superficie destinada a la circulación y la convivencia.',
@@ -121,7 +121,7 @@ export function guion({ D, R }) {
   add({ w: { velo: 0.92 },
     t: 'La diferenciación entre ambas habitaciones se produce desde la organización espacial, la escala del mobiliario y las condiciones de habitabilidad, manteniendo una identidad material común.',
     a: (X) => { X.compara(); X.comun(); } });
-  add({ dir: 'Ingresar al baño mediante el modelo tridimensional.', w: { cam: CAM.bano, corte: PISO_B, foco: 60, velo: 0, puntos: null },
+  add({ dir: 'Ingresar al baño mediante el modelo tridimensional.', w: { cam: CAM.bano, corte: null, foco: 60, velo: 0, puntos: null },
     t: 'En el baño, el concepto adquiere una condición técnica diferente.',
     a: (X) => { X.pantalla('bn0', R_('banoB-ducha'), 'Baño · terracota y oro'); X.titulo('bn', 'El baño: una condición *técnica*', { kick: 'baño', cls: 'chico', pos: L({ top: '16vh', width: '34vw' }) });
       X.foto('vb', { video: './vid/bano-recorrido.mp4', poster: './vid/bano-recorrido.jpg', cap: 'Recorrido · baño en bloque de vidrio', pos: { right: '6vw', top: '13vh' }, cls: 'movil', delay: 0.4 }); } });

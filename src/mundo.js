@@ -218,7 +218,7 @@ export function crearMundo(canvas) {
   W.cargarHotel = async (url) => {
     const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
     const { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js');
-    const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url);
+    const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setDRACOLoader(new DRACOLoader().setDecoderPath('./draco/')).loadAsync(url);
     const h = gltf.scene, mats = new Set(), celdas = new Set(), v = new THREE.Vector3();
     h.updateMatrixWorld(true);
     h.traverse((n) => {
