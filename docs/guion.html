@@ -8,34 +8,43 @@
 <link rel="icon" href="./img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/guion-B-w3gYca.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/guion-CbCf6wSF.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/materiales-2bQ4BfQW.js">
-  <link rel="stylesheet" crossorigin href="./assets/guion-DfB4j1Hi.css">
+  <link rel="stylesheet" crossorigin href="./assets/guion-CxL5ZIGz.css">
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="velo"></div>
 <div id="tj"></div>
-<div id="grano"></div>
+<div id="reticula" aria-hidden="true">
+  <i class="v" style="left:33.333%"></i><i class="v" style="left:66.666%"></i><i class="h" style="top:50%"></i>
+  <b style="left:33.333%;top:50%"></b><b style="left:66.666%;top:50%"></b>
+</div>
 
 <div id="hud">
-  <div class="hud-marca">namay<i></i></div>
+  <div class="hud-marca"><svg class="mk" viewBox="0 0 40 40"><path d="M20 4v32M6 12l28 16M34 12L6 28M4 20h32"/></svg><span>NAMAY</span><em>TIERRA TEJIDA</em></div>
   <div id="hud-sec"><b></b><span></span></div>
   <div id="hud-der"><span id="hud-reloj">00:00</span><span id="hud-n"></span></div>
   <div id="hud-prog"></div>
-  <i class="esq e1"></i><i class="esq e2"></i><i class="esq e3"></i><i class="esq e4"></i>
 </div>
 <div id="subtitulo"></div>
 <div id="atrib"></div>
 
 <div id="inicio">
-  <div class="in-k">Hacienda Namay · Albán, Cundinamarca</div>
-  <h1>Tierra <em>tejida</em></h1>
-  <div class="in-quien"><span>01 Alejandra</span><span>02 Diego</span><span>03 Diana</span></div>
-  <button id="empezar">Comenzar</button>
-  <p class="mono">→ espacio clic · siguiente frase &nbsp;/&nbsp; ← anterior &nbsp;/&nbsp; F pantalla completa &nbsp;/&nbsp; P vista de presentador &nbsp;/&nbsp; T subtítulos</p>
+  <img class="fondo" src="./img/r/fam-celosia.jpg" alt="">
+  <div class="ret"><i style="left:33.333%"></i><i style="left:66.666%"></i><i class="h" style="top:50%"></i></div>
+  <div class="num">01</div>
+  <div class="bloque"><svg class="mk" viewBox="0 0 40 40"><path d="M20 4v32M6 12l28 16M34 12L6 28M4 20h32"/></svg><p>Donde la tierra se teje con el paisaje.</p></div>
+  <div class="pie">
+    <div class="marca">NAMAY <span>TIERRA TEJIDA</span></div>
+    <div class="der">
+      <p>Hacienda Namay · Albán, Cundinamarca<br>Alejandra · Diego · Diana</p>
+      <button id="empezar">Comenzar</button>
+    </div>
+  </div>
+  <p class="teclas">→ espacio clic · siguiente &nbsp;/&nbsp; ← anterior &nbsp;/&nbsp; F pantalla completa &nbsp;/&nbsp; P presentador &nbsp;/&nbsp; T subtítulos</p>
   <div class="carga"><i></i></div>
-</div>
+</div>
 </body>
 </html>

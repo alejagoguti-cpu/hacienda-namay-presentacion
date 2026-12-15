@@ -41,7 +41,7 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
     W.resaltar(s.resaltar || null);
     W.etiquetasOn = !!s.puntos?.length; if (s.puntos?.length) W.ponerEtiquetas(s.puntos);
     gsap.to(W.U.uFoco, { value: s.foco || 0, duration: 1.6 });
-    gsap.to('#velo', { opacity: s.velo || 0, duration: rapido ? 0.3 : 1.2 });
+    document.getElementById('velo').classList.toggle('pleno', (s.velo || 0) >= 0.85); gsap.to('#velo', { opacity: s.velo || 0, duration: rapido ? 0.3 : 1.2 });
     document.body.classList.toggle('noche', !!s.noche);
     gsap.to(W.U.uLuz, { value: s.noche ? 0.35 : 1, duration: 2.2 });
     gsap.to(W.r, { toneMappingExposure: s.noche ? 0.55 : 1.06, duration: 2.2 });
@@ -73,6 +73,7 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
       if (k < i) { X.R.rapido = true; for (let j = k; j < i; j++) B[j].a?.(X); X.terminar(); }
       X.R.rapido = !adelante; b.a?.(X); if (!adelante) X.terminar(); X.R.rapido = false;
     }
+    document.body.classList.toggle('sinret', !b.ret);
     hud();
   }
   window.__ir = ir;
@@ -96,7 +97,7 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
   setInterval(() => {
     if (t0 == null || i < 0) return; const s = (performance.now() - t0) / 1000, P = PARTES[B[i].cap];
     const el = $('#hud-reloj'); el.textContent = `${mmss(s)} / ${mmss(P.fin)}`; el.classList.toggle('tarde', s > P.fin);
-    if (pv && !pv.closed) { const r = pv.document.getElementById('reloj'); r.textContent = mmss(s); r.style.color = s > P.fin ? '#ff7444' : '#f2ece3'; pv.document.getElementById('meta').textContent = `${P.quien}: ${mmss(P.ini)} – ${mmss(P.fin)}`; }
+    if (pv && !pv.closed) { const r = pv.document.getElementById('reloj'); r.textContent = mmss(s); r.style.color = s > P.fin ? '#d7a58a' : '#f2ece3'; pv.document.getElementById('meta').textContent = `${P.quien}: ${mmss(P.ini)} – ${mmss(P.fin)}`; }
   }, 250);
 
   // ---------- vista de presentador (P): frase actual, acción en escena, siguiente, cronómetro
@@ -104,10 +105,10 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
   function abrirPres() {
     pv = open('', 'namay-presentador', 'width=980,height=640'); if (!pv) return;
     pv.document.title = 'Presentador · Tierra tejida';
-    pv.document.body.innerHTML = `<style>body{margin:0;background:#0b0806;color:#f2ece3;font:16px/1.5 'DM Sans',system-ui;padding:28px;display:grid;gap:18px}
-      .k{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#ff7444}#reloj{font:800 64px 'Manrope',system-ui;letter-spacing:-.05em}
-      #actual{font:700 26px/1.3 'Manrope',system-ui;letter-spacing:-.02em}#dir{color:#e6bd7a;font-style:italic}#sigt{color:#8d8378}
-      button{all:unset;cursor:pointer;padding:14px 26px;border:1px solid #ff7444;color:#ff7444;font:700 14px system-ui;margin-right:8px}.fila{display:flex;justify-content:space-between;align-items:end}</style>
+    pv.document.body.innerHTML = `<style>body{margin:0;background:#1f1d19;color:#f2ece3;font:16px/1.5 'Inter Tight',system-ui;padding:28px;display:grid;gap:18px}
+      .k{font:500 11px 'Inter Tight',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d7a58a}#reloj{font:200 72px 'Inter Tight',system-ui;letter-spacing:-.05em}
+      #actual{font:300 28px/1.3 'Inter Tight',system-ui;letter-spacing:-.02em}#dir{color:#c9bfae;font-style:italic}#sigt{color:#8d8378}
+      button{all:unset;cursor:pointer;padding:14px 26px;border:1px solid #d7a58a;color:#d7a58a;font:700 14px system-ui;margin-right:8px}.fila{display:flex;justify-content:space-between;align-items:end}</style>
       <div class="fila"><div><div class="k" id="quien"></div><div id="reloj">00:00</div><div class="k" id="meta" style="color:#8d8378"></div></div><div><button id="ant">← Anterior</button><button id="sig">Siguiente →</button></div></div>
       <div><div class="k">Acción en escena</div><div id="dir"></div></div>
       <div><div class="k">Ahora</div><div id="actual"></div></div>

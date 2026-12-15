@@ -2,6 +2,7 @@
 import CAPAS from './capas.json';
 import { MOODS } from './mood-datos.js';
 import { MATERIALES } from './materiales.js';
+import { icono } from './iconos.js';
 
 const f0 = (n) => Math.round(n).toLocaleString('es-CO');
 const f1 = (n) => n.toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -25,9 +26,15 @@ export function crearX({ W, D, R, gsap }) {
   X.limpiar = (rapido) => { pend.splice(0).forEach((d) => d.kill()); [...tj.children].forEach((n) => { if (rapido || X.R.rapido) return n.remove(); n.removeAttribute('data-id'); gsap.to(n, { opacity: 0, filter: 'blur(12px)', y: -20, duration: 0.45, ease: 'power2.in', onComplete: () => n.remove() }); }); };
   X.quitar = (id) => { const n = tj.querySelector(`[data-id="${id}"]`); if (!n) return; n.removeAttribute('data-id'); if (X.R.rapido) return n.remove(); gsap.to(n, { opacity: 0, duration: 0.4, onComplete: () => n.remove() }); };
   X.terminar = () => { for (let k = 0; k < 3; k++) gsap.globalTimeline.getChildren(true, true, false).forEach((t) => { const tg = t.targets?.() || []; if (!tg.length || tg.some((x) => x instanceof Element && (tj.contains(x) || x.id === 'tj'))) t.progress(1); }); };
-  X.corte = () => { if (X.R.rapido) return; const c = document.createElement('div'); c.className = 'corte'; document.body.appendChild(c); gsap.fromTo(c, { opacity: 0.95 }, { opacity: 0, duration: 0.3, ease: 'power2.out', onComplete: () => c.remove() }); };
+  X.corte = () => { if (X.R.rapido) return; const c = document.createElement('div'); c.className = 'corte'; document.body.appendChild(c); gsap.fromTo(c, { opacity: 0.4 }, { opacity: 0, duration: 0.6, ease: 'power2.out', onComplete: () => c.remove() }); };
   X.temblor = () => { if (X.R.rapido) return; gsap.fromTo('#tj', { x: -8 }, { x: 0, duration: 0.5, ease: 'elastic.out(1.2, 0.25)' }); };
   const pend = []; X.luego = (s, fn) => (X.R.rapido ? fn() : pend.push(gsap.delayedCall(s, fn)));
+  // los iconos entran con rebote
+  // los pictogramas se dibujan trazo a trazo (como un plano), sin rebotes
+  const pop = (n, d = 0) => { if (X.R.rapido || !n) return; const tr = n.querySelectorAll('.ico svg > *'); if (!tr.length) return;
+    gsap.fromTo(tr, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut', stagger: 0.012, delay: d + 0.2, onComplete: () => tr.forEach((e) => { e.style.strokeDasharray = ''; e.style.strokeDashoffset = ''; }) });
+    gsap.from(n.querySelectorAll('.ico'), { opacity: 0, duration: 0.6, delay: d + 0.1, stagger: 0.06 }); };
+  const resaltarEn3D = (re) => { try { W.resaltar(re); } catch (e) {} };
 
   // ---- tipografía
   X.mega = (id, txt, sub, cls = '') => { const old = tj.querySelector('.mega-w'); if (old && old.dataset.id !== id) old.remove();
@@ -36,38 +43,61 @@ export function crearX({ W, D, R, gsap }) {
   X.titulo = (id, txt, o = {}) => { const n = pieza(id, `<div class="tit-w">${o.kick ? `<div class="kick">${o.kick}</div>` : ''}<div class="tit ${o.cls || ''}">${em(txt)}</div>${o.bajada ? `<div class="bajada">${em(o.bajada)}</div>` : ''}</div>`, o.pos || { left: '6vw', top: '30vh', width: '50vw' }, 'tit-w ' + (o.centro ? 'centro' : ''), 0, false);
     n.innerHTML = n.firstChild.innerHTML; palabras(n, o.delay || 0.05);
     if (!X.R.rapido) n.querySelectorAll('.kick,.bajada').forEach((k, j) => ent(k, 0.25 + j * 0.2)); return n; };
-  X.tarjeta = (id, o) => pieza(id, `<div class="k">${o.k || ''}</div><div class="t">${em(o.t)}</div>${o.d ? `<div class="d">${o.d}</div>` : ''}${o.sw ? `<div class="sw">${o.sw.map((c) => `<i style="background:${c}"></i>`).join('')}</div>` : ''}${o.img ? `<img src="${o.img}" style="width:100%;margin-top:8px">` : ''}`, o.pos, 'tarjeta ' + (o.cls || ''), o.delay || 0);
+  X.tarjeta = (id, o) => { const n = pieza(id, `${o.ico ? icono(o.ico, 'grande') : ''}<div class="k">${o.k || ''}</div><div class="t">${em(o.t)}</div>${o.d ? `<div class="d">${o.d}</div>` : ''}${o.sw ? `<div class="sw">${o.sw.map((c) => `<i style="background:${c}"></i>`).join('')}</div>` : ''}${o.img ? `<img src="${o.img}" style="width:100%;margin-top:8px">` : ''}`, o.pos, 'tarjeta ' + (o.cls || '') + (o.ico ? ' con-ico' : ''), o.delay || 0); pop(n, o.delay || 0); return n; };
   X.marcar = (id, cls, on = true) => tj.querySelector(`[data-id="${id}"]`)?.classList.toggle(cls, on);
-  X.dato = (id, o) => { const n = pieza(id, `<div class="v">0<small>${o.suf || ''}</small></div><div class="l">${o.l}</div>${o.f ? `<div class="fuente" style="margin-top:8px">${o.f}</div>` : ''}`, o.pos, 'dato', o.delay || 0);
+  // dato: icono con anillo de medida (o.p 0–1) + cifra que se decodifica; al pasar el cursor muestra la lectura (o.det)
+  X.dato = (id, o) => { const ring = o.p != null ? `<svg class="anillo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle class="arc" cx="50" cy="50" r="44" pathLength="100" style="stroke-dasharray:0 100"/></svg>` : '';
+    const n = pieza(id, `<div class="d-ico">${ring}${o.ico ? icono(o.ico) : ''}</div><div class="v">0<small>${o.suf || ''}</small></div><div class="l">${o.l}</div>${o.det ? `<div class="det">${o.det}</div>` : ''}${o.f ? `<div class="fuente" style="margin-top:8px">${o.f}</div>` : ''}`, o.pos, 'dato' + (o.det ? ' inter' : ''), o.delay || 0);
     const v = n.querySelector('.v').firstChild, c = { x: 0 }, fmt = (x) => x.toLocaleString('es-CO', { minimumFractionDigits: o.dec || 0, maximumFractionDigits: o.dec || 0 });
-    if (X.R.rapido) v.textContent = fmt(o.v); else gsap.to(c, { x: o.v, duration: 1.8, delay: (o.delay || 0) + 0.2, ease: 'expo.out', onUpdate: () => (v.textContent = fmt(c.x)) }); return n; };
-  X.lista = (id, o) => { const n = pieza(id, o.items.map((t, k) => `<div><span>${o.n ? o.n[k] : String(k + 1).padStart(2, '0')}</span>${em(t)}</div>`).join(''), o.pos, 'lista', 0, false);
-    if (!X.R.rapido) gsap.from(n.children, { x: -40, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: o.stagger ?? 0.14, delay: o.delay || 0.1 }); return n; };
+    const arc = n.querySelector('.arc'), fin = Math.round((o.p || 0) * 100);
+    if (X.R.rapido) { v.textContent = fmt(o.v); if (arc) arc.style.strokeDasharray = `${fin} 100`; }
+    else { gsap.to(c, { x: o.v, duration: 1.8, delay: (o.delay || 0) + 0.2, ease: 'expo.out', onUpdate: () => (v.textContent = fmt(c.x)) }); if (arc) gsap.to(arc, { strokeDasharray: `${fin} 100`, duration: 2, delay: (o.delay || 0) + 0.3, ease: 'expo.out' }); pop(n, o.delay || 0); }
+    return n; };
+  // lista: cada fila con icono flat; al pasar el cursor la fila se enciende
+  X.lista = (id, o) => { const n = pieza(id, o.items.map((t, k) => `<div class="${o.ico ? 'inter' : ''}">${o.ico ? icono(o.ico[k], 'chico') : ''}<span>${o.n ? o.n[k] : String(k + 1).padStart(2, '0')}</span>${em(t)}</div>`).join(''), o.pos, 'lista' + (o.ico ? ' con-ico' : ''), 0, false);
+    if (!X.R.rapido) { gsap.from(n.children, { x: -40, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: o.stagger ?? 0.14, delay: o.delay || 0.1 }); pop(n, o.delay || 0.1); } return n; };
   X.foto = (id, o) => { const media = o.video ? `<video src="${o.video}" poster="${o.poster || ''}" autoplay muted loop playsinline></video>` : `<img src="${o.src}" alt="">`;
     const n = pieza(id, `${media}${o.cap ? `<figcaption>${o.cap}</figcaption>` : ''}`, o.pos, 'foto ' + (o.cls || ''), 0, false);
     if (!X.R.rapido) { gsap.from(n, { clipPath: 'inset(100% 0 0 0)', duration: 1.3, delay: o.delay || 0, ease: 'expo.inOut' }); gsap.from(n.firstChild, { scale: 1.25, duration: 4, delay: o.delay || 0, ease: 'power2.out' }); } return n; };
-  X.pantalla = (id, src, cap) => { const n = pieza(id, `<figure class="foto"><img src="${src}" alt="">${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`, {}, 'pantalla', 0, false); tj.prepend(n);
+  X.pantalla = (id, src, cap) => { const n = pieza(id, `<figure class="foto"><img src="${src}" alt="">${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`, {}, 'pantalla', 0, false); const ant = [...tj.querySelectorAll('.pantalla')].filter((x) => x !== n).pop(); if (ant) ant.after(n); else tj.prepend(n);
     if (!X.R.rapido) { gsap.from(n, { opacity: 0, duration: 1.2 }); } gsap.fromTo(n.querySelector('img'), { scale: 1.12 }, { scale: 1, duration: 12, ease: 'none' }); return n; };
 
   // ---- piezas del guion
-  X.perfiles = () => pieza('perf', `<div class="perfil" data-p="fam"><img src="./img/hoy/piscina.jpg" alt=""><div class="kick">Perfil 01</div><h3>Familias</h3><div class="nec"></div></div>
-    <div class="perfil" data-p="par"><img src="./img/hoy/deck.jpg" alt=""><div class="kick">Perfil 02</div><h3>Parejas</h3><div class="nec"></div></div>`, {}, 'perfiles');
-  X.necesidades = (p, items, d = 0) => { const c = tj.querySelector(`.perfil[data-p="${p}"] .nec`); if (!c || c.children.length) return; c.innerHTML = items.map((t) => `<span>${t}</span>`).join('');
-    if (!X.R.rapido) gsap.from(c.children, { y: 20, opacity: 0, duration: 0.7, stagger: 0.18, delay: d, ease: 'expo.out' }); };
-  X.materias = () => { const n = pieza('mat3', '<div class="t1">tierra</div><div class="t2">fibra</div><div class="t3">verde</div>', {}, 'materias', 0, false);
-    if (!X.R.rapido) gsap.from(n.children, { yPercent: 80, opacity: 0, filter: 'blur(14px)', duration: 1.1, stagger: 0.32, ease: 'expo.out', clearProps: 'filter' }); return n; };
-  X.tejido = () => { const H = [], V = []; for (let k = 0; k < 14; k++) H.push(`<line x1="0" x2="1600" y1="${60 + k * 60}" y2="${60 + k * 60}" stroke="#ff7444" stroke-width="2" opacity=".35"/>`); for (let k = 0; k < 24; k++) V.push(`<line y1="0" y2="900" x1="${40 + k * 66}" x2="${40 + k * 66}" stroke="#e6bd7a" stroke-width="2" opacity=".28"/>`);
+  // perfiles: dos mitades que se expanden al pasar el cursor; necesidades como fichas con icono
+  X.perfiles = () => { const n = pieza('perf', `<div class="perfil inter" data-p="fam"><img src="./img/r/fam-camarote.jpg" alt="">${icono('familia', 'perf-ico')}<div class="kick">Perfil 01</div><h3>Familias</h3><div class="nec"></div></div>
+    <div class="perfil inter" data-p="par"><img src="./img/r/par-jardin.jpg" alt="">${icono('pareja', 'perf-ico')}<div class="kick">Perfil 02</div><h3>Parejas</h3><div class="nec"></div></div>`, {}, 'perfiles'); pop(n, 0.3); return n; };
+  X.necesidades = (p, items, d = 0) => { const c = tj.querySelector(`.perfil[data-p="${p}"] .nec`); if (!c || c.children.length) return;
+    c.innerHTML = items.map(([ic, t]) => `<span>${icono(ic, 'chico')}${t}</span>`).join('');
+    if (!X.R.rapido) { gsap.from(c.children, { y: 30, opacity: 0, scale: 0.8, duration: 0.8, stagger: 0.2, delay: d, ease: 'back.out(1.8)' }); pop(c, d); } };
+  // tres materias: palabras gigantes con icono; al pasar el cursor el modelo 3D enciende esa materia
+  const REM = { tierra: /terracota|r[uú]stico|estuco|guardaescoba|cotto/i, fibra: /rat[aá]n|rattan|jacinto|palma|bamb|persiana|cannage|cuerda/i, verde: /plantas|eucalipto|oliva|verde|ceren/i };
+  X.materias = () => { const n = pieza('mat3', ['tierra', 'fibra', 'verde'].map((m, k) => `<div class="t${k + 1} inter" data-m="${m}">${icono(m, 'mat-ico')}<b>${m}</b></div>`).join(''), {}, 'materias', 0, false);
+    n.querySelectorAll('[data-m]').forEach((e) => { e.onmouseenter = () => { n.classList.add('foco'); e.classList.add('on'); resaltarEn3D(REM[e.dataset.m]); }; e.onmouseleave = () => { n.classList.remove('foco'); e.classList.remove('on'); resaltarEn3D(null); }; });
+    if (!X.R.rapido) { gsap.from(n.children, { yPercent: 80, opacity: 0, filter: 'blur(14px)', duration: 1.1, stagger: 0.32, ease: 'expo.out', clearProps: 'filter' }); pop(n, 0.2); } return n; };
+  X.tejido = () => { const H = [], V = []; for (let k = 0; k < 14; k++) H.push(`<line x1="0" x2="1600" y1="${60 + k * 60}" y2="${60 + k * 60}" stroke="#fbf8f3" stroke-width="1" opacity=".28"/>`); for (let k = 0; k < 24; k++) V.push(`<line y1="0" y2="900" x1="${40 + k * 66}" x2="${40 + k * 66}" stroke="#fbf8f3" stroke-width="1" opacity=".18"/>`);
     const n = pieza('tejido', `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${H.join('')}${V.join('')}</svg>`, {}, 'tejido', 0, false);
     n.querySelectorAll('line').forEach((l) => { const len = 1600; l.style.strokeDasharray = len; l.style.strokeDashoffset = X.R.rapido ? 0 : len; });
     if (!X.R.rapido) gsap.to(n.querySelectorAll('line'), { strokeDashoffset: 0, duration: 1.6, ease: 'expo.inOut', stagger: { each: 0.03, from: 'random' } }); return n; };
-  X.venn = (id, pos) => { const c = (cx, cy, col, t) => `<circle cx="${cx}" cy="${cy}" r="120" fill="${col}" fill-opacity=".28" stroke="${col}" stroke-width="2"/><text x="${cx + (cx - 250) * 0.5}" y="${cy + (cy - 230) * 0.55}" text-anchor="middle" fill="${col}" style="font:800 26px Manrope;letter-spacing:-.04em">${t}</text>`;
-    const n = pieza(id, `<svg viewBox="0 0 500 460" class="venn">${c(180, 190, '#ff7444', 'tierra')}${c(320, 190, '#e6bd7a', 'fibra')}${c(250, 310, '#a9c46c', 'verde')}<text x="250" y="236" text-anchor="middle" fill="#f2ece3" style="font:500 13px JetBrains Mono;letter-spacing:.2em">SISTEMA</text></svg>`, pos, '', 0, false);
-    if (!X.R.rapido) gsap.from(n.querySelectorAll('circle'), { scale: 0, transformOrigin: '50% 50%', duration: 1.2, stagger: 0.25, ease: 'back.out(1.6)' }); return n; };
-  X.compara = () => pieza('cmp', `
-    <div class="lado"><figure class="foto"><img src="./img/revit/render-camarote.jpg" alt=""><figcaption>Habitación familiar</figcaption></figure><div><h4>Familia · <em>densidad</em></h4><div class="filas"><div><b>Organización</b>vertical: camarotes, almacenamiento integrado</div><div><b>Escala</b>mobiliario compacto y plegable</div><div><b>Habitabilidad</b>convivencia y privacidad graduada</div></div></div></div>
-    <div class="lado"><figure class="foto"><img src="./img/renders/render-habitacion-noche.jpg" alt=""><figcaption>Habitación para parejas</figcaption></figure><div><h4>Pareja · <em>intimidad</em></h4><div class="filas"><div><b>Organización</b>más espacio para el descanso y el entorno</div><div><b>Escala</b>cama amplia, piezas de mayor formato</div><div><b>Habitabilidad</b>luz regulada, intimidad y vistas</div></div></div></div>`, {}, 'compara');
+  // sistema: tres círculos que se cruzan; cursor = crece y lista sus materiales; clic = se enciende en el modelo 3D
+  const MATS = { tierra: ['Barro cocido', 'Terracota', 'Estuco', 'Baldosa de barro'], fibra: ['Ratán', 'Bambú', 'Esterillas', 'Cannage'], verde: ['Plantas vivas', 'Cerámica oliva', 'Vistas al bosque'] };
+  X.venn = (id, pos) => {
+    const n = pieza(id, `<div class="venn2"><svg class="orbita" viewBox="0 0 400 400"><circle cx="200" cy="200" r="196"/>${[0, 120, 240].map((a) => `<circle class="sat" r="5" cx="200" cy="4" transform="rotate(${a} 200 200)"/>`).join('')}</svg>
+      ${['tierra', 'fibra', 'verde'].map((m) => `<div class="vc inter ${m}" data-m="${m}">${icono(m, 'vc-ico')}<b>${m}</b><ul>${MATS[m].map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}
+      <div class="centro"><span>sistema</span><small>tierra × fibra × verde</small></div></div>`, pos, '', 0, false);
+    n.querySelectorAll('.vc').forEach((c) => { c.onmouseenter = () => n.firstChild.classList.add('foco-' + c.dataset.m); c.onmouseleave = () => n.firstChild.classList.remove('foco-' + c.dataset.m);
+      c.onclick = (ev) => { ev.stopPropagation(); const on = !c.classList.contains('sel'); n.querySelectorAll('.vc').forEach((x) => x.classList.remove('sel')); c.classList.toggle('sel', on); resaltarEn3D(on ? REM[c.dataset.m] : /terracota|cotto|rat[aá]n|rattan|bamb|plantas|oliva/i); }; });
+    if (!X.R.rapido) { gsap.from(n.querySelectorAll('.vc'), { scale: 0, duration: 1.2, stagger: 0.25, ease: 'back.out(1.6)' }); gsap.from(n.querySelector('.centro'), { scale: 0, opacity: 0, duration: 0.8, delay: 1, ease: 'back.out(2)' }); pop(n, 0.4); }
+    return n; };
+  // comparación: filas con icono; al pasar el cursor por una fila se ilumina la misma fila del otro lado
+  const lado = (img, cap, tit, filas) => `<div class="lado"><figure class="foto"><img src="${img}" alt=""><figcaption>${cap}</figcaption></figure><div><h4>${tit}</h4><div class="filas">${filas.map(([ic, k, t], j) => `<div class="inter" data-f="${j}">${icono(ic, 'chico')}<span><b>${k}</b>${t}</span></div>`).join('')}</div></div></div>`;
+  X.compara = () => { const n = pieza('cmp', lado('./img/r/fam-camarote.jpg', 'Habitación familiar', 'Familia · <em>densidad</em>', [['camarote', 'Organización', 'vertical: camarotes, almacenamiento integrado'], ['plegable', 'Escala', 'mobiliario compacto y plegable'], ['convivencia', 'Habitabilidad', 'convivencia y privacidad graduada']])
+      + lado('./img/r/par-dia.jpg', 'Habitación para parejas', 'Pareja · <em>intimidad</em>', [['estadia', 'Organización', 'más espacio para el descanso y el entorno'], ['mobiliario', 'Escala', 'cama amplia, piezas de mayor formato'], ['luz', 'Habitabilidad', 'luz regulada, intimidad y vistas']]), {}, 'compara');
+    n.querySelectorAll('[data-f]').forEach((f) => { f.onmouseenter = () => n.querySelectorAll(`[data-f="${f.dataset.f}"]`).forEach((x) => x.classList.add('on')); f.onmouseleave = () => n.querySelectorAll('[data-f]').forEach((x) => x.classList.remove('on')); });
+    pop(n, 0.3); return n; };
+  X.triptico = (id, items) => { const n = pieza(id, items.map(([s, c]) => `<figure class="foto"><img src="${s}" alt=""><figcaption>${c}</figcaption></figure>`).join(''), {}, 'triptico', 0, false); n.style.setProperty('--n', items.length);
+    if (!X.R.rapido) { gsap.from(n.children, { clipPath: 'inset(0 0 100% 0)', duration: 1.4, stagger: 0.18, ease: 'expo.inOut' }); gsap.from(n.querySelectorAll('img'), { scale: 1.2, duration: 5, stagger: 0.18, ease: 'power2.out' }); } return n; };
   X.comun = () => pieza('comun', 'Identidad material común · tierra · fibra · verde', {}, 'comun', 0.4);
-  X.dianoche = (fase) => { const n = pieza('dn', `<figure class="foto d"><img src="./img/renders/render-habitacion-dia.jpg" alt=""></figure><figure class="foto n"><img src="./img/renders/render-habitacion-noche.jpg" alt=""></figure><i class="linea"></i><span class="et" style="left:5vw">Día · luz natural regulada</span><span class="et en" style="right:5vw;opacity:0">Noche · luz localizada</span>`, {}, 'dianoche', 0, false);
+  X.dianoche = (fase) => { const n = pieza('dn', `<figure class="foto d"><img src="./img/r/par-dia.jpg" alt=""></figure><figure class="foto n"><img src="./img/r/par-noche.jpg" alt=""></figure><i class="linea"></i><span class="et" style="left:5vw">Día · luz natural regulada</span><span class="et en" style="right:5vw;opacity:0">Noche · luz localizada</span>`, {}, 'dianoche', 0, false);
     if (fase === 'dia') { if (!X.R.rapido) gsap.from(n, { opacity: 0, duration: 1.2 }); gsap.fromTo(n.querySelector('.d img'), { scale: 1.1 }, { scale: 1, duration: 10, ease: 'none' }); }
     if (fase === 'noche') { const dur = X.R.rapido ? 0 : 3.2; gsap.to(n.querySelector('.n'), { clipPath: 'inset(0 0 0 0%)', duration: dur, ease: 'power2.inOut', delay: 0.6 }); gsap.to(n.querySelector('.linea'), { left: '0%', duration: dur, ease: 'power2.inOut', delay: 0.6, onComplete: () => gsap.to(n.querySelector('.linea'), { opacity: 0 }) }); gsap.to(n.querySelector('.en'), { opacity: 1, delay: dur + 0.6 }); }
     return n; };
@@ -99,35 +129,59 @@ export function crearX({ W, D, R, gsap }) {
     n.querySelectorAll('.tabs button').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); pintar(b.dataset.e); }));
     pintar(esp); return n; };
 
-  X.estrategias = () => pieza('estr', [
-    ['Acabados minerales', 'Inercia térmica', `Barro cocido y terracota amortiguan la oscilación entre el día y la noche: ${f1(R.ampMed)} °C de amplitud diaria media.`],
-    ['Revestimientos cerámicos', 'Humedad', `Superficies que toleran una humedad relativa media del ${f0(R.hr)} %; antideslizantes en zonas húmedas.`],
-    ['Fibras y textiles', 'Luz y acústica', `Celosías, persianas y textiles filtran una radiación de ${f1(R.fac.H)} kWh/m²·día en cubierta y absorben el sonido.`],
-  ].map(([m, a, d]) => `<div><div class="m">${m}</div><div class="a">→ ${a}</div><div class="d">${d}</div></div>`).join('') + `<div class="fuente" style="grid-column:1/-1;border:0">Open-Meteo ERA5 2023–2025 · Albán, ${f0(D.elevation)} m</div>`, {}, 'estr', 0.2);
-  X.ciclo = (pos) => { const t = [['Conservar', 'la infraestructura'], ['Durabilidad', 'de los materiales'], ['Mantener', 'y reponer']];
-    const n = pieza('ciclo', `<svg viewBox="-200 -200 400 400"><circle r="150" fill="none" stroke="rgba(242,236,227,.18)" stroke-width="2"/><circle class="arco" r="150" fill="none" stroke="#ff7444" stroke-width="3" stroke-dasharray="120 822" transform="rotate(-90)"/>
-      ${t.map(([a, b], k) => { const ang = -Math.PI / 2 + (k * 2 * Math.PI) / 3, x = Math.cos(ang) * 150, y = Math.sin(ang) * 150; return `<g transform="translate(${x},${y})"><circle r="9" fill="#ff7444"/><text y="${y < 0 ? -22 : 34}" text-anchor="middle">${a}</text><text y="${y < 0 ? -4 : 52}" text-anchor="middle" style="font:500 11px JetBrains Mono;fill:#bdb4a8;letter-spacing:.1em">${b.toUpperCase()}</text></g>`; }).join('')}
-      <text text-anchor="middle" y="6" style="font:500 12px JetBrains Mono;fill:#bdb4a8;letter-spacing:.2em">CICLO DE VIDA</text></svg>`, pos, 'ciclo', 0.2);
-    gsap.to(n.querySelector('.arco'), { rotation: 360, svgOrigin: '0 0', duration: 6, repeat: -1, ease: 'none' }); return n; };
-
-  const PASOS = [['Búsqueda', 'El huésped compara destinos'], ['Selección', 'Elige la habitación'], ['Reserva', 'Confirma su estadía'], ['Llegada', 'Primer contacto físico'], ['Estadía', 'Habita la tipología']];
-  X.servicio = (hasta = 0, llave = false) => {
-    const n = pieza('serv', `<div class="pasos">${PASOS.map(([h, p], k) => `<div class="paso"><span class="n">0${k + 1}</span><i></i><h5>${h}</h5><p>${p}</p></div>`).join('')}<div class="llave" style="left:0;width:58%;opacity:0"><span>la arquitectura entra antes de llegar</span></div></div>`, {}, 'servicio', 0.1);
-    n.querySelectorAll('.paso').forEach((p, k) => { if (k >= hasta || p.classList.contains('on')) return; X.luego(k * 0.55, () => p.classList.add('on')); });
-    if (llave) { const l = n.querySelector('.llave'); gsap.to(l, { opacity: 1, duration: X.R.rapido ? 0 : 0.8 }); if (!X.R.rapido) gsap.from(l, { scaleX: 0, transformOrigin: 'left', duration: 1, ease: 'expo.out' }); }
+  // estrategias: tarjetas con icono que se levantan; barra que mide el dato climático
+  X.estrategias = () => { const amp = R.ampMed / (D.tMax - D.tMin);
+    const n = pieza('estr', [
+      ['inercia', 'Acabados minerales', 'Inercia térmica', `Barro cocido y terracota amortiguan la oscilación entre el día y la noche.`, `${f1(R.ampMed)} °C`, 'amplitud diaria media', amp],
+      ['ceramica', 'Revestimientos cerámicos', 'Humedad', `Superficies que toleran la humedad, antideslizantes en zonas húmedas.`, `${f0(R.hr)} %`, 'humedad relativa media', R.hr / 100],
+      ['acustica', 'Fibras y textiles', 'Luz y acústica', `Celosías, persianas y textiles filtran la luz y absorben el sonido.`, `${f1(R.fac.H)} kWh`, 'por m² y día en la cubierta', R.fac.H / 7],
+    ].map(([ic, m, a, d, v, vl, p]) => `<div class="es inter">${icono(ic, 'grande')}<div class="m">${m}</div><div class="a">→ ${a}</div><div class="d">${d}</div><div class="medida"><b>${v}</b><span>${vl}</span><i><u style="--p:${p}"></u></i></div></div>`).join('') + `<div class="fuente" style="grid-column:1/-1">Open-Meteo ERA5 2023–2025 · Albán, ${f0(D.elevation)} m</div>`, {}, 'estr', 0.2);
+    if (!X.R.rapido) { gsap.from(n.querySelectorAll('.es'), { y: 60, opacity: 0, duration: 1, stagger: 0.2, ease: 'expo.out' }); gsap.from(n.querySelectorAll('.medida u'), { scaleX: 0, transformOrigin: 'left', duration: 1.6, stagger: 0.2, delay: 0.8, ease: 'expo.out' }); pop(n, 0.2); }
     return n; };
+
+  // ciclo de vida: anillo con un pulso que recorre los tres nodos; cada nodo (icono) se puede tocar y explica su criterio
+  const CICLO = [['conservar', 'Conservar', 'la infraestructura', 'La estructura curva, la implantación y las visuales se mantienen: se interviene lo interior.'],
+    ['durabilidad', 'Durabilidad', 'de los materiales', 'Minerales, cerámicos y maderas que resisten la humedad y el uso intenso de un hotel.'],
+    ['mantener', 'Mantener', 'y reponer', 'Referencias comerciales con proveedor: cada pieza se puede limpiar, reparar o reponer.']];
+  X.ciclo = (pos) => {
+    const arcos = [0, 1, 2].map((k) => { const a0 = -90 + k * 120 + 24, a1 = a0 + 72, r = 150, p = (a) => [Math.cos((a * Math.PI) / 180) * r, Math.sin((a * Math.PI) / 180) * r]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `<path class="tramo" d="M${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}" marker-end="url(#flecha)"/>`; }).join('');
+    const n = pieza('ciclo', `<svg viewBox="-200 -200 400 400"><defs><marker id="flecha" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbf8f3"/></marker></defs>
+        <circle r="150" class="pista"/>${arcos}<circle class="pulso" r="7"><animateMotion dur="5s" repeatCount="indefinite" path="M0 -150A150 150 0 1 1 -0.01 -150"/></circle></svg>
+      ${CICLO.map(([ic, a, b], k) => { const ang = -Math.PI / 2 + (k * 2 * Math.PI) / 3; return `<button class="nodo inter" data-k="${k}" style="left:${50 + Math.cos(ang) * 37.5}%;top:${50 + Math.sin(ang) * 37.5}%">${icono(ic)}<b>${a}</b><small>${b}</small></button>`; }).join('')}
+      <div class="cen"><small>ciclo de vida</small><p></p></div>`, pos, 'ciclo', 0.2);
+    const cen = n.querySelector('.cen p'), elegir = (k) => { n.querySelectorAll('.nodo').forEach((x) => x.classList.toggle('on', +x.dataset.k === k)); cen.textContent = CICLO[k][3]; if (!X.R.rapido) gsap.fromTo(cen, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5 }); };
+    n.querySelectorAll('.nodo').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); clearInterval(n._iv); elegir(+b.dataset.k); }));
+    let k = 0; elegir(0); n._iv = setInterval(() => { if (!n.isConnected) return clearInterval(n._iv); k = (k + 1) % 3; elegir(k); }, 3600);
+    if (!X.R.rapido) { gsap.from(n.querySelectorAll('.tramo'), { opacity: 0, duration: 1, stagger: 0.3 }); pop(n, 0.4); }
+    return n; };
+
+  // servicio: línea de tiempo con iconos, un pulso que la recorre y detalle al tocar cada paso
+  const PASOS = [['busqueda', 'Búsqueda', 'El huésped compara destinos', 'La tipología ya se comunica: fotos, renders y la promesa de cada habitación.'],
+    ['seleccion', 'Selección', 'Elige la habitación', 'Elige por capacidad, camas y convivencia (familia) o por privacidad y descanso (pareja).'],
+    ['reserva', 'Reserva', 'Confirma su estadía', 'La plataforma muestra las decisiones de arquitectura antes de confirmar.'],
+    ['llegada', 'Llegada', 'Primer contacto físico', 'La recepción repite el lenguaje de tierra, fibra y verde.'],
+    ['estadia', 'Estadía', 'Habita la tipología', 'La habitación cumple lo que prometió la reserva.']];
+  X.servicio = (hasta = 0, llave = false) => {
+    const n = pieza('serv', `<div class="pasos"><div class="riel"><u></u><i class="viaje"></i></div>${PASOS.map(([ic, h, p], k) => `<button class="paso inter" data-k="${k}"><span class="n">0${k + 1}</span>${icono(ic)}<h5>${h}</h5><p>${p}</p></button>`).join('')}<div class="llave" style="left:0;width:59%;opacity:0"><span>la arquitectura entra antes de llegar</span></div></div><div class="detalle"></div>`, {}, 'servicio', 0.1);
+    const det = n.querySelector('.detalle');
+    n.querySelectorAll('.paso').forEach((p) => (p.onclick = (ev) => { ev.stopPropagation(); n.querySelectorAll('.paso').forEach((x) => x.classList.toggle('sel', x === p)); const P = PASOS[+p.dataset.k]; det.innerHTML = `${icono(P[0], 'chico')}<span><b>${P[1]}</b> · ${P[3]}</span>`; gsap.fromTo(det, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }); }));
+    n.querySelectorAll('.paso').forEach((p, k) => { if (k >= hasta || p.classList.contains('on')) return; X.luego(k * 0.55, () => { p.classList.add('on'); if (!X.R.rapido) gsap.fromTo(p.querySelector('.ico'), { scale: 0.4, rotate: -30 }, { scale: 1, rotate: 0, duration: 0.8, ease: 'back.out(2.4)' }); }); });
+    gsap.to(n.querySelector('.riel u'), { scaleX: hasta / 5, duration: X.R.rapido ? 0 : Math.max(0.01, hasta * 0.55), ease: 'none' });
+    if (hasta) n.classList.add('vivo');
+    if (llave) { const l = n.querySelector('.llave'); gsap.to(l, { opacity: 1, duration: X.R.rapido ? 0 : 0.8 }); if (!X.R.rapido) gsap.from(l, { scaleX: 0, transformOrigin: 'left', duration: 1, ease: 'expo.out' }); n.querySelectorAll('.paso').forEach((p, k) => p.classList.toggle('arq', k < 3)); }
+    pop(n, 0.1); return n; };
 
   // plataforma de reservas (prototipo): la elección de tipología con las decisiones de arquitectura
   const HAB = {
-    familia: { t: 'Habitación familiar', chips: ['Familias', 'Camarotes', 'Convivencia'], img: ['./img/revit/render-camarote.jpg', './img/revit/camarote-perspectiva.jpg', './img/revit/hab-completa-b.jpg'],
+    familia: { t: 'Habitación familiar', chips: ['Familias', 'Camarotes', 'Convivencia'], img: ['./img/r/fam-camarote.jpg', './img/r/fam-celosia.jpg', './img/r/fam-ventana.jpg', './img/r/fam-tv.jpg'],
       li: ['Camarotes en roble y ratán: más plazas sin perder circulación', 'Almacenamiento integrado en el mobiliario', 'Superficies de trabajo plegables', 'Celosías de barro y divisiones tejidas: privacidad dentro del espacio compartido'] },
-    pareja: { t: 'Habitación para parejas', chips: ['2 huéspedes', 'Privacidad', 'Descanso'], img: ['./img/renders/render-habitacion-noche.jpg', './img/renders/render-habitacion-dia.jpg', './img/renders/render-escritorio.jpg'],
+    pareja: { t: 'Habitación para parejas', chips: ['2 huéspedes', 'Privacidad', 'Descanso'], img: ['./img/r/par-dia.jpg', './img/r/par-jardin.jpg', './img/r/par-noche.jpg', './img/r/par-escritorio.jpg'],
       li: ['Más espacio para la intimidad, el descanso y el entorno', 'Luz natural regulada con celosías y persianas de bambú', 'Iluminación localizada para la noche', 'Baño en cerámica terracota, mármol y grifería dorada'] },
   };
   X.reservas = (modo = 'buscar') => {
     const n = pieza('res', `<div class="barra"><i></i><i></i><i></i><div class="url">reservas · hacienda namay — prototipo</div></div>
       <div class="top"><div class="lg">namay<span>.</span></div><div class="busca"><div><small>Destino</small>Albán, Cundinamarca</div><div><small>Cuándo</small>Fin de semana</div><div><small>Viajo</small><span class="vj">—</span></div></div></div>
-      <div class="cuerpo"><div class="lado"><h6>¿Con quién viajas?</h6><button class="op" data-m="familia"><span class="ic">F</span><span><b>En familia</b><small>capacidad · camas · convivencia</small></span></button><button class="op" data-m="pareja"><span class="ic">P</span><span><b>En pareja</b><small>privacidad · intimidad · descanso</small></span></button></div><div class="det"></div></div>`,
+      <div class="cuerpo"><div class="lado"><h6>¿Con quién viajas?</h6><button class="op" data-m="familia">${icono('familia', 'res-ico')}<span><b>En familia</b><small>capacidad · camas · convivencia</small></span></button><button class="op" data-m="pareja">${icono('pareja', 'res-ico')}<span><b>En pareja</b><small>privacidad · intimidad · descanso</small></span></button></div><div class="det"></div></div>`,
       {}, 'res inter', 0, false);
     if (!X.R.rapido && !n.dataset.vista) gsap.from(n, { y: 80, scale: 0.92, opacity: 0, duration: 1.2, ease: 'expo.out' });
     n.dataset.vista = 1;

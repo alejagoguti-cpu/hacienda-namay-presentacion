@@ -27,6 +27,7 @@ const PT_CEL = pts('hab', [{ t: 'Celosía de barro', sub: 'privacidad graduada',
 const PT_BAN = pts('ban', [{ t: 'Revestimiento cerámico', sub: 'terracota', p: [-0.5, 2.1, 0.9] }, { t: 'Piso antideslizante', sub: 'baldosa', p: [0.6, 0.3, 0.9] }, { t: 'Nicho integrado', sub: 'almacenamiento', p: [-0.9, 1.3, 1.45] }]);
 const PT_BAN2 = pts('ban', [{ t: 'Mármol', sub: 'mesón', p: [0.25, 1.05, -0.65] }, { t: 'Grifería dorada', sub: 'ducha', p: [-0.2, 2.15, 0] }, { t: 'Fibra natural', sub: 'lámpara de mimbre', p: [0.6, 2.3, -0.35] }]);
 
+const R_ = (n) => `./img/r/${n}.jpg`;
 const L = (o) => ({ left: '6vw', top: '28vh', width: '48vw', ...o });
 
 export function guion({ D, R }) {
@@ -42,8 +43,8 @@ export function guion({ D, R }) {
       X.luego(3.4, () => { X.corte(); X.quitar('ap'); X.titulo('nm', 'Hacienda *Namay*', { kick: `Albán · ${f0(D.elevation)} m s. n. m.`, pos: L({ top: '62vh' }) }); }); } });
   add({ w: { cam: CAM.llegada, velo: 0.2 },
     t: 'Una finca de descanso que cuenta con una infraestructura consolidada, una relación privilegiada con el paisaje y una valoración de 4,9 sobre 5 por parte de sus visitantes.',
-    a: (X) => { X.lista('fort', { pos: { left: '6vw', top: '30vh' }, items: ['Infraestructura *consolidada*', 'Relación privilegiada con el *paisaje*'], n: ['01', '02'] });
-      X.dato('49', { v: 4.9, dec: 1, suf: '/5', l: 'valoración de sus visitantes', pos: { right: '7vw', top: '30vh' }, delay: 0.5 }); } });
+    a: (X) => { X.lista('fort', { pos: { left: '6vw', top: '30vh' }, items: ['Infraestructura *consolidada*', 'Relación privilegiada con el *paisaje*'], n: ['01', '02'], ico: ['implantacion', 'vista'] });
+      X.dato('49', { v: 4.9, dec: 1, suf: '/5', ico: 'estrella', p: 4.9 / 5, l: 'valoración de sus visitantes', pos: { right: '7vw', top: '30vh' }, delay: 0.5 }); } });
   add({ w: { cam: CAM.alto, velo: 0.35 },
     t: 'El potencial de la hacienda ya existe. Nuestro interés fue determinar cómo, desde la arquitectura interior, podíamos potenciarlo.',
     a: (X) => X.titulo('pot', 'El potencial *ya existe*', { kick: 'punto de partida', bajada: '¿Cómo potenciarlo desde la *arquitectura interior*?' }) });
@@ -57,23 +58,23 @@ export function guion({ D, R }) {
       X.titulo('int', 'Afuera, *todo*. Adentro, aún no.', { kick: 'los interiores', pos: L({ top: '34vh', width: '42vw' }) }); } });
   add({ w: { cam: CAM.valle, velo: 0.55 },
     t: 'A esto se suman unas condiciones climáticas particulares: humedad elevada, variaciones térmicas entre el día y la noche y una incidencia solar que condiciona la habitabilidad.',
-    a: (X) => { X.dato('hr', { v: R.hr, suf: '%', l: 'humedad relativa media', pos: { left: '6vw', top: '34vh' } });
-      X.dato('amp', { v: R.ampMed, dec: 1, suf: '°C', l: 'variación media entre el día y la noche', pos: { left: '37vw', top: '34vh' }, delay: 0.35 });
-      X.dato('sol', { v: R.fac.H, dec: 1, suf: 'kWh', l: 'radiación diaria por m² sobre la cubierta', pos: { left: '68vw', top: '34vh' }, delay: 0.7, f: 'Open-Meteo ERA5 2023–2025' }); } });
+    a: (X) => { X.dato('hr', { v: R.hr, suf: '%', ico: 'humedad', p: R.hr / 100, l: 'humedad relativa media', pos: { left: '6vw', top: '34vh' } });
+      X.dato('amp', { v: R.ampMed, dec: 1, suf: '°C', ico: 'dianoche', p: R.ampMed / (D.tMax - D.tMin), l: 'variación media entre el día y la noche', pos: { left: '37vw', top: '34vh' }, delay: 0.35 });
+      X.dato('sol', { v: R.fac.H, dec: 1, suf: 'kWh', ico: 'sol', p: R.fac.H / 7, l: 'radiación diaria por m² sobre la cubierta', pos: { left: '68vw', top: '34vh' }, delay: 0.7, f: 'Open-Meteo ERA5 2023–2025' }); } });
   add({ w: { velo: 0.7 }, t: 'Pero el factor que realmente determinó nuestra intervención fue el usuario.',
     a: (X) => { X.corte(); X.temblor(); X.mega('usr', 'el <em>usuario</em>', 'el factor que determinó la intervención', 'chica'); } });
   add({ dir: 'Activar los dos perfiles de huéspedes.', w: { velo: 0.9 },
     t: 'Identificamos dos perfiles potenciales: las familias y las parejas. Ambos llegan al mismo destino, pero tienen necesidades de alojamiento diferentes.',
-    a: (X) => X.perfiles() });
+    ret: true, a: (X) => X.perfiles() });
   add({ mantener: true, t: 'Una familia necesita capacidad, flexibilidad y espacios de convivencia. Una pareja prioriza la privacidad, la intimidad y el descanso.',
-    a: (X) => { X.necesidades('fam', ['Capacidad', 'Flexibilidad', 'Convivencia']); X.necesidades('par', ['Privacidad', 'Intimidad', 'Descanso'], 1.6); } });
+    a: (X) => { X.necesidades('fam', [['capacidad', 'Capacidad'], ['flexible', 'Flexibilidad'], ['convivencia', 'Convivencia']]); X.necesidades('par', [['privacidad', 'Privacidad'], ['intimidad', 'Intimidad'], ['descanso', 'Descanso']], 1.6); } });
   add({ w: { cam: CAM.conjunto, velo: 0.6 }, t: 'Esta diferencia nos llevó a replantear el programa interior y desarrollar dos tipologías de habitación.',
     a: (X) => { X.corte(); X.mega('2t', '<em>2</em>', 'tipologías de habitación'); } });
   add({ w: { velo: 0.4 },
     t: 'Nuestra propuesta de valor consiste en convertir esa diferenciación espacial en una ventaja competitiva para Hacienda Namay, conservando su infraestructura y concentrando la intervención en aquellos componentes que inciden directamente sobre la experiencia del huésped.',
     a: (X) => { X.titulo('pv', 'Diferenciación espacial → *ventaja competitiva*', { kick: 'propuesta de valor', cls: 'chico', pos: L({ top: '22vh', width: '52vw' }) });
-      X.tarjeta('pv1', { k: 'Se conserva', t: 'La infraestructura', pos: { left: '6vw', top: '58vh' }, delay: 0.6 });
-      X.tarjeta('pv2', { k: 'Se interviene', t: 'Lo que vive *el huésped*', pos: { left: '33vw', top: '58vh' }, delay: 0.9, cls: 'on' }); } });
+      X.tarjeta('pv1', { ico: 'conservar', k: 'Se conserva', t: 'La infraestructura', pos: { left: '6vw', top: '58vh' }, delay: 0.6 });
+      X.tarjeta('pv2', { ico: 'estadia', k: 'Se interviene', t: 'Lo que vive *el huésped*', pos: { left: '33vw', top: '58vh' }, delay: 0.9, cls: 'on' }); } });
   add({ w: { cam: CAM.orbita, velo: 0.35 },
     t: 'Para lograrlo, necesitábamos un concepto capaz de mantener la unidad arquitectónica del conjunto sin limitar las particularidades de cada espacio.',
     a: (X) => X.titulo('uni', 'La *unidad* del conjunto, la *particularidad* de cada espacio', { kick: 'un concepto', cls: 'chico' }) });
@@ -86,53 +87,50 @@ export function guion({ D, R }) {
     t: 'Tierra tejida surge de una lectura del territorio y de la posibilidad de reinterpretar sus cualidades materiales dentro de una arquitectura contemporánea.',
     a: (X) => X.titulo('lec', 'Leer el *territorio*, reinterpretar su *materia*', { kick: '02 · tierra tejida', cls: 'chico', pos: L({ top: '64vh', width: '46vw' }) }) });
   add({ w: { velo: 0.55 }, t: 'Trabajamos con tres componentes: tierra, fibra y verde.', a: (X) => X.materias() });
-  add({ dir: 'Activar progresivamente las capas de materialidad.', w: { cam: CAM.cabecero, resaltar: TIERRA, foco: 80, velo: 0.1 },
+  add({ dir: 'Activar progresivamente las capas de materialidad.', w: { velo: 0, foco: 0 },
     t: 'La tierra aporta peso, textura y continuidad mediante el barro cocido y la terracota.',
-    a: (X) => X.tarjeta('m1', { k: 'Tierra', t: 'Peso · textura · continuidad', d: 'barro cocido y terracota', sw: ['#8b5a3c', '#b07a58', '#623022'], pos: { left: '6vw', top: '24vh' }, cls: 'on' }) });
-  add({ mantener: true, w: { cam: CAM.tv, resaltar: FIBRA }, t: 'La fibra introduce ligereza, transparencia y diferentes posibilidades de filtración a través del ratán, el bambú y las esterillas.',
-    a: (X) => { X.marcar('m1', 'on', false); X.tarjeta('m2', { k: 'Fibra', t: 'Ligereza · transparencia · filtración', d: 'ratán, bambú y esterillas', sw: ['#cda377', '#8a5433', '#dfab63'], pos: { left: '6vw', top: '50vh' }, cls: 'fibra on' }); } });
-  add({ mantener: true, w: { cam: CAM.plantas, resaltar: VERDE }, t: 'El verde establece una relación con el paisaje que rodea la hacienda.',
-    a: (X) => { X.marcar('m2', 'on', false); X.tarjeta('m3', { k: 'Verde', t: 'Relación con el paisaje', d: 'plantas vivas y cerámica oliva', sw: ['#465221', '#667063', '#89885d'], pos: { right: '6vw', top: '24vh' }, cls: 'verde on' }); } });
-  add({ w: { cam: CAM.conjunto, resaltar: /terracota|r[uú]stico|estuco|cotto|rat[aá]n|rattan|bamb|plantas|oliva/i, foco: 120, velo: 0.35 },
+    a: (X) => { X.pantalla('pm1', R_('fam-celosia')); X.tarjeta('m1', { ico: 'tierra', k: '01 · Tierra', t: 'Peso · textura · continuidad', d: 'barro cocido y terracota', sw: ['#8b5a3c', '#b07a58', '#623022'], pos: { left: '6vw', top: '20vh' }, cls: 'on' }); } });
+  add({ mantener: true, t: 'La fibra introduce ligereza, transparencia y diferentes posibilidades de filtración a través del ratán, el bambú y las esterillas.',
+    a: (X) => { X.pantalla('pm2', R_('fam-ventana')); X.marcar('m1', 'on', false); X.tarjeta('m2', { ico: 'fibra', k: '02 · Fibra', t: 'Ligereza · transparencia · filtración', d: 'ratán, bambú y esterillas', sw: ['#cda377', '#8a5433', '#dfab63'], pos: { left: '6vw', top: '52vh' }, cls: 'fibra on' }); } });
+  add({ mantener: true, t: 'El verde establece una relación con el paisaje que rodea la hacienda.',
+    a: (X) => { X.pantalla('pm3', R_('par-jardin')); X.marcar('m2', 'on', false); X.tarjeta('m3', { ico: 'verde', k: '03 · Verde', t: 'Relación con el paisaje', d: 'plantas vivas, jardín interior y vistas', sw: ['#465221', '#667063', '#89885d'], pos: { right: '6vw', top: '20vh' }, cls: 'verde on' }); } });
+  add({ w: { cam: CAM.conjunto, resaltar: /terracota|r[uú]stico|estuco|cotto|rat[aá]n|rattan|bamb|plantas|oliva/i, foco: 120, velo: 0.45 },
     t: 'La combinación de estos componentes nos permitió construir un sistema de diseño aplicable a diferentes espacios y escalas de intervención.',
     a: (X) => { X.venn('venn', { right: '6vw', top: '20vh' }); X.titulo('sis', 'Un *sistema* de diseño', { kick: 'espacios y escalas', cls: 'chico', pos: L({ top: '62vh', width: '40vw' }) }); } });
   add({ w: { cam: CAM.orbita, corte: null, corteDur: 3.5, resaltar: null, foco: 0, velo: 0.3 },
     t: 'Desde la ética del diseño, decidimos conservar la estructura existente. La configuración curva del conjunto, su implantación y sus visuales ya constituyen activos arquitectónicos.',
     a: (X) => { X.titulo('eti', 'Conservar la *estructura*', { kick: 'ética del diseño', cls: 'chico', pos: L({ top: '22vh', width: '40vw' }) });
-      X.lista('act', { pos: { left: '6vw', top: '48vh' }, items: ['Configuración *curva*', '*Implantación*', '*Visuales*'], n: ['A1', 'A2', 'A3'], delay: 0.5 }); } });
+      X.lista('act', { pos: { left: '6vw', top: '48vh' }, items: ['Configuración *curva*', '*Implantación*', '*Visuales*'], n: ['A1', 'A2', 'A3'], ico: ['curva', 'implantacion', 'vista'], delay: 0.5 }); } });
   add({ w: { velo: 0.6 }, t: 'Nuestra intervención debía potenciar estas condiciones.', a: (X) => X.titulo('ptn', '*Potenciar*, no reemplazar', { centro: true, pos: { top: '42vh' } }) });
-  add({ dir: 'Acercamiento tridimensional a la habitación familiar.', w: { cam: CAM.habAerea, corte: PISO, foco: 80, velo: 0.1 },
+  add({ dir: 'Acercamiento tridimensional a la habitación familiar.', w: { cam: CAM.habAerea, corte: PISO, foco: 80, velo: 0 },
     t: 'En la habitación familiar, la variable determinante fue la densidad de ocupación.',
-    a: (X) => X.titulo('den', 'Densidad de *ocupación*', { kick: 'habitación familiar', cls: 'chico', pos: L({ top: '20vh', width: '34vw' }) }) });
+    a: (X) => { X.pantalla('hf', R_('fam-camarote'), 'Habitación familiar'); X.titulo('den', 'Densidad de *ocupación*', { kick: 'habitación familiar', cls: 'chico', pos: L({ top: '16vh', width: '34vw' }) }); } });
   add({ mantener: true, t: 'El reto consistía en incorporar una mayor cantidad de plazas de alojamiento sin sacrificar la superficie destinada a la circulación y la convivencia.',
-    a: (X) => { X.tarjeta('r1', { k: 'Más', t: 'Plazas de alojamiento', pos: { left: '6vw', top: '52vh' }, cls: 'on' }); X.tarjeta('r2', { k: 'Sin perder', t: 'Circulación y convivencia', pos: { left: '6vw', top: '70vh' }, delay: 0.4 }); } });
-  add({ w: { cam: CAM.cama, puntos: PT_HAB, velo: 0.05 },
-    t: 'Por eso trabajamos el mobiliario desde la dimensión vertical, incorporando camarotes en roble y ratán, almacenamiento integrado y superficies de trabajo plegables.',
-    a: (X) => { X.titulo('ver', 'La dimensión *vertical*', { kick: 'mobiliario', cls: 'chico', pos: L({ top: '18vh', width: '34vw' }) });
-      X.foto('cam', { src: './img/revit/render-camarote.jpg', cap: 'Camarote en roble y ratán', pos: { right: '5vw', bottom: '9vh', width: '28vw', height: '34vh' }, delay: 0.5 }); } });
+    a: (X) => { X.tarjeta('r1', { ico: 'camarote', k: 'Más', t: 'Plazas de alojamiento', pos: { left: '6vw', top: '46vh' }, cls: 'on' }); X.tarjeta('r2', { ico: 'convivencia', k: 'Sin perder', t: 'Circulación y convivencia', pos: { left: '6vw', top: '67vh' }, delay: 0.4 }); } });
+  add({ t: 'Por eso trabajamos el mobiliario desde la dimensión vertical, incorporando camarotes en roble y ratán, almacenamiento integrado y superficies de trabajo plegables.',
+    a: (X) => { X.pantalla('hv', R_('fam-celosia')); X.titulo('ver', 'La dimensión *vertical*', { kick: 'mobiliario', cls: 'chico', pos: L({ top: '16vh', width: '34vw' }) });
+      X.lista('mv', { pos: { left: '6vw', top: '44vh' }, items: ['Camarotes en *roble y ratán*', 'Almacenamiento *integrado*', 'Superficies *plegables*'], ico: ['camarote', 'almacen', 'plegable'], delay: 0.4 }); } });
   add({ mantener: true, t: 'Cada elemento responde a una necesidad funcional y, simultáneamente, forma parte de la composición arquitectónica.',
-    a: (X) => X.lista('fn', { pos: { left: '6vw', top: '44vh' }, items: ['Necesidad *funcional*', 'Composición *arquitectónica*'], n: ['=', '+'] }) });
-  add({ w: { cam: CAM.tv, puntos: PT_CEL, resaltar: /celos[ií]a|rattan|rat[aá]n|cannage/i },
-    t: 'Las celosías de barro y las divisiones tejidas nos permiten trabajar distintos grados de privacidad dentro de un espacio compartido.',
-    a: (X) => { X.titulo('prv', 'Grados de *privacidad*', { kick: 'celosías y divisiones tejidas', cls: 'chico', pos: L({ top: '20vh', width: '36vw' }) });
-      X.foto('cel', { src: './img/revit/hab-celosia-curvo.jpg', cap: 'Celosía de barro', pos: { left: '6vw', bottom: '9vh', width: '26vw', height: '32vh' }, delay: 0.4 }); } });
-  add({ dir: 'Transición hacia la habitación para parejas.', w: { resaltar: null, puntos: null, velo: 0 }, t: 'En la segunda tipología cambia la lógica de ocupación.',
-    a: (X) => { X.pantalla('pn', './img/renders/render-habitacion-noche.jpg', 'Habitación para parejas'); X.titulo('par', 'Habitación para *parejas*', { kick: 'segunda tipología', pos: L({ top: '58vh', width: '44vw' }) }); } });
+    a: (X) => { X.pantalla('hc', R_('fam-ventana')); X.tarjeta('fn', { ico: 'materialidad', k: 'Cada pieza', t: 'Necesidad funcional + composición arquitectónica', pos: { right: '6vw', bottom: '12vh' }, cls: 'panel' }); } });
+  add({ t: 'Las celosías de barro y las divisiones tejidas nos permiten trabajar distintos grados de privacidad dentro de un espacio compartido.',
+    a: (X) => { X.pantalla('hp', R_('fam-tv')); X.tarjeta('prv', { ico: 'celosia', k: 'Celosías y divisiones tejidas', t: 'Grados de privacidad en un espacio compartido', pos: { left: '6vw', bottom: '12vh' }, cls: 'panel' }); } });
+  add({ dir: 'Transición hacia la habitación para parejas.', t: 'En la segunda tipología cambia la lógica de ocupación.',
+    a: (X) => { X.pantalla('pn', R_('par-cabecero'), 'Habitación para parejas'); X.titulo('par', 'Habitación para *parejas*', { kick: 'segunda tipología', pos: L({ top: '60vh', width: '44vw' }) }); } });
   add({ t: 'Al trabajar con dos huéspedes, podemos destinar una mayor proporción del espacio a la intimidad, el descanso y la relación con el entorno.',
-    a: (X) => { X.pantalla('pd', './img/renders/render-habitacion-dia.jpg'); X.mega('2h', '<em>2</em>', 'huéspedes · <b>intimidad · descanso · entorno</b>', 'chica'); } });
+    a: (X) => { X.pantalla('pd', R_('par-jardin')); X.tarjeta('2h', { ico: 'pareja', k: 'Dos huéspedes', t: 'Más espacio para la intimidad, el descanso y el entorno', pos: { left: '6vw', top: '18vh' }, cls: 'panel' }); } });
   add({ w: { velo: 0.92 },
     t: 'La diferenciación entre ambas habitaciones se produce desde la organización espacial, la escala del mobiliario y las condiciones de habitabilidad, manteniendo una identidad material común.',
     a: (X) => { X.compara(); X.comun(); } });
-  add({ dir: 'Ingresar al baño mediante el modelo tridimensional.', w: { cam: CAM.bano, corte: PISO_B, foco: 60, velo: 0.1, puntos: null },
+  add({ dir: 'Ingresar al baño mediante el modelo tridimensional.', w: { cam: CAM.bano, corte: PISO_B, foco: 60, velo: 0, puntos: null },
     t: 'En el baño, el concepto adquiere una condición técnica diferente.',
-    a: (X) => { X.titulo('bn', 'El baño: una condición *técnica*', { kick: 'baño', cls: 'chico', pos: L({ top: '20vh', width: '34vw' }) });
-      X.foto('vb', { video: './vid/bano-recorrido.mp4', poster: './vid/bano-recorrido.jpg', cap: 'Recorrido del baño · render', pos: { right: '6vw', top: '13vh' }, cls: 'movil', delay: 0.4 }); } });
-  add({ mantener: true, w: { puntos: PT_BAN, resaltar: /azulejo|baldosa|cer[aá]mic/i },
+    a: (X) => { X.pantalla('bn0', R_('banoB-ducha'), 'Baño · terracota y oro'); X.titulo('bn', 'El baño: una condición *técnica*', { kick: 'baño', cls: 'chico', pos: L({ top: '16vh', width: '34vw' }) });
+      X.foto('vb', { video: './vid/bano-recorrido.mp4', poster: './vid/bano-recorrido.jpg', cap: 'Recorrido · baño en bloque de vidrio', pos: { right: '6vw', top: '13vh' }, cls: 'movil', delay: 0.4 }); } });
+  add({ mantener: true,
     t: 'La exposición al agua nos llevó a trasladar la terracota hacia revestimientos cerámicos, incorporar superficies antideslizantes y resolver el almacenamiento mediante nichos integrados.',
-    a: (X) => X.lista('bl', { pos: { left: '6vw', top: '46vh' }, items: ['Revestimientos *cerámicos*', 'Superficies *antideslizantes*', '*Nichos* integrados'] }) });
-  add({ w: { puntos: PT_BAN2, resaltar: /m[aá]rmol|oro|dorad|mimbre|rat[aá]n/i },
+    a: (X) => { X.pantalla('bn1', R_('banoB-nicho')); X.lista('bl', { pos: { left: '6vw', top: '44vh' }, items: ['Revestimientos *cerámicos*', 'Superficies *antideslizantes*', '*Nichos* integrados'], ico: ['ceramica', 'agua', 'nicho'] }); } });
+  add({ w: { velo: 0 },
     t: 'El mármol, la grifería dorada y las fibras naturales complementan esta composición sin perder la continuidad con la habitación.',
-    a: (X) => [['bano-lavamanos-espejo', 'Mármol'], ['bano-ducha-dorada', 'Grifería dorada'], ['bano-lampara-rattan', 'Fibras naturales']].forEach(([f, c], k) => X.foto('bf' + k, { src: `./img/revit/${f}.jpg`, cap: c, pos: { left: 6 + k * 20 + 'vw', top: '50vh', width: '18vw', height: '34vh' }, delay: k * 0.18 })) });
+    ret: true, a: (X) => X.triptico('bt', [[R_('banoB-lavamanos'), 'Mármol'], [R_('banoB-ducha'), 'Grifería dorada'], [R_('banoA-techo'), 'Fibras naturales']]) });
   add({ dir: 'Activar transición entre iluminación diurna y nocturna.', w: { cam: CAM.conjunto, corte: null, resaltar: null, puntos: null, foco: 0, velo: 0 },
     t: 'También trabajamos la transformación del espacio durante el día.',
     a: (X) => { X.dianoche('dia'); X.titulo('dnT', 'El espacio *cambia*', { kick: 'día', pos: L({ top: '62vh', width: '40vw' }) }); } });
@@ -140,7 +138,7 @@ export function guion({ D, R }) {
     t: 'La luz natural se regula mediante celosías y persianas de bambú. Durante la noche, la iluminación localizada modifica la percepción de las texturas y establece distintas condiciones para el descanso.',
     a: (X) => { X.quitar('dnT'); X.dianoche('noche'); } });
   add({ w: { noche: 0, cam: CAM.orbita, velo: 0.6 }, t: 'El resultado son dos tipologías que responden a diferentes formas de habitar Hacienda Namay.',
-    a: (X) => { X.corte(); X.mega('fh', '<em>2</em> formas', 'de habitar Hacienda Namay', 'med'); } });
+    ret: true, a: (X) => X.triptico('dos', [[R_('fam-camarote'), 'Familias · densidad'], [R_('par-dia'), 'Parejas · intimidad']]) });
   add({ w: { velo: 0.45 }, t: 'Sin embargo, esta diferenciación arquitectónica también abre una oportunidad desde la operación y la comercialización del alojamiento.',
     a: (X) => X.titulo('op', 'Una oportunidad en la *operación* y la *comercialización*', { kick: 'sin embargo', cls: 'chico' }) });
 
@@ -149,10 +147,10 @@ export function guion({ D, R }) {
   add({ dir: 'Activar el moodboard interactivo.', w: { velo: 0.94 },
     t: 'Para que Tierra tejida pueda consolidarse como una identidad de Hacienda Namay, era necesario trasladar el concepto a decisiones concretas de especificación.',
     a: (X) => { X.mood('hab'); X.titulo('esp', 'Del concepto a la *especificación*', { kick: 'moodboard', cls: 'chico', pos: { left: '5vw', top: '14vh', width: '30vw' } }); } });
-  add({ t: 'Desarrollamos una matriz de materiales que relaciona acabados, mobiliario, luminarias, referencias comerciales y proveedores.',
-    a: (X) => { X.titulo('mz', 'Matriz de *materiales*', { kick: 'acabados · mobiliario · luminarias · referencias · proveedores', cls: 'chico', pos: { left: '5vw', top: '11vh', width: '70vw' } }); X.matriz('habitacion'); } });
+  add({ w: { velo: 0 }, t: 'Desarrollamos una matriz de materiales que relaciona acabados, mobiliario, luminarias, referencias comerciales y proveedores.',
+    a: (X) => { X.pantalla('mz0', R_('par-escritorio')); X.tarjeta('mz', { ico: 'materialidad', k: 'Matriz de materiales', t: 'Acabados · mobiliario · luminarias · referencias · proveedores', pos: { left: '6vw', top: '18vh' }, cls: 'panel' }); } });
   add({ mantener: true, t: 'Esto permite proyectar la intervención hacia una futura etapa de ejecución y mantener criterios comunes en las habitaciones, los baños y la recepción.',
-    a: (X) => { X.luego(0.2, () => X.matriz('habitacion')); ['bano', 'recepcion'].forEach((e, k) => X.luego(1.6 + k * 1.8, () => { const n = document.querySelector(`#tj [data-id="matriz"] [data-e="${e}"]`); n && n.click(); })); } });
+    a: (X) => X.lista('esp3', { pos: { right: '6vw', bottom: '12vh' }, items: ['Habitaciones', 'Baños', 'Recepción'], ico: ['estadia', 'agua', 'llegada'], delay: 0.2 }) });
   add({ w: { cam: CAM.valle, velo: 0.6 }, t: 'La selección también responde a las condiciones climáticas identificadas inicialmente.',
     a: (X) => X.titulo('cl', 'Materiales que responden al *clima*', { kick: `humedad ${f0(R.hr)} % · ${f1(R.ampMed)} °C día-noche`, cls: 'chico', pos: L({ top: '18vh', width: '60vw' }) }) });
   add({ mantener: true,
@@ -181,15 +179,14 @@ export function guion({ D, R }) {
     a: (X) => { const n = document.querySelector('#tj [data-id="res"] .info ul'); if (n && !X.R.rapido) X.gsap.fromTo(n.children, { backgroundColor: 'rgba(255,116,68,.25)' }, { backgroundColor: 'rgba(255,116,68,0)', duration: 1.4, stagger: 0.3 }); } });
   add({ w: { cam: CAM.conjunto, velo: 0.6 },
     t: 'Para Hacienda Namay, esto representa una oportunidad de segmentar su oferta, comunicar el valor de la remodelación y establecer una relación más directa entre el producto arquitectónico y su comercialización.',
-    a: (X) => [['Segmentar', 'la oferta'], ['Comunicar', 'el valor de la remodelación'], ['Relacionar', 'producto arquitectónico y comercialización']].forEach(([k, t], j) => X.tarjeta('o' + j, { k, t, pos: { left: 6 + j * 30 + 'vw', top: '40vh' }, delay: j * 0.3, cls: j === 2 ? 'on' : '' })) });
+    a: (X) => [['Segmentar', 'la oferta'], ['Comunicar', 'el valor de la remodelación'], ['Relacionar', 'producto arquitectónico y comercialización']].forEach(([k, t], j) => X.tarjeta('o' + j, { ico: ['segmentar', 'comunicar', 'relacionar'][j], k, t, pos: { left: 6 + j * 30 + 'vw', top: '40vh' }, delay: j * 0.3, cls: j === 2 ? 'on' : '' })) });
   add({ dir: 'Regresar al modelo general y finalizar con los renders.', w: { cam: CAM.orbita, velo: 0.45 },
     t: 'El alcance del proyecto comprende dos tipologías de alojamiento, un sistema de materialidad, mobiliario a medida, criterios de acondicionamiento interior y una propuesta digital vinculada al servicio hotelero.',
-    a: (X) => { X.titulo('alc', 'Alcance', { kick: 'el proyecto', pos: { left: '6vw', top: '16vh' } }); X.lista('al', { pos: { left: '6vw', top: '36vh' }, items: ['Dos *tipologías* de alojamiento', 'Sistema de *materialidad*', 'Mobiliario *a medida*', 'Acondicionamiento *interior*', 'Propuesta *digital* del servicio'], stagger: 0.25 }); } });
+    a: (X) => { X.titulo('alc', 'Alcance', { kick: 'el proyecto', pos: { left: '6vw', top: '16vh' } }); X.lista('al', { pos: { left: '6vw', top: '36vh' }, items: ['Dos *tipologías* de alojamiento', 'Sistema de *materialidad*', 'Mobiliario *a medida*', 'Acondicionamiento *interior*', 'Propuesta *digital* del servicio'], ico: ['tipologias', 'materialidad', 'mobiliario', 'clima', 'digital'], stagger: 0.25 }); } });
   add({ w: { velo: 0.4 }, t: 'Partimos de una infraestructura existente y desarrollamos una estrategia que permite potenciarla desde la arquitectura, la identidad y la operación.',
-    a: (X) => { X.titulo('es', 'Potenciar lo *existente*', { kick: 'estrategia', cls: 'chico', pos: L({ top: '24vh', width: '40vw' }) }); X.lista('tri', { pos: { left: '6vw', top: '50vh' }, items: ['Arquitectura', 'Identidad', 'Operación'] }); } });
+    a: (X) => { X.titulo('es', 'Potenciar lo *existente*', { kick: 'estrategia', cls: 'chico', pos: L({ top: '24vh', width: '40vw' }) }); X.lista('tri', { pos: { left: '6vw', top: '50vh' }, items: ['Arquitectura', 'Identidad', 'Operación'], ico: ['estadia', 'materialidad', 'mantener'] }); } });
   add({ w: { velo: 0 }, t: 'Tierra tejida constituye una propuesta de transformación para Hacienda Namay, en la que el diseño interior se convierte en un activo arquitectónico y comercial.',
-    a: (X) => { const R3 = ['render-habitacion-noche', 'render-habitacion-dia', 'render-escritorio']; X.pantalla('fin0', `./img/renders/${R3[0]}.jpg`);
-      R3.slice(1).forEach((r, k) => X.luego(3 + k * 3, () => X.pantalla('fin' + (k + 1), `./img/renders/${r}.jpg`)));
+    ret: true, a: (X) => { const R3 = ['fam-celosia', 'par-dia', 'banoB-ducha', 'fam-camarote', 'par-noche']; X.pantalla('fin0', R_(R3[0])); R3.slice(1).forEach((r, k) => X.luego(2.6 + k * 2.6, () => X.pantalla('fin' + (k + 1), R_(r))));
       X.titulo('act', 'El diseño interior como *activo* arquitectónico y comercial', { kick: 'tierra tejida', cls: 'chico', pos: L({ top: '60vh', width: '46vw' }) }); } });
   add({ w: { cam: CAM.llegada, velo: 0.35 }, t: 'Muchas gracias.',
     a: (X) => { X.tejido(); X.luego(0.9, () => { X.corte(); X.mega('gr', 'Gracias', 'Hacienda Namay · <b>Tierra tejida</b> · Alejandra · Diego · Diana', 'med'); }); } });
