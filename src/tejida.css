@@ -427,3 +427,67 @@ body.subs #subtitulo { display: block; }
   #velo.pleno { background: rgba(20, 18, 15, .93) !important; }
   #tj > .servicio { margin-top: 46px; }
 }
+
+/* ===================== plataforma de reservas (UI real) ===================== */
+.plat { left: 3vw; right: 3vw; top: 10.5vh; bottom: 7vh; background: var(--blanco); color: var(--tinta); display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-bottom-right-radius: var(--curva); box-shadow: 0 50px 120px rgba(0, 0, 0, .5); --acento: var(--oxido); }
+.plat .p-top { display: flex; align-items: center; gap: 36px; padding: 18px 34px; border-bottom: 1px solid var(--hueso2); }
+.plat .p-logo { display: flex; align-items: center; gap: 10px; font: 400 16px var(--w); letter-spacing: .34em; color: var(--salvia); }
+.plat .p-logo .mk { width: 20px; height: 20px; }
+.plat nav { display: flex; gap: 28px; margin-left: auto; font: 400 13px var(--f); letter-spacing: .06em; color: var(--gris); }
+.plat nav .on { color: var(--tinta); border-bottom: 1px solid var(--tinta); padding-bottom: 3px; }
+.plat .p-btn { padding: 11px 22px; background: var(--oxido); color: var(--hueso); font: 400 12px var(--f); letter-spacing: .14em; text-transform: uppercase; border-bottom-right-radius: 16px; cursor: pointer; white-space: nowrap; }
+.plat .p-btn.grande { padding: 16px 26px; font-size: 13px; }
+.plat .p-vista { min-height: 0; display: none; }
+.plat .p-vista.on { display: grid; }
+.plat .p-lista { grid-template-rows: auto 1fr; padding: 28px 34px 30px; gap: 26px; }
+.plat .p-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
+.plat .p-kick { font: 400 11px var(--f); letter-spacing: .2em; text-transform: uppercase; color: var(--gris); }
+.plat .p-hero h3 { font: 300 clamp(28px, 2.6vw, 44px)/1.05 var(--f); letter-spacing: -.035em; margin-top: 10px; color: var(--salvia); }
+.plat .p-busca { display: flex; align-items: stretch; border: 1px solid var(--hueso2); }
+.plat .p-busca > div { padding: 10px 18px; font: 300 14px var(--f); border-right: 1px solid var(--hueso2); }
+.plat .p-busca small { display: block; font: 400 9px var(--f); letter-spacing: .16em; text-transform: uppercase; color: var(--gris); margin-bottom: 3px; }
+.plat .p-seg { display: flex; }
+.plat .p-seg button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 0 16px; font: 400 13px var(--f); color: var(--salvia); transition: background .3s, color .3s; }
+.plat .p-seg button + button { border-left: 1px solid var(--hueso2); }
+.plat .p-seg button.on { background: var(--oxido); color: var(--hueso); --acento: var(--arcilla); }
+.plat .p-seg .ico { box-shadow: none; background: none; width: 26px; height: 26px; }
+.plat .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; min-height: 0; }
+.plat .p-card { display: grid; grid-template-rows: 1fr auto; min-height: 0; cursor: pointer; background: var(--hueso); border-bottom-right-radius: 70px; overflow: hidden; transition: transform .6s var(--ease), box-shadow .6s; }
+.plat .p-card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(31, 29, 25, .22); }
+.plat .p-img { position: relative; min-height: 0; overflow: hidden; }
+.plat .p-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease); }
+.plat .p-card:hover .p-img img { transform: scale(1.04); }
+.plat .p-tag { position: absolute; left: 16px; top: 16px; padding: 8px 12px; background: var(--oxido); color: var(--hueso); font: 400 11px var(--f); letter-spacing: .14em; text-transform: uppercase; }
+.plat .p-dots { position: absolute; right: 16px; bottom: 14px; display: flex; gap: 6px; } .plat .p-dots i { width: 18px; height: 2px; background: rgba(251, 248, 243, .5); } .plat .p-dots i.on { background: var(--blanco); }
+.plat .p-cbody { padding: 18px 24px 22px; display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: end; color: var(--salvia); }
+.plat .p-cap { font: 400 10px var(--f); letter-spacing: .16em; text-transform: uppercase; color: var(--oxido); }
+.plat .p-cbody h4 { font: 300 28px var(--f); letter-spacing: -.03em; grid-column: 1; }
+.plat .p-cbody p { font: 300 14px var(--f); color: #5d5a50; grid-column: 1; }
+.plat .p-hls { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; } .plat .p-hls .ico { box-shadow: inset 0 0 0 1px rgba(76, 86, 68, .35); background: none; }
+.plat .p-cta { grid-column: 2; font: 400 12px var(--f); letter-spacing: .14em; text-transform: uppercase; color: var(--oxido); white-space: nowrap; }
+.plat .p-det { grid-template-columns: 1.65fr 1fr; }
+.plat .p-media { position: relative; background: #111; overflow: hidden; }
+.plat .p-tour { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; }
+.plat .p-det.con-tour .p-tour { visibility: visible; }
+.plat .p-gal { position: absolute; inset: 0; } .plat .p-gal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s; } .plat .p-gal img.on { opacity: 1; }
+.plat .p-media-tag { position: absolute; left: 0; bottom: 0; padding: 10px 16px; background: var(--hueso); color: var(--salvia); font: 300 12px var(--f); pointer-events: none; }
+.plat .p-media-tag b { font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--oxido); font-size: 11px; }
+.plat .p-info { padding: 26px 32px 30px; display: flex; flex-direction: column; gap: 12px; color: var(--salvia); overflow: hidden; }
+.plat .p-volver { cursor: pointer; font: 400 11px var(--f); letter-spacing: .16em; text-transform: uppercase; color: var(--gris); }
+.plat .p-info h3 { font: 300 38px/1.02 var(--f); letter-spacing: -.04em; }
+.plat .p-sub { font: 300 15px var(--f); color: #5d5a50; }
+.plat .p-hl { list-style: none; display: grid; margin-top: 8px; }
+.plat .p-hl li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--hueso2); font: 300 15px var(--f); }
+.plat .p-hl .ico { box-shadow: none; background: none; }
+.plat .p-reserva { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; border-top: 1px solid var(--hueso2); }
+.plat .p-reserva small { display: block; font: 400 10px var(--f); letter-spacing: .14em; text-transform: uppercase; color: var(--gris); } .plat .p-reserva b { font: 300 22px var(--f); }
+.plat .p-nota { font: 400 10px var(--f); letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  #tj > .plat { position: absolute !important; left: 8px !important; right: 8px !important; top: 70px !important; bottom: 50px !important; --curva: 50px; }
+  .plat .p-top { padding: 12px 16px; gap: 12px; } .plat nav { display: none; } .plat .p-top .p-btn { margin-left: auto; padding: 8px 12px; font-size: 10px; }
+  .plat .p-lista { padding: 14px; gap: 12px; } .plat .p-hero { flex-direction: column; align-items: stretch; gap: 10px; } .plat .p-hero h3 { font-size: 22px; }
+  .plat .p-busca > div { padding: 6px 10px; font-size: 12px; } .plat .p-busca > div:nth-child(-n+2) { display: none; } .plat .p-seg button { padding: 0 10px; font-size: 12px; }
+  .plat .p-grid { grid-template-columns: 1fr; gap: 12px; } .plat .p-cbody { padding: 10px 14px 12px; } .plat .p-cbody h4 { font-size: 19px; } .plat .p-cbody p, .plat .p-hls { display: none; }
+  .plat .p-det { grid-template-columns: 1fr; grid-template-rows: 48% 1fr; } .plat .p-info { padding: 14px 16px; gap: 6px; } .plat .p-info h3 { font-size: 24px; }
+  .plat .p-hl li { padding: 6px 0; font-size: 12px; } .plat .p-sub, .plat .p-nota { display: none; } .plat .p-reserva b { font-size: 16px; } .plat .p-btn.grande { padding: 10px 14px; font-size: 10px; }
+}

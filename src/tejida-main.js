@@ -132,6 +132,9 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
   const n0 = Math.max(0, (parseInt(new URLSearchParams(location.search).get('f')) || 1) - 1);
   function empezar() {
     if (arrancado) return; arrancado = true; t0 = performance.now();
+    // precarga en segundo plano el recorrido 3D de Diana (lo usa la plataforma de reservas al final)
+    setTimeout(() => { const T = 'https://dianafonseca0908-lang.github.io/HACIENDA-NAMAY/', mov = W.MOVIL;
+      [T, T + 'habitacion.glb', T + (mov ? 'contexto_m.glb' : 'contexto.glb'), T + (mov ? 'techo_bambu_m.glb' : 'techo_bambu.glb'), T + 'materials.json', T + 'tour.js'].forEach((h) => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); }); }, 25000);
     $('#inicio').classList.add('fuera'); setTimeout(() => $('#inicio').remove(), 1400);
     if (n0 > 0) { i = -1; ir(n0); } else ir(0);
   }

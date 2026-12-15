@@ -176,7 +176,7 @@ export function guion({ D, R }) {
   add({ dir: 'Cambiar a la habitación para parejas.', mantener: true,
     t: 'Si viajamos en pareja, podemos orientar nuestra selección hacia otras condiciones de alojamiento.', a: (X) => X.reservas('pareja') });
   add({ mantener: true, t: 'La plataforma incorpora las decisiones arquitectónicas al proceso de reserva y permite que el usuario reconozca el valor de cada tipología antes de seleccionarla.',
-    a: (X) => { const n = document.querySelector('#tj [data-id="res"] .info ul'); if (n && !X.R.rapido) X.gsap.fromTo(n.children, { backgroundColor: 'rgba(255,116,68,.25)' }, { backgroundColor: 'rgba(255,116,68,0)', duration: 1.4, stagger: 0.3 }); } });
+    a: (X) => { const n = document.querySelector('#tj [data-id="res"] .p-hl'); if (n && !X.R.rapido) X.gsap.fromTo(n.children, { backgroundColor: 'rgba(255,116,68,.25)' }, { backgroundColor: 'rgba(255,116,68,0)', duration: 1.4, stagger: 0.3 }); } });
   add({ w: { cam: CAM.conjunto, velo: 0.6 },
     t: 'Para Hacienda Namay, esto representa una oportunidad de segmentar su oferta, comunicar el valor de la remodelación y establecer una relación más directa entre el producto arquitectónico y su comercialización.',
     a: (X) => [['Segmentar', 'la oferta'], ['Comunicar', 'el valor de la remodelación'], ['Relacionar', 'producto arquitectónico y comercialización']].forEach(([k, t], j) => X.tarjeta('o' + j, { ico: ['segmentar', 'comunicar', 'relacionar'][j], k, t, pos: { left: 6 + j * 30 + 'vw', top: '40vh' }, delay: j * 0.3, cls: j === 2 ? 'on' : '' })) });

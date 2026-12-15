@@ -171,30 +171,54 @@ export function crearX({ W, D, R, gsap }) {
     if (llave) { const l = n.querySelector('.llave'); gsap.to(l, { opacity: 1, duration: X.R.rapido ? 0 : 0.8 }); if (!X.R.rapido) gsap.from(l, { scaleX: 0, transformOrigin: 'left', duration: 1, ease: 'expo.out' }); n.querySelectorAll('.paso').forEach((p, k) => p.classList.toggle('arq', k < 3)); }
     pop(n, 0.1); return n; };
 
-  // plataforma de reservas (prototipo): la elección de tipología con las decisiones de arquitectura
+  // plataforma de reservas: lista de habitaciones → ficha; la familiar abre el recorrido 3D real (sitio de Diana)
+  const TOUR = 'https://dianafonseca0908-lang.github.io/HACIENDA-NAMAY/';
   const HAB = {
-    familia: { t: 'Habitación familiar', chips: ['Familias', 'Camarotes', 'Convivencia'], img: ['./img/r/fam-camarote.jpg', './img/r/fam-celosia.jpg', './img/r/fam-ventana.jpg', './img/r/fam-tv.jpg'],
-      li: ['Camarotes en roble y ratán: más plazas sin perder circulación', 'Almacenamiento integrado en el mobiliario', 'Superficies de trabajo plegables', 'Celosías de barro y divisiones tejidas: privacidad dentro del espacio compartido'] },
-    pareja: { t: 'Habitación para parejas', chips: ['2 huéspedes', 'Privacidad', 'Descanso'], img: ['./img/r/par-dia.jpg', './img/r/par-jardin.jpg', './img/r/par-noche.jpg', './img/r/par-escritorio.jpg'],
-      li: ['Más espacio para la intimidad, el descanso y el entorno', 'Luz natural regulada con celosías y persianas de bambú', 'Iluminación localizada para la noche', 'Baño en cerámica terracota, mármol y grifería dorada'] },
+    familia: { t: 'Habitación familiar', sub: 'Módulo 2 · habitación grupal con baño', cap: 'Familias · camarotes + cama doble', img: ['./img/r/fam-camarote.jpg', './img/r/fam-celosia.jpg', './img/r/fam-tv.jpg'],
+      hl: [['camarote', 'Camarotes en roble y ratán'], ['almacen', 'Almacenamiento integrado'], ['plegable', 'Superficies plegables'], ['celosia', 'Celosías: privacidad graduada']], tour: true },
+    pareja: { t: 'Habitación para parejas', sub: 'Intimidad, descanso y paisaje', cap: '2 huéspedes · cama amplia', img: ['./img/r/par-dia.jpg', './img/r/par-jardin.jpg', './img/r/par-noche.jpg', './img/r/par-escritorio.jpg'],
+      hl: [['vista', 'Ventanales al jardín y la ladera'], ['luz', 'Luz regulada con celosía y bambú'], ['descanso', 'Iluminación cálida para la noche'], ['ceramica', 'Baño en terracota, mármol y oro']] },
   };
+  const tarjeta = (k) => { const H = HAB[k]; return `<article class="p-card" data-m="${k}">
+      <div class="p-img">${H.img.map((s, i) => `<img src="${s}" alt="" style="opacity:${i ? 0 : 1}">`).join('')}${H.tour ? '<span class="p-tag">● Recorrido 3D</span>' : ''}<span class="p-dots">${H.img.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</span></div>
+      <div class="p-cbody"><div class="p-cap">${H.cap}</div><h4>${H.t}</h4><p>${H.sub}</p>
+      <div class="p-hls">${H.hl.slice(0, 3).map(([ic, t]) => `<span title="${t}">${icono(ic, 'chico')}</span>`).join('')}</div>
+      <div class="p-cta">Ver habitación <b>→</b></div></div></article>`; };
   X.reservas = (modo = 'buscar') => {
-    const n = pieza('res', `<div class="barra"><i></i><i></i><i></i><div class="url">reservas · hacienda namay — prototipo</div></div>
-      <div class="top"><div class="lg">namay<span>.</span></div><div class="busca"><div><small>Destino</small>Albán, Cundinamarca</div><div><small>Cuándo</small>Fin de semana</div><div><small>Viajo</small><span class="vj">—</span></div></div></div>
-      <div class="cuerpo"><div class="lado"><h6>¿Con quién viajas?</h6><button class="op" data-m="familia">${icono('familia', 'res-ico')}<span><b>En familia</b><small>capacidad · camas · convivencia</small></span></button><button class="op" data-m="pareja">${icono('pareja', 'res-ico')}<span><b>En pareja</b><small>privacidad · intimidad · descanso</small></span></button></div><div class="det"></div></div>`,
-      {}, 'res inter', 0, false);
-    if (!X.R.rapido && !n.dataset.vista) gsap.from(n, { y: 80, scale: 0.92, opacity: 0, duration: 1.2, ease: 'expo.out' });
+    const n = pieza('res', `<div class="p-top"><div class="p-logo">${'<svg class="mk" viewBox="0 0 40 40"><path d="M20 4v32M6 12l28 16M34 12L6 28M4 20h32"/></svg>'}NAMAY</div>
+        <nav><span class="on">Habitaciones</span><span>Experiencias</span><span>Cómo llegar</span></nav><div class="p-btn">Reservar</div></div>
+      <div class="p-vista p-lista">
+        <div class="p-hero"><div><div class="p-kick">Hacienda Namay · Albán, Cundinamarca</div><h3>¿Cómo vas a habitar Namay?</h3></div>
+          <div class="p-busca"><div><small>Llegada</small>Viernes</div><div><small>Salida</small>Domingo</div><div><small>Huéspedes</small><span class="p-hues">—</span></div>
+            <div class="p-seg"><button data-m="familia">${icono('familia', 'chico')}En familia</button><button data-m="pareja">${icono('pareja', 'chico')}En pareja</button></div></div></div>
+        <div class="p-grid">${tarjeta('familia')}${tarjeta('pareja')}</div></div>
+      <div class="p-vista p-det"><div class="p-media"><iframe class="p-tour" title="Recorrido 3D de la habitación familiar" src="${TOUR}" allow="fullscreen; autoplay; xr-spatial-tracking" loading="eager"></iframe><div class="p-gal"></div>
+          <div class="p-media-tag"></div></div>
+        <aside class="p-info"><a class="p-volver">← Habitaciones</a><div class="p-cap"></div><h3></h3><p class="p-sub"></p><ul class="p-hl"></ul>
+          <div class="p-reserva"><div><small>Viernes → Domingo</small><b>2 noches</b></div><div class="p-btn grande">Reservar esta habitación</div></div>
+          <div class="p-nota">Prototipo de la propuesta · tarifas y disponibilidad según la hacienda</div></aside></div>`, {}, 'plat inter', 0, false);
+    if (!X.R.rapido && !n.dataset.vista) gsap.from(n, { y: 60, opacity: 0, scale: 0.97, duration: 1.1, ease: 'expo.out' });
     n.dataset.vista = 1;
-    const pintar = (m) => { n.querySelectorAll('.op').forEach((b) => b.classList.toggle('on', b.dataset.m === m)); const det = n.querySelector('.det');
-      n.querySelector('.vj').textContent = m === 'familia' ? 'En familia' : m === 'pareja' ? 'En pareja' : '—';
-      if (!HAB[m]) { det.className = 'det vacio'; det.innerHTML = '<div><b>Elige cómo viajas</b>La habitación se recomienda según el perfil del huésped.</div>'; return; }
-      const H = HAB[m]; det.className = 'det hab';
-      det.innerHTML = `<div class="gal">${H.img.map((s, k) => `<img src="${s}" alt="" style="opacity:${k ? 0 : 1}">`).join('')}<span class="chip">${H.t}</span></div>
-        <div class="info"><h3>${H.t}</h3><div class="cap">${H.chips.map((c) => `<span>${c}</span>`).join('')}</div><ul>${H.li.map((l) => `<li>${l}</li>`).join('')}</ul><span class="btn">Reservar esta habitación</span><div class="dis">Prototipo de la propuesta · sin tarifas ni disponibilidad reales</div></div>`;
-      if (!X.R.rapido) { gsap.from(det.querySelector('.gal'), { clipPath: 'inset(0 100% 0 0)', duration: 1, ease: 'expo.inOut' }); gsap.from(det.querySelectorAll('.info > *'), { y: 20, opacity: 0, duration: 0.7, stagger: 0.08, delay: 0.3, ease: 'expo.out' }); }
-      const imgs = det.querySelectorAll('.gal img'); let k = 0; clearInterval(n._iv); n._iv = setInterval(() => { if (!n.isConnected) return clearInterval(n._iv); gsap.to(imgs[k], { opacity: 0, duration: 1 }); k = (k + 1) % imgs.length; gsap.to(imgs[k], { opacity: 1, duration: 1 }); }, 3200); };
-    n.querySelectorAll('.op').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); pintar(b.dataset.m); }));
-    pintar(modo); return n; };
+    // carrusel suave en las tarjetas
+    if (!n._iv) n._iv = setInterval(() => { if (!n.isConnected) return clearInterval(n._iv); n.querySelectorAll('.p-card').forEach((c) => { const im = c.querySelectorAll('.p-img img'), d = c.querySelectorAll('.p-dots i'); const k = c._k || 0, s = (k + 1) % im.length; c._k = s; gsap.to(im[k], { opacity: 0, duration: 1 }); gsap.to(im[s], { opacity: 1, duration: 1 }); d.forEach((x, j) => x.classList.toggle('on', j === s)); }); }, 3400);
+    const lista = n.querySelector('.p-lista'), det = n.querySelector('.p-det');
+    const abrir = (m) => {
+      n.querySelectorAll('.p-seg button').forEach((b) => b.classList.toggle('on', b.dataset.m === m));
+      n.querySelector('.p-hues').textContent = m === 'familia' ? 'Familia' : m === 'pareja' ? '2 adultos' : '—';
+      if (!HAB[m]) { det.classList.remove('on'); lista.classList.add('on'); if (!X.R.rapido) gsap.from(lista.querySelectorAll('.p-card'), { y: 30, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'expo.out' }); return; }
+      const H = HAB[m];
+      det.querySelector('.p-cap').textContent = H.cap; det.querySelector('h3').textContent = H.t; det.querySelector('.p-sub').textContent = H.sub;
+      det.querySelector('.p-hl').innerHTML = H.hl.map(([ic, t]) => `<li>${icono(ic, 'chico')}<span>${t}</span></li>`).join('');
+      det.classList.toggle('con-tour', !!H.tour);
+      det.querySelector('.p-media-tag').innerHTML = H.tour ? '<b>Recorrido 3D</b> · clic adentro y camina con W A S D · clic afuera para seguir la presentación' : '<b>Galería</b> · renders de la propuesta';
+      det.querySelector('.p-gal').innerHTML = H.tour ? '' : H.img.map((s, i) => `<img src="${s}" alt="" class="${i ? '' : 'on'}">`).join('');
+      if (!H.tour) { const g = det.querySelectorAll('.p-gal img'); let k = 0; clearInterval(det._iv); det._iv = setInterval(() => { if (!n.isConnected) return clearInterval(det._iv); g[k].classList.remove('on'); k = (k + 1) % g.length; g[k].classList.add('on'); }, 3000); }
+      lista.classList.remove('on'); det.classList.add('on');
+      if (!X.R.rapido) { gsap.from(det.querySelector('.p-media'), { clipPath: 'inset(0 0 0 100%)', duration: 1.1, ease: 'expo.inOut' }); gsap.from(det.querySelectorAll('.p-info > *'), { x: 30, opacity: 0, duration: 0.8, stagger: 0.07, delay: 0.3, ease: 'expo.out' }); }
+    };
+    n.querySelectorAll('.p-card, .p-seg button').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); abrir(b.dataset.m); }));
+    n.querySelector('.p-volver').onclick = (ev) => { ev.stopPropagation(); abrir('buscar'); };
+    abrir(modo); return n; };
 
   return X;
 }
