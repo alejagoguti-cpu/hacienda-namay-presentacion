@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hacienda Namay · Tierra tejida</title>
+<meta name="description" content="Hacienda Namay — Tierra tejida. Presentación animada frase por frase: Alejandra, Diego y Diana.">
+<link rel="icon" href="./img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="velo"></div>
+<div id="tj"></div>
+<div id="grano"></div>
+
+<div id="hud">
+  <div class="hud-marca">namay<i></i></div>
+  <div id="hud-sec"><b></b><span></span></div>
+  <div id="hud-der"><span id="hud-reloj">00:00</span><span id="hud-n"></span></div>
+  <div id="hud-prog"></div>
+  <i class="esq e1"></i><i class="esq e2"></i><i class="esq e3"></i><i class="esq e4"></i>
+</div>
+<div id="subtitulo"></div>
+<div id="atrib"></div>
+
+<div id="inicio">
+  <div class="in-k">Hacienda Namay · Albán, Cundinamarca</div>
+  <h1>Tierra <em>tejida</em></h1>
+  <div class="in-quien"><span>01 Alejandra</span><span>02 Diego</span><span>03 Diana</span></div>
+  <button id="empezar">Comenzar</button>
+  <p class="mono">→ espacio clic · siguiente frase &nbsp;/&nbsp; ← anterior &nbsp;/&nbsp; F pantalla completa &nbsp;/&nbsp; P vista de presentador &nbsp;/&nbsp; T subtítulos</p>
+  <div class="carga"><i></i></div>
+</div>
+<script type="module" src="./src/tejida-main.js"></script>
+</body>
+</html>
