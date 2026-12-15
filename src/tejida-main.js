@@ -60,7 +60,7 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
   $('#hud-prog').innerHTML = PARTES.map((_, k) => `<div style="--f:${cuenta[k]}"><i></i></div>`).join('');
   function hud() {
     const b = B[i], P = PARTES[b.cap];
-    $('#hud-sec b').textContent = `0${b.cap + 1} · ${P.quien}`; $('#hud-sec span').textContent = P.tema;
+    $('#hud-sec b').textContent = `0${b.cap + 1}`; $('#hud-sec span').textContent = P.tema;
     $('#hud-n').textContent = `${String(i + 1).padStart(2, '0')} / ${B.length}`;
     $$('#hud-prog i').forEach((x, k) => { const hechos = B.slice(0, i + 1).filter((y) => y.cap === k).length; x.style.width = (hechos / cuenta[k]) * 100 + '%'; });
     $('#subtitulo').textContent = b.t;
