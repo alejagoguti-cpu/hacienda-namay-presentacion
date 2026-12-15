@@ -1,0 +1,63 @@
+/* Pitch PDF — 10 láminas 1920×1080, mismo sistema editorial de «Tierra tejida» */
+:root { --hueso: #e6dfd2; --hueso2: #d9d0bf; --blanco: #fbf8f3; --tinta: #1f1d19; --salvia: #4c5644; --salvia2: #6f7a64; --oxido: #7a3a2b; --arcilla: #d7a58a; --gris: #8f877b;
+  --linea: rgba(251, 248, 243, .4); --lineaO: rgba(76, 86, 68, .22); --f: 'Inter Tight', sans-serif; --w: 'Jost', sans-serif; --curva: 140px; --acento: var(--oxido); }
+@page { size: 1920px 1080px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #555; font-family: var(--f); font-weight: 300; color: var(--tinta); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.s { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--blanco); page-break-after: always; break-after: page; margin: 0 auto 40px; }
+@media print { html, body { background: none; } .s { margin: 0; } }
+.s.oscura { background: var(--tinta); color: var(--blanco); }
+.s.hueso { background: var(--hueso); color: var(--salvia); }
+img { display: block; }
+.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+em { font-style: normal; font-weight: 200; }
+
+/* barra superior y pie */
+.barra { position: absolute; left: 72px; right: 72px; top: 52px; z-index: 5; display: flex; align-items: center; gap: 22px; font: 400 15px var(--f); letter-spacing: .2em; text-transform: uppercase; }
+.barra .mk { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.barra .marca { font: 400 18px var(--w); letter-spacing: .34em; }
+.barra .sep { width: 1px; height: 18px; background: currentColor; opacity: .35; }
+.barra .etapa { margin-left: auto; opacity: .8; }
+.barra .n { opacity: .8; }
+.pie { position: absolute; left: 72px; right: 72px; bottom: 46px; z-index: 5; display: flex; gap: 14px; }
+.pie i { flex: 1; height: 2px; background: currentColor; opacity: .18; } .pie i.on { opacity: .9; }
+.s.claro .barra, .s.claro .pie { color: var(--salvia); }
+.s.foto .barra, .s.foto .pie { color: var(--blanco); }
+
+.kick { font: 400 15px var(--f); letter-spacing: .2em; text-transform: uppercase; display: flex; gap: 16px; align-items: center; opacity: .8; }
+.kick::before { content: ''; width: 11px; height: 11px; border: 1px solid currentColor; transform: rotate(45deg); }
+h1 { font: 300 104px/1 var(--f); letter-spacing: -.04em; }
+h2 { font: 300 76px/1.02 var(--f); letter-spacing: -.035em; }
+h3 { font: 300 40px/1.08 var(--f); letter-spacing: -.03em; }
+.lead { font: 300 24px/1.5 var(--f); }
+.mini { font: 400 13px var(--f); letter-spacing: .16em; text-transform: uppercase; opacity: .65; }
+.fuente { font: 400 12px var(--f); letter-spacing: .12em; text-transform: uppercase; opacity: .55; }
+
+.panel { background: var(--hueso); color: var(--salvia); border-bottom-right-radius: var(--curva); }
+.oxido { background: var(--oxido); color: var(--hueso); --acento: var(--arcilla); }
+.velo-izq::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 18, 15, .78), rgba(20, 18, 15, .1) 55%, transparent), linear-gradient(0deg, rgba(20, 18, 15, .55), transparent 45%); }
+
+/* pictogramas de línea */
+.ico { display: inline-grid; place-items: center; width: 72px; height: 72px; flex: none; box-shadow: inset 0 0 0 1px currentColor; }
+.ico svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: square; overflow: visible; }
+.ico svg .h { stroke-width: .7; opacity: .55; } .ico svg .a { stroke: var(--acento); stroke-width: 1.6; } .ico svg .p { fill: currentColor; fill-opacity: .1; }
+.ico.chico { width: 46px; height: 46px; }
+
+/* cifras */
+.cifra .v { font: 200 120px/.85 var(--f); letter-spacing: -.055em; }
+.cifra .v small { font-size: .3em; letter-spacing: 0; margin-left: 6px; opacity: .7; }
+.cifra .l { margin-top: 16px; padding-top: 14px; border-top: 1px solid currentColor; font: 400 14px/1.5 var(--f); letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+
+/* rótulos sobre planos / fotos */
+.rot { position: absolute; display: flex; align-items: center; gap: 10px; font: 400 14px var(--f); letter-spacing: .14em; text-transform: uppercase; }
+.rot b { display: grid; place-items: center; width: 34px; height: 34px; background: var(--oxido); color: var(--hueso); font: 400 15px var(--f); letter-spacing: 0; }
+.rot span { background: var(--hueso); color: var(--salvia); padding: 8px 12px; }
+.lineas div { display: flex; align-items: center; gap: 20px; padding: 18px 0; border-top: 1px solid currentColor; font: 300 26px/1.2 var(--f); letter-spacing: -.01em; }
+.lineas div:last-child { border-bottom: 1px solid currentColor; }
+.lineas div > span.k { font: 400 13px var(--f); letter-spacing: .14em; opacity: .6; min-width: 30px; }
+.sw { display: flex; } .sw i { width: 46px; height: 46px; }
+.ico.arq { background: var(--oxido); color: var(--hueso); box-shadow: none; --acento: var(--arcilla); }
+.ico.grande9 { width: 92px; height: 92px; background: var(--tinta); }
+.ico.neg { box-shadow: inset 0 0 0 1px rgba(251, 248, 243, .5); }
+.oxido .ico { box-shadow: inset 0 0 0 1px rgba(230, 223, 210, .55); }
+.ico.grande9.arq { background: var(--oxido); }

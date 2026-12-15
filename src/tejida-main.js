@@ -58,7 +58,6 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
     $('#hud-n').textContent = `${String(i + 1).padStart(2, '0')} / ${B.length}`;
     $$('#hud-prog i').forEach((x, k) => { const hechos = B.slice(0, i + 1).filter((y) => y.cap === k).length; x.style.width = (hechos / cuenta[k]) * 100 + '%'; });
     $('#subtitulo').textContent = b.t;
-    history.replaceState(null, '', '#' + (i + 1));
     pres();
   }
 
@@ -81,6 +80,7 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
   const sig = () => ir(i + 1), ant = () => ir(i - 1);
   const teclas = (e) => {
     if (e.target.tagName === 'INPUT') return;
+    if (!arrancado) { if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); empezar(); } return; }
     if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); sig(); }
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); ant(); }
     else if (e.key === 'f' || e.key === 'F') (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
@@ -128,11 +128,13 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
   W.ir({ az: 230, el: 62, d: 70000 }, 0.01);
   const barra = $('#inicio .carga i'); const tc = performance.now();
   (function f() { W.loop(); barra.style.width = Math.min(100, ((W.cargadas || 0) / 160) * 100 + ((performance.now() - tc) / 120)) + '%'; requestAnimationFrame(f); })();
-  const n0 = Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1);
-  $('#empezar').onclick = (e) => {
-    e.stopPropagation(); arrancado = true; t0 = performance.now();
+  // siempre empieza en la frase 1 (para ensayar desde otra: guion.html?f=20)
+  const n0 = Math.max(0, (parseInt(new URLSearchParams(location.search).get('f')) || 1) - 1);
+  function empezar() {
+    if (arrancado) return; arrancado = true; t0 = performance.now();
     $('#inicio').classList.add('fuera'); setTimeout(() => $('#inicio').remove(), 1400);
     if (n0 > 0) { i = -1; ir(n0); } else ir(0);
-  };
+  }
+  $('#empezar').onclick = (e) => { e.stopPropagation(); empezar(); };
   setInterval(() => { const a = W.atribucion(); $('#atrib').textContent = a ? 'Fotogrametría: Google · ' + a : ''; }, 3000);
 })();
