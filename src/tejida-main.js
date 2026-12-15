@@ -23,7 +23,7 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
     W.modeloListo = true; W.U.uHueco.value = 62; aplicarMundo(true);
     if (!location.search.includes('sinhotel')) W.cargarHotel('./modelo/hotel.glb').then(() => {
       aplicarMundo(true);
-      const plantar = () => (location.search.includes('sinarb') ? 0 : W.fotoLista ? montarArboles(W).catch((e) => console.warn('arboles', e)) : setTimeout(plantar, 600));
+      const plantar = () => (location.search.includes('sinarb') || W.MOVIL ? 0 : W.fotoLista ? montarArboles(W).catch((e) => console.warn('arboles', e)) : setTimeout(plantar, 600));
       setTimeout(plantar, 400);
     }).catch((e) => console.warn('hotel', e));
   }).catch((e) => console.warn('modelo', e));
@@ -41,11 +41,11 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
     if (on) W.corteA(s.corte ?? (W.modeloAlto || 20) + 2, s.corteDur || 2.4);
     W.resaltar(s.resaltar || null);
     W.etiquetasOn = !!s.puntos?.length; if (s.puntos?.length) W.ponerEtiquetas(s.puntos);
-    gsap.to(W.U.uFoco, { value: s.foco || 0, duration: 1.6 });
-    document.getElementById('velo').classList.toggle('pleno', (s.velo || 0) >= 0.85); gsap.to('#velo', { opacity: s.velo || 0, duration: rapido ? 0.3 : 1.2 });
+    gsap.to(W.U.uFoco, { value: s.foco || 0, duration: 1.6, overwrite: true });
+    document.getElementById('velo').classList.toggle('pleno', (s.velo || 0) >= 0.85); gsap.to('#velo', { overwrite: true, opacity: s.velo || 0, duration: rapido ? 0.3 : 1.2 });
     document.body.classList.toggle('noche', !!s.noche);
-    gsap.to(W.U.uLuz, { value: s.noche ? 0.35 : 1, duration: 2.2 });
-    gsap.to(W.r, { toneMappingExposure: s.noche ? 0.55 : 1.06, duration: 2.2 });
+    gsap.to(W.U.uLuz, { value: s.noche ? 0.35 : 1, duration: 2.2, overwrite: true });
+    gsap.to(W.r, { toneMappingExposure: s.noche ? 0.55 : 1.06, duration: 2.2, overwrite: true });
     previo = s;
   }
 

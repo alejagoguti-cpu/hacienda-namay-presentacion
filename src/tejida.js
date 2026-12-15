@@ -156,7 +156,7 @@ export function guion({ D, R }) {
   add({ mantener: true,
     t: 'Los acabados minerales se plantean como una estrategia de aprovechamiento de la inercia térmica; los revestimientos cerámicos responden a la exposición a la humedad, y las fibras y los textiles complementan las estrategias de control lumínico y acondicionamiento acústico.',
     a: (X) => X.estrategias() });
-  add({ w: { cam: CAM.orbita, velo: 0.7 },
+  add({ w: { cam: CAM.orbita, velo: 0.9 },
     t: 'Desde el ciclo de vida, priorizamos la conservación de la infraestructura, la durabilidad de los materiales y sus posibilidades de mantenimiento y reposición.',
     a: (X) => { X.ciclo({ right: '10vw', top: '24vh' }); X.titulo('cv', 'Ciclo de *vida*', { kick: 'criterio', cls: 'chico', pos: L({ top: '38vh', width: '36vw' }) }); } });
   add({ w: { velo: 0.5 }, t: 'De esta manera, la identidad de marca también se construye desde las decisiones arquitectónicas y las condiciones de operación de la hacienda.',

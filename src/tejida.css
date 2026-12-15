@@ -364,3 +364,66 @@ body.subs #subtitulo { display: block; }
   .res .cuerpo, .res .hab { grid-template-columns: 1fr; } .matriz .fila { grid-template-columns: 60px 26px 1fr; } .matriz .fila > :nth-child(n+4) { display: none; }
   #inicio .bloque { left: 6vw; width: 60vw; } #inicio .pie { flex-direction: column; align-items: flex-start; } #inicio .der { align-items: flex-start; text-align: left; }
 }
+
+/* ===================== CELULAR: la capa de textos fluye en columna desde abajo; fotos y videos siguen a sangre ===================== */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  #tj { display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 92px 20px 62px; }
+  #tj > * { position: relative !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; width: auto !important; max-width: 100% !important; min-width: 0 !important; transform: none !important; }
+  #tj > .pantalla, #tj > .dianoche, #tj > .triptico, #tj > .perfiles, #tj > .tejido, #tj > .mood, #tj > .saliendo { position: absolute !important; inset: 0 !important; height: auto !important; }
+  #tj > .mega-w { margin: auto 0; }
+  .pantalla::after, .dianoche::after, #velo { background: linear-gradient(0deg, rgba(20, 18, 15, .9), rgba(20, 18, 15, .35) 55%, rgba(20, 18, 15, .15)) !important; }
+  #reticula i.v:nth-of-type(2) { display: none; }
+
+  .tit { font-size: clamp(30px, 9vw, 46px) !important; } .tit.chico { font-size: clamp(26px, 7.6vw, 38px) !important; }
+  .tit-w .kick { margin-bottom: 14px; } .kick { font-size: 10px; } .tit-w .bajada { font-size: 15px; margin-top: 12px; }
+  .mega { font-size: 30vw !important; } .mega.med { font-size: 17vw !important; } .mega.chica { font-size: 13vw !important; } .mega-l { font-size: 11px; letter-spacing: .16em; padding: 0 10px; }
+
+  .tarjeta { padding: 18px 20px 26px; gap: 6px; --curva: 56px; } .tarjeta.panel { padding: 22px 22px 40px; }
+  .tarjeta .t, .tarjeta.panel .t { font-size: 22px; } .tarjeta .d { font-size: 13px; } .tarjeta .sw i { width: 26px; height: 26px; }
+  .tarjeta.con-ico { column-gap: 14px; } .tarjeta .ico, .tarjeta.panel .ico { width: 46px; height: 46px; }
+
+  .dato { display: grid; grid-template-columns: 62px 1fr; column-gap: 16px; align-items: center; }
+  .dato .d-ico { width: 62px; height: 62px; margin: 0; grid-row: span 2; } .dato .d-ico .ico { width: 44px; height: 44px; }
+  .dato .v { font-size: 48px; } .dato .l { margin-top: 6px; padding-top: 6px; font-size: 10px; } .dato .fuente { grid-column: 2; }
+
+  .lista { min-width: 0; } .lista div { font-size: 18px; padding: 10px 0; gap: 12px; } .ico.chico { width: 30px; height: 30px; }
+  #tj > .foto { height: 24vh; } #tj > .foto:nth-of-type(n+3) { display: none; }
+  #tj > .foto.movil { width: 42vw !important; height: auto; aspect-ratio: 9 / 16; align-self: flex-end; border-top-left-radius: 50px; }
+
+  .perfiles { flex-direction: column; } .perfil { padding: 0 20px 7vh; } .perfil + .perfil { border-left: 0; border-top: 1px solid var(--linea); }
+  .perfil h3 { font-size: 13vw; } .perfil .perf-ico { width: 48px; height: 48px; margin-bottom: 12px; }
+  .perfil .nec span { font-size: 9px; padding: 6px 10px 6px 6px !important; margin: 8px 6px 0 0; } .perfil .nec span .ico { width: 24px; height: 24px; }
+
+  .materias { grid-template-columns: repeat(3, 1fr); } .materias b { font-size: 11vw; } .materias .mat-ico { width: 52px; height: 52px; } .materias > div { gap: 12px; }
+  .venn2 { width: 80vw; align-self: center; } .vc b { font-size: 9px; } .vc .vc-ico { width: 34px; height: 34px; } .vc ul { font-size: 10px; }
+  .compara { grid-template-columns: 1fr; gap: 10px; } .compara .lado { grid-template-rows: 20vh auto; } .compara .lado + .lado { border-left: 0; }
+  .compara .lado > div { padding: 10px 0 0; } .compara h4 { font-size: 20px; margin-bottom: 4px; } .compara .filas { font-size: 12px; } .compara .filas > div { padding: 4px 0; } .compara .filas .ico { display: none; }
+  .comun { font-size: 9px; padding: 10px; letter-spacing: .16em; }
+  .triptico { grid-template-columns: 1fr !important; grid-template-rows: repeat(var(--n, 3), 1fr); } .triptico .foto + .foto { border-left: 0; border-top: 1px solid var(--linea); } .triptico figcaption { bottom: 14px; left: 14px; font-size: 9px; }
+  .dianoche .et { top: 86px; font-size: 9px; padding: 7px 10px; }
+
+  .estr { grid-template-columns: 1fr; gap: 8px; } .estr .es { padding: 14px 16px 16px; grid-template-columns: auto 1fr; column-gap: 14px; } .estr .es .ico { margin: 0; width: 44px; height: 44px; grid-row: span 3; }
+  .estr .m { font-size: 18px; } .estr .a { font-size: 9px; margin: 2px 0; } .estr .d { display: none; } .medida { margin-top: 6px; } .medida b { font-size: 22px; } .estr .es:nth-child(3) { border-bottom-right-radius: 50px; }
+  .ciclo { width: 84vw !important; align-self: center; } .ciclo .nodo .ico { width: 48px; height: 48px; } .ciclo .nodo b { font-size: 13px; } .ciclo .nodo small { display: none; } .ciclo .cen p { font-size: 12px; } .ciclo .cen { width: 52%; }
+  .servicio .pasos { grid-template-columns: repeat(5, 1fr) !important; gap: 4px !important; } .servicio .paso { padding: 0; } .servicio .paso .ico { width: 46px; height: 46px; margin: 18px 0 10px; }
+  .servicio .paso h5 { font-size: 12px; letter-spacing: 0; } .servicio .paso p { display: none; } .servicio .riel { top: 41px; } .servicio .llave { top: -30px; font-size: 8px; } .servicio .detalle { font-size: 13px; margin-top: 18px; }
+
+  .res { height: 74vh; --curva: 60px; } .res .barra, .res .busca { display: none; } .res .top { padding: 12px 16px; }
+  .res .cuerpo { grid-template-columns: 1fr !important; grid-template-rows: auto 1fr; } .res .lado { flex-direction: row; padding: 10px 12px; gap: 8px; border-right: 0; border-bottom: 1px solid var(--hueso2); } .res .lado h6 { display: none; }
+  .res .op { flex: 1; padding: 8px; gap: 8px; } .res .op small { display: none; } .res .op b { font-size: 14px; } .res .op .res-ico { width: 34px; height: 34px; }
+  .res .hab { grid-template-columns: 1fr !important; grid-template-rows: 26vh 1fr; } .res .info { padding: 14px 16px; gap: 8px; } .res .info h3 { font-size: 22px; } .res .info li { font-size: 12px; padding: 5px 0; } .res .info .dis { display: none; } .res .info .btn { padding: 10px 18px; font-size: 11px; }
+  .mood .ficha { width: 90vw; right: 5vw; bottom: 9vh; } .mood .ayuda { display: none; }
+  .eti b { font-size: 12px; } .eti small { font-size: 8px; } .eti span { padding: 6px 9px; }
+
+  #hud::before { height: 84px; } .hud-marca span { font-size: 13px; } .mk { width: 18px; height: 18px; } #hud-der { gap: 10px; } #hud-reloj { display: none; }
+  #hud-prog { left: 20px; right: 20px; bottom: 22px; } #atrib { display: none; } #subtitulo { max-width: 92vw; font-size: 14px; bottom: 36px; }
+
+  #inicio .num { top: 8vh; left: 6vw; font-size: 34px; } #inicio .teclas { display: none; }
+  #inicio .bloque { left: 6vw; top: 34%; width: 52vw; aspect-ratio: 1; padding: 18px; } #inicio .bloque .mk { width: 40px; height: 40px; } #inicio .bloque p { font-size: 14px; }
+  #inicio .pie { left: 6vw; right: 6vw; bottom: 8vh; flex-direction: column; align-items: flex-start; gap: 22px; } #inicio .marca { font-size: 15vw; } #inicio .marca span { font-size: .34em; }
+  #inicio .der { align-items: flex-start; text-align: left; gap: 14px; } #inicio .der p { font-size: 13px; }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  #velo.pleno { background: rgba(20, 18, 15, .93) !important; }
+  #tj > .servicio { margin-top: 46px; }
+}
