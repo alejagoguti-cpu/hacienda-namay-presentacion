@@ -20,13 +20,18 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
   window.W = W; window.__B = B;
 
   W.cargarModelo('./modelo/namay_modelo').then(() => {
-    W.modeloListo = true; W.U.uHueco.value = 62; aplicarMundo(true);
+    W.modeloListo = true; W.U.uHueco.value = 62; aplicarMundo(true); iniciarHotel();
+  }).catch((e) => console.warn('modelo', e));
+  // el hotel pesado (Blender, 20 MB) se carga al pulsar «Comenzar»: así no traba el video de la portada
+  let hotelIniciado = false;
+  function iniciarHotel() {
+    if (hotelIniciado || !W.modeloListo || !arrancado) return; hotelIniciado = true;
     if (!location.search.includes('sinhotel')) W.cargarHotel('./modelo/hotel.glb').then(() => {
       aplicarMundo(true);
       const plantar = () => (location.search.includes('sinarb') || W.MOVIL ? 0 : W.fotoLista ? montarArboles(W).catch((e) => console.warn('arboles', e)) : setTimeout(plantar, 600));
       setTimeout(plantar, 400);
     }).catch((e) => console.warn('hotel', e));
-  }).catch((e) => console.warn('modelo', e));
+  }
 
   // estado del mundo acumulado: cada frase hereda lo de la anterior y cambia solo lo que declara
   const WS = []; B.forEach((b, k) => { WS[k] = { ...(WS[k - 1] || { cam: null, corte: null, resaltar: null, puntos: null, foco: 0, velo: 0, noche: 0 }), ...(b.w || {}) }; });
@@ -127,11 +132,11 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
   // ---------- carga e inicio
   W.ir({ az: 230, el: 62, d: 70000 }, 0.01);
   const barra = $('#inicio .carga i'); const tc = performance.now();
-  (function f() { W.loop(); barra.style.width = Math.min(100, ((W.cargadas || 0) / 160) * 100 + ((performance.now() - tc) / 120)) + '%'; requestAnimationFrame(f); })();
+  let cuadro = 0; (function f() { if (arrancado || cuadro++ % 3 === 0) W.loop(); barra.style.width = Math.min(100, ((W.cargadas || 0) / 160) * 100 + ((performance.now() - tc) / 120)) + '%'; requestAnimationFrame(f); })();
   // siempre empieza en la frase 1 (para ensayar desde otra: guion.html?f=20)
   const n0 = Math.max(0, (parseInt(new URLSearchParams(location.search).get('f')) || 1) - 1);
   function empezar() {
-    if (arrancado) return; arrancado = true; t0 = performance.now();
+    if (arrancado) return; arrancado = true; t0 = performance.now(); iniciarHotel();
     // precarga en segundo plano el recorrido 3D de Diana (lo usa la plataforma de reservas al final)
     setTimeout(() => { const T = 'https://dianafonseca0908-lang.github.io/HACIENDA-NAMAY/', mov = W.MOVIL;
       [T, T + 'habitacion.glb', T + (mov ? 'contexto_m.glb' : 'contexto.glb'), T + (mov ? 'techo_bambu_m.glb' : 'techo_bambu.glb'), T + 'materials.json', T + 'tour.js'].forEach((h) => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); }); }, 25000);

@@ -339,7 +339,7 @@ body.subs #subtitulo { display: block; }
 #inicio.fuera { opacity: 0; pointer-events: none; transition: opacity 1.4s; }
 /* entrada cinematográfica de la portada */
 #inicio video.fondo { animation: lento 24s ease-out forwards, aparece 2.4s ease-out both; }
-@keyframes aparece { from { opacity: 0; filter: blur(14px) brightness(.4); } to { opacity: 1; filter: none; } }
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
 #inicio .cine { position: absolute; left: 0; right: 0; z-index: 3; height: 50vh; background: #0d0c0a; animation: abre 2.2s cubic-bezier(.7, 0, .2, 1) .3s forwards; }
 #inicio .cine.arriba { top: 0; transform-origin: top; } #inicio .cine.abajo { bottom: 0; transform-origin: bottom; }
 @keyframes abre { to { transform: scaleY(.1); } }
