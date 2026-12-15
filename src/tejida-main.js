@@ -29,7 +29,7 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
     if (hotelIniciado || !W.modeloListo || !arrancado) return; hotelIniciado = true;
     if (!location.search.includes('sinhotel')) W.cargarHotel('./modelo/hotel.glb').then(() => {
       W.resaltar(WS[i]?.resaltar || null);
-      const plantar = () => (location.search.includes('sinarb') || W.MOVIL ? 0 : W.fotoLista ? montarArboles(W).catch((e) => console.warn('arboles', e)) : setTimeout(plantar, 600));
+      const plantar = () => (location.search.includes('sinarb') || W.MOVIL ? 0 : W.fotoLista && !W.enfoqueGuion ? montarArboles(W).catch((e) => console.warn('arboles', e)) : setTimeout(plantar, 600));
       setTimeout(plantar, 400);
     }).catch((e) => console.warn('hotel', e));
   }
@@ -71,6 +71,7 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
   function ir(n) {
     n = Math.max(0, Math.min(B.length - 1, n)); if (n === i) return;
     const adelante = n === i + 1; i = n; const b = B[i];
+    W.enfocarGuion(i === 2);
     aplicarMundo(false, !adelante);
     if (adelante && b.mantener) { X.R.rapido = false; b.a?.(X); }
     else {

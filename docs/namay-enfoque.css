@@ -1,0 +1,17 @@
+/* El modelo acompaña el guion sobre un fondo fijo. */
+body.guion-enfoque #c { pointer-events: none; }
+body.guion-enfoque #velo {
+  opacity: 1 !important;
+  background:
+    linear-gradient(90deg, #171a16 0%, #171a16ed 34%, #171a1670 66%, #171a1660 100%),
+    linear-gradient(0deg, #171a16b3, transparent 42%);
+}
+body.guion-enfoque #atrib { visibility: hidden; }
+body.guion-enfoque .tit-w .tit { color: #faf5ec; }
+body.guion-enfoque .tit-w .bajada { opacity: 1; color: #e9e1d4; }
+
+@media (max-width: 700px) {
+  body.guion-enfoque #velo {
+    background: linear-gradient(90deg, #171a16ef, #171a16ba);
+  }
+}

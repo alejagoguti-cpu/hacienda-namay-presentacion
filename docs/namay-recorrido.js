@@ -1,6 +1,31 @@
 // Ajustes del recorrido de guion.html. El modelo conserva su cota de proyecto.
 window.ajustarRecorridoNamay = function (mundo) {
-  const { r, cam, tiles, capas, U } = mundo;
+  const { r, cam, tiles, capas, U, scene, cupula } = mundo;
+  const cieloOriginal = scene.background;
+  const fondoGuion = cieloOriginal.clone().set('#1c211a');
+  let claroOriginal, ultimoCuadro = null;
+  mundo.enfoqueGuion = false;
+  mundo.enfocarGuion = (activo) => {
+    if (activo === mundo.enfoqueGuion) return;
+    mundo.enfoqueGuion = activo;
+    ultimoCuadro = null;
+    document.body.classList.toggle('guion-enfoque', activo);
+    tiles.group.visible = !activo;
+    cupula.visible = !activo;
+    scene.background = activo ? fondoGuion : cieloOriginal;
+    if (activo) {
+      claroOriginal = mundo.claro;
+      mundo.claro = true; // Pausa los rayos de calibración mientras el paisaje está oculto.
+    } else {
+      mundo.claro = claroOriginal;
+    }
+    const arboles = capas.modelo.getObjectByName('arboles');
+    if (arboles) arboles.visible = !activo;
+    mundo.actSombra();
+  };
+
+  const moverCamara = mundo.ir;
+  mundo.ir = (vista, duracion) => moverCamara(vista, mundo.enfoqueGuion ? 0 : duracion);
   function ajustarResolucion() {
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, mundo.MOVIL ? 1 : 1.15));
     tiles.setResolutionFromRenderer(cam, r);
@@ -11,6 +36,7 @@ window.ajustarRecorridoNamay = function (mundo) {
   const actualizarTeselas = tiles.update.bind(tiles);
   let ultimaActualizacion = -Infinity;
   tiles.update = () => {
+    if (mundo.enfoqueGuion) return;
     const ahora = performance.now();
     if (ahora - ultimaActualizacion < (mundo.MOVIL ? 85 : 55)) return;
     ultimaActualizacion = ahora;
@@ -47,6 +73,16 @@ window.ajustarRecorridoNamay = function (mundo) {
   mundo.loop = (extra) => {
     radio.value = capas.modelo.visible && mundo.corte.constant > -0.14
       ? Math.min(U.uHueco.value, 51) : 0;
+    if (!mundo.enfoqueGuion) {
+      renderizar(extra);
+      return;
+    }
+    // Solo repinta si aparece la geometría o cambia el tamaño de pantalla.
+    if (document.hidden || mundo.pausado) return;
+    const estado = mundo.hotel || capas.modelo.children[0] || null;
+    const { width, height } = r.domElement;
+    if (ultimoCuadro?.estado === estado && ultimoCuadro.width === width && ultimoCuadro.height === height) return;
     renderizar(extra);
+    ultimoCuadro = { estado, width, height };
   };
 };
