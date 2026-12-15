@@ -3,7 +3,6 @@ import './tejida.css';
 import gsap from 'gsap';
 import { crearMundo } from './mundo.js';
 import { resumen } from './graficos.js';
-import { montarArboles } from './arboles.js';
 import { PARTES, guion } from './tejida.js';
 import { crearX } from './tejida-ui.js';
 
@@ -29,8 +28,6 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
     if (hotelIniciado || !W.modeloListo || !arrancado) return; hotelIniciado = true;
     if (!location.search.includes('sinhotel')) W.cargarHotel('./modelo/hotel.glb').then(() => {
       W.resaltar(WS[i]?.resaltar || null);
-      const plantar = () => (location.search.includes('sinarb') || W.MOVIL ? 0 : W.fotoLista && !W.enfoqueGuion ? montarArboles(W).catch((e) => console.warn('arboles', e)) : setTimeout(plantar, 600));
-      setTimeout(plantar, 400);
     }).catch((e) => console.warn('hotel', e));
   }
 
@@ -46,7 +43,8 @@ const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Mat
     const on = !!W.modeloListo; W.capas.modelo.visible = on;
     if (on) W.corteA(s.corte ?? (W.modeloAlto || 20) + 2, s.corteDur || 2.4);
     W.resaltar(s.resaltar || null);
-    W.etiquetasOn = !!s.puntos?.length; if (s.puntos?.length) W.ponerEtiquetas(s.puntos);
+    W.etiquetasOn = !!s.puntos?.length;
+    if (s.puntos?.length && (forzar || s.puntos !== previo?.puntos)) W.ponerEtiquetas(s.puntos);
     gsap.to(W.U.uFoco, { value: s.foco || 0, duration: 1.6, overwrite: true });
     document.getElementById('velo').classList.toggle('pleno', (s.velo || 0) >= 0.85); gsap.to('#velo', { overwrite: true, opacity: s.velo || 0, duration: rapido ? 0.3 : 1.2 });
     document.body.classList.toggle('noche', !!s.noche);

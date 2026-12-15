@@ -26,11 +26,56 @@ window.ajustarRecorridoNamay = function (mundo) {
 
   const moverCamara = mundo.ir;
   mundo.ir = (vista, duracion) => moverCamara(vista, mundo.enfoqueGuion ? 0 : duracion);
+  // Reduce la resolución interna solo si el equipo pierde cuadros de forma sostenida.
+  const escalaMaxima = Math.min(window.devicePixelRatio || 1, mundo.MOVIL ? 0.9 : 1);
+  let escala = escalaMaxima;
+  let anterior = 0, cuadros = 0, tiempo = 0, muestrasLentas = 0;
   function ajustarResolucion() {
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, mundo.MOVIL ? 1 : 1.15));
+    r.setPixelRatio(escala);
     tiles.setResolutionFromRenderer(cam, r);
   }
   ajustarResolucion();
+  scene.traverse((objeto) => {
+    if (objeto.isDirectionalLight && objeto.castShadow) objeto.shadow.mapSize.set(768, 768);
+  });
+  // El plano de corte no necesita regenerar las sombras en cada cuadro.
+  const actualizarSombra = mundo.actSombra;
+  let ultimaSombra = -Infinity, sombraPendiente;
+  mundo.actSombra = () => {
+    const ahora = performance.now();
+    const restante = 140 - (ahora - ultimaSombra);
+    if (restante <= 0) {
+      clearTimeout(sombraPendiente);
+      sombraPendiente = undefined;
+      ultimaSombra = ahora;
+      actualizarSombra();
+    } else if (sombraPendiente === undefined) {
+      sombraPendiente = setTimeout(() => {
+        sombraPendiente = undefined;
+        ultimaSombra = performance.now();
+        actualizarSombra();
+      }, restante);
+    }
+  };
+  function ajustarSegunCuadros() {
+    const ahora = performance.now();
+    const intervalo = anterior ? ahora - anterior : 0;
+    anterior = ahora;
+    if (intervalo <= 0 || intervalo > 250) return;
+    tiempo += intervalo;
+    cuadros++;
+    if (tiempo < 1250) return;
+    muestrasLentas = tiempo / cuadros > 26 ? muestrasLentas + 1 : 0;
+    if (muestrasLentas >= 2 && escala > 0.65) {
+      escala = Math.max(0.65, escala - 0.15);
+      ajustarResolucion();
+      muestrasLentas = 0;
+    }
+    tiempo = cuadros = 0;
+  }
+  document.addEventListener('visibilitychange', () => {
+    anterior = tiempo = cuadros = muestrasLentas = 0;
+  });
   window.addEventListener('resize', ajustarResolucion);
 
   const actualizarTeselas = tiles.update.bind(tiles);
@@ -74,6 +119,7 @@ window.ajustarRecorridoNamay = function (mundo) {
     radio.value = capas.modelo.visible && mundo.corte.constant > -0.14
       ? Math.min(U.uHueco.value, 51) : 0;
     if (!mundo.enfoqueGuion) {
+      if (!document.hidden && !mundo.pausado && !mundo.bajoConsumo) ajustarSegunCuadros();
       renderizar(extra);
       return;
     }
