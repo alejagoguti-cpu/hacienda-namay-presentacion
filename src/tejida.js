@@ -180,6 +180,8 @@ export function guion({ D, R }) {
   add({ w: { cam: CAM.conjunto, velo: 0.6 },
     t: 'Para Hacienda Namay, esto representa una oportunidad de segmentar su oferta, comunicar el valor de la remodelación y establecer una relación más directa entre el producto arquitectónico y su comercialización.',
     a: (X) => [['Segmentar', 'la oferta'], ['Comunicar', 'el valor de la remodelación'], ['Relacionar', 'producto arquitectónico y comercialización']].forEach(([k, t], j) => X.tarjeta('o' + j, { ico: ['segmentar', 'comunicar', 'relacionar'][j], k, t, pos: { left: 6 + j * 30 + 'vw', top: '40vh' }, delay: j * 0.3, cls: j === 2 ? 'on' : '' })) });
+  add({ dir: 'Mostrar las fases y los desembolsos de la habitación sencilla.', w: { velo: 0.95 },
+    t: 'Para ejecutar la habitación sencilla planteamos tres fases: preparar la obra, renovar los espacios y entregar la habitación equipada. El presupuesto total es de 45,9 millones de pesos, con un plazo de 30 días hábiles.', a: () => window.mostrarFasesNamay() });
   add({ dir: 'Regresar al modelo general y finalizar con los renders.', w: { cam: CAM.orbita, velo: 0.45 },
     t: 'El alcance del proyecto comprende dos tipologías de alojamiento, un sistema de materialidad, mobiliario a medida, criterios de acondicionamiento interior y una propuesta digital vinculada al servicio hotelero.',
     a: (X) => { X.titulo('alc', 'Alcance', { kick: 'el proyecto', pos: { left: '6vw', top: '16vh' } }); X.lista('al', { pos: { left: '6vw', top: '36vh' }, items: ['Dos *tipologías* de alojamiento', 'Sistema de *materialidad*', 'Mobiliario *a medida*', 'Acondicionamiento *interior*', 'Propuesta *digital* del servicio'], ico: ['tipologias', 'materialidad', 'mobiliario', 'clima', 'digital'], stagger: 0.25 }); } });

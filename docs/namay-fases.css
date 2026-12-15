@@ -1,0 +1,41 @@
+.fases-namay {
+  position: absolute;
+  inset: 11vh 5vw 8vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(15px, 4vh, 42px);
+  padding: clamp(16px, 4vw, 62px);
+  color: #f7efe1;
+  background: #231e18;
+  border-top: 1px solid #b89771;
+  font-family: var(--f, sans-serif);
+  animation: fases-entrada .3s ease-out both;
+}
+@keyframes fases-entrada { from { opacity: 0; transform: translateY(8px); } }
+.fases-namay p, .fases-namay h2, .fases-namay h3 { margin: 0; }
+.fases-cabecera { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+.fases-kicker, .fases-total span { color: #d6b38e; font-size: clamp(10px, 1vw, 15px); }
+.fases-kicker { text-transform: uppercase; letter-spacing: .12em; }
+.fases-cabecera h2 { font-size: clamp(30px, 5.1vw, 86px); line-height: .98; font-weight: 300; margin-top: .25em; letter-spacing: -.04em; }
+.fases-total { text-align: right; flex-shrink: 0; }
+.fases-total strong { display: block; font-size: clamp(18px, 3vw, 46px); font-weight: 400; }
+.fases-total small { font-size: .38em; }
+.fases-plan { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2.8vw, 45px); margin: 0; padding: 0; }
+.fases-plan li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 9px; border-top: 3px solid #ad725a; padding-top: 14px; }
+.fases-plan li:nth-child(2) { border-color: #ad956a; }
+.fases-plan li:nth-child(3) { border-color: #899473; }
+.fases-plan h3 { font-weight: 400; font-size: clamp(16px, 2.25vw, 35px); line-height: 1.03; }
+.fases-plan li > p:not(.fases-kicker), .fases-plan footer span, .fases-plazo { color: #e1d6c6; font-size: clamp(12px, 1.2vw, 19px); line-height: 1.25; }
+.fases-plan footer { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px; margin-top: 7px; }
+.fases-plan footer strong { font-size: clamp(20px, 3.2vw, 50px); font-weight: 300; }
+.fases-plazo { border-top: 1px solid #695a47; padding-top: 11px; }
+@media (max-width: 650px) and (orientation: portrait) {
+  .fases-namay { inset: 10vh 4vw 7vh; gap: 12px; justify-content: start; overflow: auto; pointer-events: auto; }
+  .fases-cabecera { display: block; }
+  .fases-total { text-align: left; margin-top: 9px; }
+  .fases-plan { grid-template-columns: 1fr; gap: 10px; }
+  .fases-plan li { gap: 4px; padding-top: 6px; }
+  .fases-plan footer { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fases-namay { animation: none; } }
